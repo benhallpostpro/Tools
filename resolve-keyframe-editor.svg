@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c2c33"/>
+      <stop offset="1" stop-color="#18181b"/>
+    </linearGradient>
+  </defs>
+  <!-- Panel: the editor's dark rounded window -->
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg)" stroke="#3a3a40" stroke-width="4"/>
+  <!-- Timeline bars, after the Edit page icon: two video clips (blue) and an audio clip (green) -->
+  <rect x="40" y="78" width="120" height="28" rx="8" fill="#3c6fa8"/>
+  <rect x="84" y="114" width="132" height="28" rx="8" fill="#3c6fa8"/>
+  <rect x="40" y="150" width="104" height="28" rx="8" fill="#3d8f5f"/>
+  <!-- Ease curve -->
+  <path d="M 58 190 C 104 190, 104 128, 128 128 S 152 66, 198 66" fill="none" stroke="#ffb432" stroke-width="12" stroke-linecap="round"/>
+  <!-- End keyframes -->
+  <g stroke="#ffc8c8" stroke-width="5" stroke-linejoin="round" fill="#ff6464">
+    <path d="M 58 168 L 80 190 L 58 212 L 36 190 Z"/>
+    <path d="M 198 44 L 220 66 L 198 88 L 176 66 Z"/>
+  </g>
+  <!-- Middle keyframe -->
+  <path d="M 128 98 L 158 128 L 128 158 L 98 128 Z" fill="#ffb432" stroke="#18181b" stroke-width="6" stroke-linejoin="round"/>
+</svg>
