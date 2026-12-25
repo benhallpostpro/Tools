@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#202226"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="47.5" fill="none" stroke="#3a3d44" stroke-width="1"/>
+  <!-- a stack of cached frames, in the FileCache macro's gold -->
+  <rect x="100" y="34" width="112" height="78" rx="10" fill="#7d5c12"/>
+  <rect x="82" y="48" width="112" height="78" rx="10" fill="#b0841a"/>
+  <rect x="64" y="62" width="112" height="78" rx="10" fill="#e2a91c"/>
+  <rect x="76" y="74" width="88" height="54" rx="5" fill="#1b1c20"/>
+  <path d="M80 124 L106 96 L122 112 L134 102 L160 124 Z" fill="#e2a91c"/>
+  <circle cx="146" cy="88" r="6" fill="#e2a91c"/>
+  <!-- a timeline strip: one clip rendering, filling up in the progress blue -->
+  <rect x="32" y="158" width="192" height="68" rx="12" fill="#141518"/>
+  <rect x="44" y="168" width="40" height="18" rx="4" fill="#3a3d44"/>
+  <rect x="88" y="168" width="60" height="18" rx="4" fill="#3fb950"/>
+  <rect x="152" y="168" width="60" height="18" rx="4" fill="#3a3d44"/>
+  <rect x="44" y="194" width="168" height="22" rx="5" fill="#22405f"/>
+  <path d="M49 194 H156 V216 H49 A5 5 0 0 1 44 211 V199 A5 5 0 0 1 49 194 Z" fill="#4c9be8"/>
+  <rect x="44" y="194" width="168" height="5" rx="2.5" fill="#5a14d0"/>
+</svg>
