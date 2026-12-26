@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyframe Editor Redux Help</title>
+<style>
+@font-face { font-family: "Open Sans"; src: url(OpenSans-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "Open Sans"; src: url(OpenSans-SemiBold.ttf); font-weight: 600; }
+:root { --page: #18181b; --panel: #202024; --well: #141417; --line: #35353c; --text: #d4d4d4; --bright: #fff; --muted: #a0a0a8; --gold: #ffb432; }
+* { box-sizing: border-box; }
+html { scrollbar-color: #4a4a52 var(--page); }
+body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.6 "Open Sans", system-ui, sans-serif; }
+header { border-bottom: 1px solid var(--line); }
+.bar { max-width: 1120px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.bar img { width: 44px; height: 44px; }
+h1 { font-size: 22px; line-height: 1.25; font-weight: 600; color: var(--bright); margin: 0; flex: 1; min-width: 200px; }
+.bar a { color: var(--text); text-decoration: none; }
+.bar a:hover { color: var(--bright); }
+.bar .btn { background: var(--gold); color: #000; font-weight: 600; padding: 8px 18px; border-radius: 6px; }
+.bar .btn:hover { background: #ffc864; color: #000; }
+.layout { max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: start; }
+nav { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 28px 4px 28px 0; font-size: 15px; scrollbar-width: thin; }
+nav summary { display: none; }
+input { width: 100%; background: var(--well); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 8px 11px; font: inherit; margin-bottom: 14px; }
+input::placeholder { color: var(--muted); }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav a { display: block; padding: 4px 11px; border-radius: 6px; color: var(--text); text-decoration: none; }
+nav a:hover { color: var(--bright); background: var(--panel); }
+nav a.section { color: var(--gold); font-weight: 600; margin-top: 12px; }
+nav a[aria-current] { background: #2c2c32; color: var(--bright); }
+.none { color: var(--muted); padding: 4px 11px; margin: 0; }
+main { padding-top: 32px; min-width: 0; }
+article { max-width: 720px; }
+article + article { margin-top: 56px; }
+.one article { display: none; margin: 0; scroll-margin-top: 100vh; }
+.one article.shown { display: block; }
+h2, h3, h4 { color: var(--bright); font-weight: 600; line-height: 1.3; margin: 0; text-wrap: balance; }
+h2 { font-size: 30px; margin-bottom: 16px; }
+h3 { font-size: 20px; margin: 36px 0 10px; }
+h4 { font-size: 16px; margin: 26px 0 8px; }
+p, article ul, article ol { margin: 0 0 14px; }
+article ul, article ol { padding-left: 24px; }
+li { margin-bottom: 5px; }
+nav li { margin: 0; }
+strong { color: var(--bright); font-weight: 600; }
+article a { color: var(--gold); }
+code { background: #2a2a30; border-radius: 4px; padding: 1px 6px; font: 14px/1.5 Consolas, Menlo, monospace; overflow-wrap: anywhere; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin: 20px 0; }
+.box.warning { border-color: #a8553c; }
+.wide { overflow-x: auto; margin: 0 0 20px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); min-width: 110px; }
+th { color: var(--muted); font-weight: 600; }
+a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+[hidden] { display: none !important; }
+@media (max-width: 800px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  nav { position: static; max-height: none; padding: 16px 0 0; }
+  nav summary { display: block; cursor: pointer; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+  nav details[open] summary { margin-bottom: 12px; }
+  main { padding-top: 24px; }
+  h2 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<img src="resolve-keyframe-editor.svg" alt="">
+<h1>Keyframe Editor Redux Help</h1>
+<a href="./">All tools</a>
+<a class="btn" href="https://github.com/benhallpostpro/Tools/releases/download/resolve-keyframe-editor/KeyframeEditorRedux.zip">Download</a>
+</div></header>
+<div class="layout">
+<nav aria-label="Help contents"><details open>
+<summary>Contents and search</summary>
+<input type="search" placeholder="Search help" aria-label="Search help" hidden>
+<ul>
+<li><ul><li><a href="#index">Welcome</a></li></ul></li>
+<li><a class="section" href="#get-started/index">Get started</a><ul><li><a href="#get-started/the-window">The window</a></li><li><a href="#get-started/first-session">Your first session</a></li></ul></li>
+<li><a class="section" href="#editing/index">Editing</a><ul><li><a href="#editing/keys">Keys</a></li><li><a href="#editing/values">Values</a></li><li><a href="#editing/expressions-modifiers">Expressions and modifiers</a></li><li><a href="#editing/paths">Motion paths</a></li><li><a href="#editing/media-ranges">Clips, In / Out and the render range</a></li></ul></li>
+<li><a class="section" href="#working/index">Working</a><ul><li><a href="#working/list-filters">The list, filters and search</a></li><li><a href="#working/audio">The audio lane</a></li><li><a href="#working/playback">Playback</a></li><li><a href="#working/resolve">Working with Resolve</a></li></ul></li>
+<li><a class="section" href="#reference/index">Reference</a><ul><li><a href="#reference/keyboard">Keyboard</a></li><li><a href="#reference/settings">Settings</a></li></ul></li>
+<li><a class="section" href="#help/index">Help</a><ul><li><a href="#help/troubleshooting">Troubleshooting</a></li></ul></li>
+</ul>
+<p class="none" hidden>No pages found.</p>
+</details></nav>
+<main>
+<article id="index" data-find="Welcome What Keyframe Editor Redux is and where to start.">
+<h2>Welcome</h2>
+<p>Keyframe Editor Redux is a fast dope sheet for Fusion comps in DaVinci Resolve. It lists your tools, their animated properties and their keys, and lets you move, stretch, ease, copy and paste keys, edit values, add modifiers and expressions, and play back with sound, all in one window beside Resolve.</p>
+<p>Everything you do is a normal Fusion edit: Fusion's own Undo takes it back, one step per edit.</p>
+<p><strong>New here?</strong> Read <a href="#get-started/the-window">The window</a>, then <a href="#get-started/first-session">Your first session</a>.</p>
+<p><strong>Looking for something?</strong> Type in the search box above the contents, or see <a href="#reference/keyboard">Keyboard</a> for every key.</p>
+<p class="box note"><strong>Note:</strong> Keys are written the Windows way. On the Mac, Ctrl is Cmd and Alt is Option.</p>
+</article>
+<article id="get-started/index" data-find="Get started Find your way around the window and open your first comp.">
+<h2>Get started</h2>
+<p>The window's parts, and how to get your tools into the list.</p><ul><li><a href="#get-started/the-window">The window</a>: The top bar, the action row, the list, the timeline and the audio lane.</li><li><a href="#get-started/first-session">Your first session</a>: Open the editor from Resolve and get your tools into the list.</li></ul>
+</article>
+<article id="get-started/the-window" data-find="The window The top bar, the action row, the list, the timeline and the audio lane.">
+<h2>The window</h2>
+<p>The window has a top bar, an action row, the list of tools on the left and the timeline on the right.</p>
+<h3>Top bar</h3>
+<p><strong>⌨ Shortcuts</strong> (every key and gesture), <strong>⚙ Settings</strong> (colours, keys, profiles), <strong>? Help</strong> (these pages), the version number (click it to check for updates), <strong>Show Console</strong> and <strong>Sync to Active Comp</strong> (pick up the comp Resolve has open, or <strong>⏏ Unload Comp</strong> to let go of it).</p>
+<p>When a newer version is out, a bar under the top bar says so. <strong>Get It</strong> opens the download in your browser; nothing is installed by itself.</p>
+<h3>Action row</h3>
+<div class="wide"><table><thead><tr><th>Control</th><th>Does</th></tr></thead><tbody><tr><td>Selection Sets</td><td>Saved lists of tools; also Select All Nodes and Select Upstream From Last Node</td></tr><tr><td>All / Animated / Listed / Selected</td><td>Which tools the list shows (see <a href="#working/list-filters">The list, filters and search</a>)</td></tr><tr><td>Sort</td><td>First or last selected at the top</td></tr><tr><td>Expand / Collapse</td><td>Open or close every tool</td></tr><tr><td>▶ Real time</td><td>The playback mode and its menu (see <a href="#working/playback">Playback</a>)</td></tr><tr><td>Waveform, magnet, speaker</td><td>The audio lane, Snap to Audio Peaks, Play Audio</td></tr><tr><td>M◆, 🧲◆, magnet</td><td>Master keyframes, magnetic snap to keys, snap</td></tr></tbody></table></div>
+<h3>The list</h3>
+<p>Each tool is a row with its In / Out bar on the timeline. Open a tool with its triangle to see its properties, or its Inspector pages. Each property row has its value, the <strong>@</strong> pickwhip and <strong>◀ ◆ ▶</strong> (previous key, add / remove a key, next key).</p>
+<h3>The timeline</h3>
+<p>The ruler at the top shows frames, markers and the render range (the yellow brackets). Drag the ruler to move the playhead. Keys sit on each row's track; the curve between keys shows the property's motion.</p>
+<h3>The audio lane</h3>
+<p><strong>Shift+A</strong> shows the comp's sound as a waveform under the ruler. Click its <strong>♪</strong> button to choose what it plays. See <a href="#working/audio">The audio lane</a>.</p>
+<p class="box tip"><strong>Tip:</strong> Press <strong>`</strong> (the key left of 1) to roll the window up to its title bar and down again.</p>
+</article>
+<article id="get-started/first-session" data-find="Your first session Open the editor from Resolve and get your tools into the list.">
+<h2>Your first session</h2>
+<p>Open the editor, list some tools, and make your first edit.</p>
+<h3>Open it</h3>
+<ol><li>Open a Fusion comp in Resolve (the Fusion page, or a clip with a comp on the Edit page).</li><li><strong>Workspace &gt; Scripts &gt; Utility &gt; Keyframe Editor Redux</strong>.</li></ol>
+<p>The editor reads the comp and shows its tools. Only one editor runs at a time: opening it again brings the running one forward. If you switch to another comp, press <strong>Sync to Active Comp</strong>.</p>
+<h3>Choose what the list shows</h3>
+<div class="wide"><table><thead><tr><th>Button</th><th>The list</th></tr></thead><tbody><tr><td><strong>All</strong></td><td>Every tool in the comp, in flow order, kept current</td></tr><tr><td><strong>Animated</strong></td><td>Only the animated tools, in flow order. Tools you animate later join; a tool whose keys you delete stays until you press Animated again or pick another button. Right-click it to choose what counts: Keyframes, Modifiers (Shake, Perturb, paths, Followers…), Expressions. With Modifiers or Expressions ticked, each tool opens on those rows; Keyframes alone leaves them closed</td></tr><tr><td><strong>Listed</strong></td><td>Your own list. <strong>Update</strong> adds the tools selected in Fusion</td></tr><tr><td><strong>Selected</strong></td><td>Follows Fusion's selection as you click in the Flow</td></tr></tbody></table></div>
+<h3>Make an edit</h3>
+<ol><li>Open a tool with its triangle and press <strong>A</strong> to show its animated properties.</li><li>Click a key, then drag it along its track.</li><li>Press <strong>Ctrl+Z</strong> to undo it.</li></ol>
+<p>That's the pattern for everything: select keys, change them, and Undo if needed. Continue with <a href="#editing/keys">Keys</a>.</p>
+</article>
+<article id="editing/index" data-find="Editing Keys, values, expressions, modifiers, motion paths, media clips and ranges.">
+<h2>Editing</h2>
+<p>Changing your animation: keys and their timing, values, what drives a property, and clips.</p><ul><li><a href="#editing/keys">Keys</a>: Select, move, stretch, duplicate, nudge, delete, ease, copy and paste keys, and shape their speed.</li><li><a href="#editing/values">Values</a>: The value column: type, drag, tick, pick colours, gradients and fonts.</li><li><a href="#editing/expressions-modifiers">Expressions and modifiers</a>: Link properties with the pickwhip, add or remove modifiers, reset to defaults.</li><li><a href="#editing/paths">Motion paths</a>: Path keys, the Displacement row, Rove Across Time, Full Sets and spatial easing.</li><li><a href="#editing/media-ranges">Clips, In / Out and the render range</a>: Trim, move, slip and hold MediaIn and Loader clips; set In / Out and the render range.</li></ul>
+</article>
+<article id="editing/keys" data-find="Keys Select, move, stretch, duplicate, nudge, delete, ease, copy and paste keys, and shape their speed.">
+<h2>Keys</h2>
+<p>Every key edit is one undo step in Fusion.</p>
+<h3>Select</h3>
+<div class="wide"><table><thead><tr><th>Action</th><th>Selects</th></tr></thead><tbody><tr><td>Click a key</td><td>That key (<strong>Shift</strong> adds)</td></tr><tr><td>Drag on empty space with <strong>Shift</strong> or <strong>Ctrl</strong></td><td>Every key in the box</td></tr><tr><td>Double-click a tool's name</td><td>All of its keys</td></tr><tr><td>Double-click a property's name</td><td>That row's keys</td></tr><tr><td>Click a tool's bar</td><td>The tool's keys</td></tr></tbody></table></div>
+<h3>Change</h3>
+<div class="wide"><table><thead><tr><th>Action</th><th>Result</th></tr></thead><tbody><tr><td>Drag selected keys</td><td>Move them</td></tr><tr><td><strong>Alt</strong>+drag</td><td>Duplicate them</td></tr><tr><td><strong>Ctrl+Alt</strong>+drag</td><td>Stretch them in time</td></tr><tr><td><strong>Ctrl</strong>+drag a key</td><td>Scrub its value up and down (<strong>Shift</strong> finer)</td></tr><tr><td><strong>Left / Right</strong></td><td>Nudge 1 frame (<strong>Shift</strong> 10)</td></tr><tr><td><strong>Delete</strong> or <strong>-</strong></td><td>Delete them</td></tr><tr><td><strong>V</strong></td><td>Reverse them</td></tr><tr><td><strong>+</strong></td><td>Add a key at the playhead on the highlighted rows</td></tr><tr><td><strong>◆</strong> on a row</td><td>Add a key there, or remove the red one; drag down the column to do many rows</td></tr></tbody></table></div>
+<h3>Ease</h3>
+<p><strong>S</strong> Smooth, <strong>L</strong> Linear, <strong>F</strong> Flat, <strong>I</strong> Step In, <strong>O</strong> Step Out.</p>
+<h3>Spline velocity</h3>
+<p>Select two or more neighbouring keys on a row (any rows, any tools) and press <strong>Ctrl+Alt+E</strong>, or right-click &gt; <strong>Edit Selected Splines…</strong>. The Spline Velocity window gives every selected segment, from one key to the next, the same ease, each scaled to its own frames and values.</p>
+<ul><li><strong>Graph:</strong> drag the two gold handles (Shift keeps a handle level with its key). Handles can go past the keys' values for overshoot. The graph draws the first segment the way it runs: a pair going down (1.0 to 0.25) draws high to low. The ease is the same either way, mirrored into each segment, and the line above the graph says <strong>mixed directions</strong> when the selected pairs run both ways. <strong>Speed Graph</strong> is a toggle: it lays the ease's speed over time on the graph as a dashed blue line, and the handles stay draggable.</li><li><strong>Scrubber:</strong> the strip under the graph spans the selected keys, first to last. Drag it to move the playhead through them and watch the ease in Fusion's viewer; the red line on the graph shows where you are.</li><li><strong>Influence and Speed:</strong> drag a box sideways (Shift finer, Alt+Shift finer still) or click it to type. Speed 0 is a flat ease, 1 linear. A box changes only its own handle. A handle with no influence that still rises or falls (Circ's) is vertical: its speed reads 20, the boxes' limit, and stays put until you give it some influence.</li><li><strong>Presets:</strong> click one to use it. <strong>Save as Preset…</strong> (or <strong>+ Save</strong>) keeps the current ease under <strong>My Presets</strong>; right-click one of yours to rename or delete it. The triangles fold each section.</li><li>Fusion follows as you go: picking a preset, or letting go of a handle or box, changes the keys there too (while you drag, only the editor's curves move). <strong>Apply</strong> keeps the new keys and closes the window, and one Undo in the editor takes them all back; <strong>Cancel</strong>, Esc or closing the window puts the keys back exactly as they were when it opened. Select other keys while it's open and click back into the window to work on them.</li></ul>
+<p>No keys are added or removed. Bounce and elastic eases need more than one curve per segment, so they aren't presets.</p>
+<h3>Copy and paste</h3>
+<p><strong>Ctrl+C</strong> copies the selected keys. <strong>Ctrl+V</strong> pastes them at the playhead; <strong>Ctrl+Shift+V</strong> pastes them at their own frames. Keys paste onto the same property of the tools you highlight.</p>
+<h3>Stagger</h3>
+<p><strong>Alt+S</strong> (or right-click a key) spaces the selected keys out by a number of frames, per property or per tool.</p>
+<p class="box tip"><strong>Tip:</strong> <strong>M</strong> shows master keys on each tool's bar: drag one to move every key at that frame.</p>
+</article>
+<article id="editing/values" data-find="Values The value column: type, drag, tick, pick colours, gradients and fonts.">
+<h2>Values</h2>
+<p>The value column shows each property's value at the playhead. A change is written at the playhead: on an animated property it adds or changes a key there.</p>
+<h3>Numbers</h3>
+<ul><li><strong>Click</strong> a value box to type a value (an expression starting with <strong>=</strong> works too).</li><li><strong>Drag</strong> a box sideways to change it (<strong>Shift</strong> finer, <strong>Alt+Shift</strong> finest, <strong>Esc</strong> cancels). Fusion's viewer follows as you drag.</li><li>With several boxes selected (<strong>Shift</strong>+click), one change applies to them all.</li><li><strong>Tab</strong> jumps to the next value.</li><li>Right-click a box &gt; <strong>Reset Value</strong> for its default.</li></ul>
+<h3>Controls</h3>
+<p>Checkboxes, dropdowns and buttons work as in the Inspector: click to change.</p>
+<h3>Colours</h3>
+<p>A colour's channels sit under one colour row (open it with its triangle). Click its swatch to pick a colour; OK writes it in one undo step.</p>
+<h3>Gradients</h3>
+<p>Click a gradient's strip to open the gradient editor: drag stops, click the bar to add one, double-click for its colour, <strong>Delete</strong> removes one. <strong>Presets</strong> and <strong>Reverse</strong> are top left.</p>
+<h3>Fonts</h3>
+<p>A Font row opens a font list with a filter; a Style row lists the font's styles.</p>
+<p class="box note"><strong>Note:</strong> Grey values that fade while the playhead moves are being read from Fusion; they update when it stops.</p>
+</article>
+<article id="editing/expressions-modifiers" data-find="Expressions and modifiers Link properties with the pickwhip, add or remove modifiers, reset to defaults.">
+<h2>Expressions and modifiers</h2>
+<p>Drive a property from another one, or from a modifier such as Shake or a Path.</p>
+<h3>The pickwhip</h3>
+<p>Drag a property's <strong>@</strong> onto another property: the first follows the second through an expression. Drop on a point's X or Y box to link one axis. <strong>Alt</strong>+click a green <strong>@</strong> removes the expression.</p>
+<p>Right-click a value box to open the <strong>Expression Editor</strong>; its <strong>Presets</strong> button has ready-made expressions.</p>
+<h3>Modifiers</h3>
+<p>Right-click a property's name:</p>
+<div class="wide"><table><thead><tr><th>Menu</th><th>Does</th></tr></thead><tbody><tr><td><strong>Modify With ▸</strong></td><td>Adds a modifier that fits the property (Shake, Perturb, Path, Calculation...)</td></tr><tr><td><strong>Remove</strong> <em>modifier</em></td><td>Takes it off, keeping the value at the playhead</td></tr><tr><td><strong>Remove Animation</strong></td><td>Takes the keys off</td></tr><tr><td><strong>Reset to Default</strong></td><td>Animation, modifier and expression off; the default value</td></tr></tbody></table></div>
+<p>A modifier's own rows appear under the property; <strong>▸ n</strong> after a name opens or closes them. They come in the Inspector's order, under its section headings (Anim Curves: Curve Shape, Scaling, Timing), with its dropdowns and checkboxes; rows the Inspector hides in the modifier's current mode stay hidden (Anim Curves' In / Out only with the Easing curve, Input only with a Custom source) unless they're keyed.</p>
+<h3>Reset a whole tool</h3>
+<p>Right-click a tool's name &gt; <strong>Reset All to Defaults…</strong> puts every changed property back (after a question; image and mask connections stay).</p>
+</article>
+<article id="editing/paths" data-find="Motion paths Path keys, the Displacement row, Rove Across Time, Full Sets and spatial easing.">
+<h2>Motion paths</h2>
+<p>A point property on a path (a Transform's Center with a Path) shows its keys on the property's row. Edit them like any keys: the path's points move with them.</p>
+<h3>Reading a path row</h3>
+<ul><li>A filled key owns a point on the path; a hollow key is a hold (it shares its neighbour's point).</li><li>A gold tick marks where the object passes a bend point (a point with no key).</li></ul>
+<h3>The Displacement row</h3>
+<p>The triangle left of a path row's name (or <strong>P</strong> for every path) opens a row with the path's timing curve. Edit keys there the same way.</p>
+<p>With the Displacement row open, <strong>S</strong> / <strong>L</strong> on keys picked on the path row smooth or straighten the path at their points; keys picked on the Displacement row ease the timing.</p>
+<h3>Rove and Full Sets</h3>
+<p>Select path keys, right-click:</p>
+<div class="wide"><table><thead><tr><th>Menu</th><th>Does</th></tr></thead><tbody><tr><td><strong>Rove Across Time</strong></td><td>The keys between the first and last selected keep their place on the path but lose their time, so the object moves through them evenly</td></tr><tr><td><strong>Convert All Keys to Full Sets</strong></td><td>Every bend point in the range becomes a key where the object passes it</td></tr></tbody></table></div>
+<p class="box note"><strong>Note:</strong> If Fusion ever adds a key the edit didn't ask for, a window says so and offers to undo it.</p>
+</article>
+<article id="editing/media-ranges" data-find="Clips, In / Out and the render range Trim, move, slip and hold MediaIn and Loader clips; set In / Out and the render range.">
+<h2>Clips, In / Out and the render range</h2>
+<p>A tool's bar is its In / Out. Generators and clips have their own; effects follow the tool feeding them (their bars are read-only).</p>
+<h3>Bars</h3>
+<div class="wide"><table><thead><tr><th>Action</th><th>Result</th></tr></thead><tbody><tr><td>Drag an edge</td><td>Trim (a clip stops at its source's ends)</td></tr><tr><td>Drag the bar</td><td>Move the tool and its keys</td></tr><tr><td><strong>Alt</strong>+drag a clip's bar</td><td>Slip the source under it</td></tr><tr><td><strong>Alt+Shift</strong>+drag an edge</td><td>Change a clip's hold frames</td></tr><tr><td><strong>Alt+[</strong> / <strong>Alt+]</strong></td><td>Set In / Out to the playhead (the tools of selected In / Out handles, else the highlighted tools)</td></tr></tbody></table></div>
+<p>With several names highlighted, dragging one bar moves them all.</p>
+<h3>The render range</h3>
+<div class="wide"><table><thead><tr><th>Action</th><th>Result</th></tr></thead><tbody><tr><td><strong>[</strong> / <strong>]</strong></td><td>Set the render range In / Out to the playhead</td></tr><tr><td><strong>Ctrl</strong>+drag across the ruler</td><td>Draw a new render range</td></tr><tr><td>Right-click a tool's name &gt; <strong>Set Render Range to</strong> <em>tool</em>'s <strong>In / Out</strong></td><td>The range to its bar (or the highlighted tools' span)</td></tr><tr><td>Right-click the ruler &gt; <strong>Reset Render Range</strong></td><td>Back to the range Resolve made</td></tr><tr><td>Right-click the ruler &gt; <strong>Re-detect Clip Range / Audio</strong></td><td>Forget the saved original range and find the clip and its sound again (if the playhead or audio looks a few frames off)</td></tr></tbody></table></div>
+<p>On the Edit page the editor finds where the comp sits on the timeline from the clip's media, so changing the render range (yours, or a render that widens it) never shifts its playhead, markers or audio.</p>
+</article>
+<article id="working/index" data-find="Working The list, filters and search, sound, playback and Resolve.">
+<h2>Working</h2>
+<p>Finding what you need, and playing it back.</p><ul><li><a href="#working/list-filters">The list, filters and search</a>: List modes, groups, sets, flow tracing, the filter keys and search.</li><li><a href="#working/audio">The audio lane</a>: See and hear the comp's sound: sources, gain, waveform slip, scrubbing.</li><li><a href="#working/playback">Playback</a>: Real time, Every frame and the lighter modes, with sound and the fps readout; scrubbing on 2s.</li><li><a href="#working/resolve">Working with Resolve</a>: Viewers, Resolve's pages, the clip strip, the Edit page playhead and Visor mode.</li></ul>
+</article>
+<article id="working/list-filters" data-find="The list, filters and search List modes, groups, sets, flow tracing, the filter keys and search.">
+<h2>The list, filters and search</h2>
+<p>Control which tools and properties the list shows.</p>
+<h3>Names</h3>
+<ul><li><strong>Click</strong> a name to make it the active tool (as in Fusion); <strong>Ctrl</strong> / <strong>Shift</strong> / <strong>Alt</strong> select like a file list.</li><li><strong>Drag</strong> names to reorder the list. Groups move with their children.</li><li><strong>Delete</strong> with no keys selected takes the highlighted names off the list; <strong>Ctrl+Delete</strong> deletes them from the comp.</li><li>Right-click a name: rename, <strong>Disable</strong> / <strong>Enable</strong> the tool (bypass it in Fusion; the highlighted tools if you right-click one of them, all going the way the clicked one goes), Select Upstream / Downstream Flow, <strong>New Selection Set from Selected</strong>, remove, delete. Menu entries show their shortcuts, your own keys included once Relaunch Editor has applied them.</li></ul>
+<h3>Filter keys</h3>
+<div class="wide"><table><thead><tr><th>Key</th><th>Shows</th></tr></thead><tbody><tr><td><strong>A</strong></td><td>Animated properties</td></tr><tr><td><strong>Q / W / E / T</strong></td><td>Position / Rotation / Scale / Opacity</td></tr><tr><td><strong>U</strong></td><td>Driven (tap twice: changed from default; three times: clear)</td></tr></tbody></table></div>
+<p>Press the key again to turn it off. With nothing highlighted they act on the whole list.</p>
+<h3>Search</h3>
+<p>Type in the tool or property search box. Separate terms with commas; <strong>!term</strong> hides matches. Tool search matches names, types and clip names; property search matches IDs and Inspector labels.</p>
+<h3>Sets and tracing</h3>
+<p>The sets dropdown saves and loads lists of tools. <strong>Ctrl+Up / Ctrl+Down</strong> list everything upstream / downstream of a tool.</p>
+</article>
+<article id="working/audio" data-find="The audio lane See and hear the comp&#x27;s sound: sources, gain, waveform slip, scrubbing.">
+<h2>The audio lane</h2>
+<p><strong>Shift+A</strong> (or the waveform button) shows the comp's sound under the ruler.</p>
+<h3>Choose the sound</h3>
+<p>Click the <strong>♪</strong> button on the lane:</p>
+<div class="wide"><table><thead><tr><th>Choice</th><th>Plays</th></tr></thead><tbody><tr><td><strong>Timeline Audio</strong></td><td>The timeline's sound under this clip, with its track faders and clip EQ (adds a MediaIn for it the first time)</td></tr><tr><td>A track</td><td>That timeline track (tick several to mix them)</td></tr><tr><td>A clip</td><td>A MediaIn or Loader with sound in the comp</td></tr><tr><td><strong>All Comp Audio Mixed</strong></td><td>Every clip in the comp</td></tr></tbody></table></div>
+<p>At the top: <strong>Play Audio</strong>, <strong>Gain</strong>, <strong>Waveform Slip</strong> (moves only the drawing, to line it up by eye) and <strong>Use Clip Volume and Fades</strong> (for tracks you tick one by one; Timeline Audio always uses the timeline's levels). Double-click Gain or Waveform Slip to reset it.</p>
+<h4>Timeline Audio's levels</h4>
+<p>The editor rebuilds the timeline's sound from its tracks: track faders, clip volume (keyframes too), fades, pan and clip EQ. Track EQ, dynamics, plugins, fader automation and bus levels aren't included, so a timeline that uses them sounds different in Resolve.</p>
+<p>Changed a fader? Open the <strong>♪</strong> menu: the levels are read again (about half a second, in the background). <strong>Track levels missing</strong> on the lane means they couldn't be read and the balance may be wrong.</p>
+<h3>Hear it</h3>
+<ul><li><strong>Alt</strong>+drag the playhead to scrub the sound.</li><li><strong>Left / Right</strong> play the sound of each frame.</li><li>Drag the waveform to move the playhead.</li></ul>
+<p class="box note"><strong>Note:</strong> Sound inside video files needs PyAV: the menu's <strong>Get PyAV…</strong> installs it.</p>
+</article>
+<article id="working/playback" data-find="Playback Real time, Every frame and the lighter modes, with sound and the fps readout; scrubbing on 2s.">
+<h2>Playback</h2>
+<p>On the Fusion page with the speaker on, the editor plays the comp with sound, whether the audio lane shows or not (hiding the lane doesn't mute it; the speaker does). The playback button picks how.</p>
+<div class="wide"><table><thead><tr><th>Mode</th><th>Key</th><th>Plays</th></tr></thead><tbody><tr><td><strong>Real time</strong></td><td><strong>Space</strong></td><td>At the comp's speed, skipping frames Fusion can't keep up with; it starts on the frame you're on, the sound a moment later</td></tr><tr><td><strong>Every frame</strong></td><td><strong>Ctrl+Space</strong></td><td>Every frame rendered (Fusion's own Play); the sound follows</td></tr><tr><td><strong>Every 2nd / 3rd / 4th</strong></td><td><strong>Ctrl+Shift+Space</strong></td><td>Each Nth frame rendered, never faster than the comp's speed</td></tr></tbody></table></div>
+<p><strong>Space</strong> plays the mode picked at the top of the menu; any of the three keys or <strong>Esc</strong> stops. Real time, Every frame and the lighter modes (one for Every 2nd / 3rd / 4th, under their heading) each have their own <strong>Sound</strong> toggle in the menu.</p>
+<p>The editor plays all the sound. The first time it opens a comp it switches Fusion's own audio playback off and leaves it off, so muting the editor is silence. Fusion drops the comp's cached frames whenever that setting changes, so the editor changes it only that once. To hear Fusion's own audio again, switch it back on in Fusion's preferences (Audio &gt; Playback); that change drops the cache too.</p>
+<h3>The fps readout</h3>
+<p>While playing, a box bottom right shows the frames per second Fusion is handling, the target, frames dropped and the mode (turn it off in the menu: <strong>Show FPS While Playing</strong>).</p>
+<p class="box tip"><strong>Tip:</strong> The lighter modes render the same frames on every loop, so the second pass plays from cache.</p>
+<h3>Scrubbing on 2s</h3>
+<p>The <strong>On 1s</strong> button (left of the playback button, <strong>Alt+N</strong> turns it on and off, back to the last step you picked; on 2s at first) locks the playhead to every Nth frame, for animating on 2s, 3s or any step. It's gold while a step is set, and saved in the comp.</p>
+<ul><li>Clicking or dragging on the ruler lands only on step frames; <strong>Left / Right</strong> move one step (<strong>Shift</strong>: 10 steps).</li><li>Steps count from the comp's own start; the menu's <strong>Offset</strong> moves them (on 2s from 13: 13, 15, 17 … or 14, 16, 18 …).</li><li><strong>Keys Snap to Steps</strong>: a dragged key lands on a step frame, and nudged keys move a step.</li><li><strong>Show Step Ticks</strong>: gold ticks on the ruler at the step frames.</li></ul>
+<p>Playback stays at the full frame rate, except the lighter playback (<strong>Ctrl+Shift+Space</strong>): while a step is set it plays every Nth frame of the step itself (On 4s: every 4th, on the same frames the scrub lands on), whichever lighter mode the menu has.</p>
+</article>
+<article id="working/resolve" data-find="Working with Resolve Viewers, Resolve&#x27;s pages, the clip strip, the Edit page playhead and Visor mode.">
+<h2>Working with Resolve</h2>
+<p>The editor stays on top of Resolve and follows it.</p>
+<div class="wide"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody><tr><td><strong>1 / 2</strong></td><td>Show the selected tool in Fusion's left / right viewer (again to clear)</td></tr><tr><td><strong>Shift+2 to Shift+8</strong></td><td>Switch Resolve to a page, as in Resolve: Media, Cut, Edit, Fusion, Color, Fairlight, Deliver</td></tr><tr><td><strong>`</strong></td><td>Roll the window up to its title bar (Visor mode)</td></tr><tr><td><strong>~</strong></td><td>Visor mode docked to the bottom of Resolve</td></tr><tr><td><strong>Shift+Space</strong></td><td>Add Tool</td></tr><tr><td><strong>Shift+C</strong></td><td>Show or hide the clip strip</td></tr></tbody></table></div>
+<h3>Viewer dots</h3>
+<p>Each tool's name row has two dots on the right, above the value column, like the dots under Fusion's nodes: one per viewer, left then right. Click an empty dot to show the tool in that viewer; it turns gold. Click a gold dot to clear that viewer. The <strong>1</strong> and <strong>2</strong> keys fill and empty them too.</p>
+<p class="box note"><strong>Note:</strong> Fusion doesn't tell scripts what its viewers show, so the dots follow what the editor sent. If you change a viewer in Fusion itself (dragging a node into it, Fusion's own keys), the dots won't know until you next use them.</p>
+<h3>The clip strip</h3>
+<p><strong>Shift+C</strong> (or the Clips button, the three coloured bars between the playback button and the audio buttons) opens a strip at the bottom of the window with the timeline's video tracks and clips, as Resolve draws them, in their clip colours. A purple band along the top marks a clip or transition with a Fusion comp; disabled clips are greyed out; the clip the editor is on has a white outline; markers sit on its ruler.</p>
+<ul><li><strong>Right-click a clip &gt; Load Fusion Comp</strong> to edit its keys here at once: the editor switches to its comp and Resolve's page, playhead and tracks stay as they are.</li><li><strong>Double-click a clip</strong> (or right-click it &gt; <strong>Open in Fusion</strong>) to open it: Resolve goes to the Fusion page if it isn't there, the playhead moves into the clip, and the editor opens that clip's own comp (a clip with no comp gets one; Resolve has no way for a script to take it off again). Fusion's page only shows the top clip, so when other clips cover the one you picked, their tracks are switched off while you work on it (the strip shows them greyed and says which). They go back on when you open another clip, when Resolve leaves the Fusion page for any other page (Edit, Color, Fairlight, Deliver), with or without a comp loaded, or when you pick <strong>Switch V… Back On</strong> from the strip's right-click menu. Closing the editor on the Fusion page while they're still off asks whether to switch them back on or leave them off (so the clip stays in Fusion's page); tick <strong>Remember for this session of Resolve</strong> to stop it asking until Resolve restarts. Resolve flicks to the Edit page for a moment on the way: scripts can't move the playhead on the Fusion page. Opening or loading the clip you're already on reads its comp again.</li><li><strong>Click a track's label</strong> (V1, V2… down the strip's left edge) to switch that video track on or off in Resolve, as the track's enable button does on the Edit page. Press and drag up or down to set several: the first track you press decides, on or off, and every track you cross gets the same. It works on every page except Fusion's, where the strip switches covering tracks itself; there the labels are plain and inert. The strip shows what Resolve actually did, and says so if Resolve refused.</li><li><strong>Double-click a Fusion transition</strong> to edit its comp. Fusion's page can't be sent there from a script, so the editor links to it directly and says so; use Resolve's Open In Fusion to see it in Fusion too. A plain transition opens the clip after it.</li><li><strong>Move around</strong> as in the main timeline: middle drag pans, Ctrl+middle drag (or left and middle together) and Ctrl+wheel zoom, Alt+wheel and Alt+drag pan, Ctrl+F over the strip (or right-click &gt; Show Whole Timeline) shows the whole timeline. Drag on its ruler to move the playhead, as on the main ruler: it stays in the comp you're in, however far you go (on the Edit page Resolve's playhead goes there when you let go). Past the comp's ends both lines stay where you let go, though Fusion's own time stops at the comp's edge, so you can park on the clip you want: Load Fusion Comp or Open in Fusion then puts its playhead at that same spot on the timeline. Drag its top edge to resize it.</li></ul>
+<p>Start the editor from the Edit page and it opens empty, with "No Composition Loaded" in the middle and the strip showing the timeline: pick the clip to work on there. Until you do, the main timeline shows the edit's own frames, and dragging either ruler moves Resolve's playhead (when you let go).</p>
+<p><strong>Sync to Active Comp &gt; ⏏ Unload Comp</strong> puts the editor back in that empty state at any time, so working on the Edit page can't change the last comp by accident: nothing is read from or written to it, and on the Edit page the strip opens. Pick a comp in the same dropdown, or load or open a clip in the strip, to link one again.</p>
+<p>Closed, the strip costs nothing. Open, it reads the timeline when it opens and again when a track's clips change.</p>
+<p>On the Edit page the editor's playhead follows Resolve's, and moving it moves Resolve's. <strong>Space</strong> plays and stops Resolve's timeline there, with or without a comp loaded. Resolve doesn't answer scripts while it plays, so when the editor's Space starts playback, the editor stays quiet and its playhead runs on by itself at the timeline's frame rate, landing on Resolve's frame when playback stops, however you stop it. Playback started in Resolve itself isn't followed: the editor waits until it stops, then catches up. J/K/L speeds and reverse play aren't followed either.</p>
+<p>The window snaps to the screen's edges like any other window, and hides when Resolve is minimised.</p>
+</article>
+<article id="reference/index" data-find="Reference Every key, and the Settings window.">
+<h2>Reference</h2>
+<p>Look things up.</p><ul><li><a href="#reference/keyboard">Keyboard</a>: Every keyboard shortcut, with your own keys.</li><li><a href="#reference/settings">Settings</a>: Colours, presets, keyboard shortcuts and profiles.</li></ul>
+</article>
+<article id="reference/keyboard" data-find="Keyboard Every keyboard shortcut, with your own keys.">
+<h2>Keyboard</h2>
+<p>The default keys (change them in <strong>⚙ Settings &gt; Keyboard</strong>). <strong>Esc</strong> cancels a drag or a long command, and <strong>Tab</strong> jumps to the next value; those two can't be changed.</p>
+<h4>Timeline Navigation</h4>
+<div class="wide"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody><tr><td>Space</td><td>Play / Stop (on the Fusion page with the audio lane and speaker on: the editor's playback in the playback button's mode; Esc stops it)</td></tr><tr><td>Ctrl+Space</td><td>Play Every Frame (each frame rendered)</td></tr><tr><td>Ctrl+Shift+Space</td><td>Play the Lighter Mode Picked in the Playback Menu</td></tr><tr><td>Left</td><td>Step back 1 frame, playing its sound (keys selected: nudge them)</td></tr><tr><td>Right</td><td>Step forward 1 frame, playing its sound (keys selected: nudge them)</td></tr><tr><td>Shift+Left</td><td>Step back 10 frames (keys selected: nudge them)</td></tr><tr><td>Shift+Right</td><td>Step forward 10 frames (keys selected: nudge them)</td></tr><tr><td>Alt+N</td><td>Toggle the Scrub Step on / off (the last step picked; the playhead lands on every Nth frame)</td></tr><tr><td>[</td><td>Set the Render Range In to the Playhead</td></tr><tr><td>]</td><td>Set the Render Range Out to the Playhead</td></tr><tr><td>Up or Alt+Left</td><td>Jump to the Previous Keyframe or Marker</td></tr><tr><td>Down or Alt+Right</td><td>Jump to the Next Keyframe or Marker</td></tr><tr><td>Alt+[</td><td>Set In to the Playhead (the selected In / Out handles' tools, else the highlighted generators and clips)</td></tr><tr><td>Alt+]</td><td>Set Out to the Playhead (the selected In / Out handles' tools, else the highlighted generators and clips)</td></tr><tr><td>Home or Ctrl+[</td><td>Jump to the Start of the Timeline</td></tr><tr><td>End or Ctrl+]</td><td>Jump to the End of the Timeline</td></tr><tr><td>Ctrl+F</td><td>Frame to View (Selected or All)</td></tr><tr><td>C</td><td>Expand / Collapse Selected Node</td></tr></tbody></table></div>
+<h4>Node List</h4>
+<div class="wide"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody><tr><td>Ctrl+A</td><td>Highlight All Visible Nodes (no keys)</td></tr><tr><td>P</td><td>Show / Hide Every Displacement Row (remembered)</td></tr><tr><td>Ctrl+Up</td><td>Select Upstream Flow</td></tr><tr><td>Ctrl+Down</td><td>Select Downstream Flow</td></tr><tr><td>F2 or Enter or Enter (keypad)</td><td>Rename Selected Node or Group</td></tr><tr><td>D or Ctrl+P</td><td>Toggle Node Pass-Through (Bypass)</td></tr></tbody></table></div>
+<h4>Audio Lane</h4>
+<div class="wide"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody><tr><td>Shift+A</td><td>Show / Hide the Audio Lane (remembered)</td></tr></tbody></table></div>
+<h4>Timeline Navigation</h4>
+<div class="wide"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody><tr><td>Shift+C</td><td>Show / Hide the Clip Strip (the timeline's clips; double-click one to open it; remembered)</td></tr></tbody></table></div>
+<h4>Filters</h4>
+<div class="wide"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody><tr><td>A</td><td>Toggle the Animated View</td></tr><tr><td>Q</td><td>Toggle the Position View</td></tr><tr><td>W</td><td>Toggle the Rotation View</td></tr><tr><td>E</td><td>Toggle the Scale View</td></tr><tr><td>T</td><td>Toggle the Opacity View</td></tr><tr><td>U</td><td>Smart Filter (tap 1x: Driven, 2x: Modified, 3x: Clear)</td></tr></tbody></table></div>
+<h4>Keyframe Editing</h4>
+<div class="wide"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody><tr><td>Ctrl+Z</td><td>Undo</td></tr><tr><td>Ctrl+Shift+Z or Ctrl+Y</td><td>Redo</td></tr><tr><td>Ctrl+C</td><td>Copy</td></tr><tr><td>Ctrl+V</td><td>Paste (Relative to Playhead)</td></tr><tr><td>Ctrl+Shift+V</td><td>Paste (Absolute Time)</td></tr><tr><td>+ or =</td><td>Add Keyframe at Playhead</td></tr><tr><td>Shift+Q</td><td>Add Position Keys</td></tr><tr><td>Shift+W</td><td>Add Rotation Keys</td></tr><tr><td>Shift+E</td><td>Add Scale Keys</td></tr><tr><td>Shift+T</td><td>Add Opacity Keys</td></tr><tr><td>- or _</td><td>Delete Selected Keys</td></tr><tr><td>Delete or Backspace</td><td>Delete Selected Keys; with none selected, remove the highlighted nodes / groups from the list (deselected in Fusion; in Listed mode Fusion is left alone)</td></tr><tr><td>Ctrl+Delete or Ctrl+Backspace</td><td>Delete the Selected Nodes / Groups from the Flow (one undo)</td></tr></tbody></table></div>
+<h4>Easing</h4>
+<div class="wide"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody><tr><td>S or Shift+S</td><td>Smooth</td></tr><tr><td>L or Shift+L</td><td>Linear</td></tr><tr><td>F</td><td>Flat</td></tr><tr><td>I</td><td>Step In</td></tr><tr><td>O</td><td>Step Out</td></tr><tr><td>V</td><td>Reverse Keyframes</td></tr><tr><td>Ctrl+Alt+E</td><td>Edit Selected Splines (Spline Velocity: one ease for the selected segments)</td></tr></tbody></table></div>
+<h4>Workflow Tools</h4>
+<div class="wide"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody><tr><td>F1</td><td>Open Help</td></tr><tr><td>Shift+Space</td><td>Open Add Tool Menu</td></tr><tr><td>` (Backtick)</td><td>Toggle Visor Mode (Collapse / Expand UI)</td></tr><tr><td>~ (Tilde)</td><td>Visor Mode (Snap to Bottom of Resolve)</td></tr><tr><td>Shift+F</td><td>Freeze Frame at Playhead</td></tr><tr><td>Alt+S</td><td>Open Stagger Dialog (also: right-click keyframes)</td></tr><tr><td>N</td><td>Toggle Magnetic Snapping</td></tr><tr><td>M</td><td>Toggle Master Keyframes Display</td></tr></tbody></table></div>
+<h4>Resolve Pages &amp; Viewers</h4>
+<div class="wide"><table><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody><tr><td>Shift+2</td><td>Media Page</td></tr><tr><td>Shift+3</td><td>Cut Page</td></tr><tr><td>Shift+4</td><td>Edit Page</td></tr><tr><td>Shift+5</td><td>Fusion Page</td></tr><tr><td>Shift+6</td><td>Color Page</td></tr><tr><td>Shift+7</td><td>Fairlight Page</td></tr><tr><td>Shift+8</td><td>Deliver Page</td></tr><tr><td>1</td><td>View Selected Node in the Left Viewer (again to clear)</td></tr><tr><td>2</td><td>View Selected Node in the Right Viewer (again to clear)</td></tr><tr><td>3</td><td>View in Viewer 3 (when extra views exist)</td></tr><tr><td>4</td><td>View in Viewer 4 (when extra views exist)</td></tr></tbody></table></div>
+</article>
+<article id="reference/settings" data-find="Settings Colours, presets, keyboard shortcuts and profiles.">
+<h2>Settings</h2>
+<p><strong>⚙ Settings</strong> in the top bar. Changes save as you make them and take effect when you press <strong>Relaunch Editor</strong>.</p>
+<h3>Colours</h3>
+<p>Pick a preset under <strong>Start from</strong> (<strong>Gold</strong>, <strong>Graphite</strong>, <strong>Slate</strong>) and every colour takes it at once; the dropdown reads <strong>Custom</strong> once you change one. Then change any colour: click its swatch to pick, <strong>↺</strong> for its default.</p>
+<h3>Keyboard</h3>
+<p>Each action has a key and a second key. Click a box and press the new key; its clear button removes it, <strong>↺</strong> brings back the default. A key two actions share turns both names red.</p>
+<h3>Profiles</h3>
+<p>A profile keeps a set of colours and keys together (a Day Look and a Night Look, say).</p>
+<div class="wide"><table><thead><tr><th>Button</th><th>Does</th></tr></thead><tbody><tr><td>Profile dropdown</td><td>Picks a profile (Default is the built-in one)</td></tr><tr><td><strong>Save</strong></td><td>Keeps your changes in the chosen profile</td></tr><tr><td><strong>Save As…</strong></td><td>Makes a new profile from your changes</td></tr><tr><td><strong>Rename… / Delete</strong></td><td>Manage a profile</td></tr><tr><td><strong>Import… / Export…</strong></td><td>Bring in or save a profile file, to share it</td></tr></tbody></table></div>
+<p><strong>Reset All to Defaults</strong> puts every colour and key back.</p>
+</article>
+<article id="help/index" data-find="Help When something doesn&#x27;t look right.">
+<h2>Help</h2>
+<p>Fixes for common surprises, and where the editor keeps its files.</p><ul><li><a href="#help/troubleshooting">Troubleshooting</a>: Common fixes, known limits and where things are kept.</li></ul>
+</article>
+<article id="help/troubleshooting" data-find="Troubleshooting Common fixes, known limits and where things are kept.">
+<h2>Troubleshooting</h2>
+<h3>Common fixes</h3>
+<div class="wide"><table><thead><tr><th>Problem</th><th>Try</th></tr></thead><tbody><tr><td>The list is empty or shows another comp</td><td><strong>Sync to Active Comp</strong></td></tr><tr><td>A key won't move</td><td>Locked MultiText texts and read-only bars (effects, masks) can't be edited</td></tr><tr><td>No sound</td><td>The speaker button on, the lane showing (<strong>Shift+A</strong>), the Fusion page; for video files, <strong>Get PyAV…</strong></td></tr><tr><td>Playback stutters</td><td>Try <strong>Every 2nd</strong> or a lower viewer resolution; the fps readout shows what Fusion manages</td></tr><tr><td>Shortcuts don't work</td><td>Click the editor once; check <strong>⚙ Settings &gt; Keyboard</strong> for a clash (red names)</td></tr><tr><td>Something looks wrong after an edit</td><td><strong>Ctrl+Z</strong>: every edit is one Fusion undo step</td></tr></tbody></table></div>
+<h3>Known limits</h3>
+<ul><li>Fusion has no scripted way to de-instance a tool.</li><li><strong>Timeline Audio</strong> leaves out track EQ, dynamics, plugins, fader automation and bus levels. A single ticked track leaves out its fader, clip EQ and volume keyframes too: use the lane's <strong>Gain</strong>.</li><li>Undo of a render range change isn't recorded by the editor.</li></ul>
+<h3>Where things are</h3>
+<div class="wide"><table><thead><tr><th>What</th><th>Where</th></tr></thead><tbody><tr><td>The editor</td><td>Resolve's <code>Scripts\Utility</code> folder (the menu entry) and <code>Utility\.backend\Keyframe_Editor_Redux</code></td></tr><tr><td>Profiles</td><td><code>%APPDATA%\KeyframeEditorRedux\Profiles</code> (Mac: <code>~/Library/Application Support/KeyframeEditorRedux/Profiles</code>)</td></tr><tr><td>Audio cache</td><td>Your temp folder, <code>KeyframeEditorRedux_audio</code></td></tr></tbody></table></div>
+</article>
+
+</main>
+</div>
+<script>
+// One page at a time, named in the address. Without scripts every page shows, one under the other.
+const pages = [...document.querySelectorAll("article")], links = [...document.querySelectorAll("nav a")];
+const box = document.querySelector("nav input"), menu = document.querySelector("nav details"), none = document.querySelector(".none");
+const narrow = matchMedia("(max-width: 800px)"), title = document.title;
+const words = new Map(pages.map(p => [p.id, (p.dataset.find + " " + p.textContent).toLowerCase()]));
+function show(first) {
+  const page = document.getElementById(decodeURIComponent(location.hash.slice(1))) || pages[0];
+  if (!pages.includes(page)) return;
+  pages.forEach(p => p.classList.toggle("shown", p === page));
+  links.forEach(a => a.hash === "#" + page.id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.title = page === pages[0] ? title : page.querySelector("h2").textContent + " - " + title;
+  if (narrow.matches) menu.open = false;
+  if (first !== true) scrollTo(0, 0);
+}
+function find() {
+  const typed = box.value.toLowerCase().split(/\s+/).filter(Boolean);
+  links.forEach(a => a.hidden = !typed.every(w => words.get(a.hash.slice(1)).includes(w)));
+  document.querySelectorAll("nav a.section").forEach(a => {
+    if (a.nextElementSibling.querySelector("a:not([hidden])")) a.hidden = false;
+  });
+  none.hidden = links.some(a => !a.hidden);
+}
+document.body.classList.add("one");
+box.hidden = false;
+box.addEventListener("input", find);
+box.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const a = links.find(a => !a.hidden && !a.classList.contains("section"));
+  if (a && box.value.trim()) location.hash = a.hash;
+});
+menu.addEventListener("toggle", () => { if (!narrow.matches) menu.open = true; });
+narrow.addEventListener("change", () => menu.open = !narrow.matches);
+addEventListener("hashchange", show);
+show(true);
+</script>
+</body>
+</html>
