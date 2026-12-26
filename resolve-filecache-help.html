@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileCache Help</title>
+<style>
+@font-face { font-family: "Open Sans"; src: url(OpenSans-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "Open Sans"; src: url(OpenSans-SemiBold.ttf); font-weight: 600; }
+:root { --page: #18181b; --panel: #202024; --well: #141417; --line: #35353c; --text: #d4d4d4; --bright: #fff; --muted: #a0a0a8; --gold: #ffb432; }
+* { box-sizing: border-box; }
+html { scrollbar-color: #4a4a52 var(--page); }
+body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.6 "Open Sans", system-ui, sans-serif; }
+header { border-bottom: 1px solid var(--line); }
+.bar { max-width: 1120px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.bar img { width: 44px; height: 44px; }
+h1 { font-size: 22px; line-height: 1.25; font-weight: 600; color: var(--bright); margin: 0; flex: 1; min-width: 200px; }
+.bar a { color: var(--text); text-decoration: none; }
+.bar a:hover { color: var(--bright); }
+.bar .btn { background: var(--gold); color: #000; font-weight: 600; padding: 8px 18px; border-radius: 6px; }
+.bar .btn:hover { background: #ffc864; color: #000; }
+.layout { max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: start; }
+nav { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 28px 4px 28px 0; font-size: 15px; scrollbar-width: thin; }
+nav summary { display: none; }
+input { width: 100%; background: var(--well); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 8px 11px; font: inherit; margin-bottom: 14px; }
+input::placeholder { color: var(--muted); }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav a { display: block; padding: 4px 11px; border-radius: 6px; color: var(--text); text-decoration: none; }
+nav a:hover { color: var(--bright); background: var(--panel); }
+nav a.section { color: var(--gold); font-weight: 600; margin-top: 12px; }
+nav a[aria-current] { background: #2c2c32; color: var(--bright); }
+.none { color: var(--muted); padding: 4px 11px; margin: 0; }
+main { padding-top: 32px; min-width: 0; }
+article { max-width: 720px; }
+article + article { margin-top: 56px; }
+.one article { display: none; margin: 0; scroll-margin-top: 100vh; }
+.one article.shown { display: block; }
+h2, h3, h4 { color: var(--bright); font-weight: 600; line-height: 1.3; margin: 0; text-wrap: balance; }
+h2 { font-size: 30px; margin-bottom: 16px; }
+h3 { font-size: 20px; margin: 36px 0 10px; }
+h4 { font-size: 16px; margin: 26px 0 8px; }
+p, article ul, article ol { margin: 0 0 14px; }
+article ul, article ol { padding-left: 24px; }
+li { margin-bottom: 5px; }
+nav li { margin: 0; }
+strong { color: var(--bright); font-weight: 600; }
+article a { color: var(--gold); }
+code { background: #2a2a30; border-radius: 4px; padding: 1px 6px; font: 14px/1.5 Consolas, Menlo, monospace; overflow-wrap: anywhere; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin: 20px 0; }
+.box.warning { border-color: #a8553c; }
+.wide { overflow-x: auto; margin: 0 0 20px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); min-width: 110px; }
+th { color: var(--muted); font-weight: 600; }
+a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+[hidden] { display: none !important; }
+@media (max-width: 800px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  nav { position: static; max-height: none; padding: 16px 0 0; }
+  nav summary { display: block; cursor: pointer; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+  nav details[open] summary { margin-bottom: 12px; }
+  main { padding-top: 24px; }
+  h2 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<img src="resolve-filecache.svg" alt="">
+<h1>FileCache Help</h1>
+<a href="./">All tools</a>
+<a class="btn" href="https://github.com/benhallpostpro/Tools/releases/download/resolve-filecache/FileCache.zip">Download</a>
+</div></header>
+<div class="layout">
+<nav aria-label="Help contents"><details open>
+<summary>Contents and search</summary>
+<input type="search" placeholder="Search help" aria-label="Search help" hidden>
+<ul>
+<li><ul><li><a href="#index">Welcome</a></li></ul></li>
+<li><a class="section" href="#get-started/index">Get started</a><ul><li><a href="#get-started/install">Install</a></li><li><a href="#get-started/first-cache">Your first cache</a></li><li><a href="#get-started/the-window">The render manager window</a></li></ul></li>
+<li><a class="section" href="#node/index">The node</a><ul><li><a href="#node/format">Format</a></li><li><a href="#node/versions">Versions</a></li><li><a href="#node/rendering">Rendering</a></li><li><a href="#node/loading">Loading and checking</a></li><li><a href="#node/finding">Finding your cache</a></li></ul></li>
+<li><a class="section" href="#manager/index">The render manager</a><ul><li><a href="#manager/list-timeline">The list and timeline view</a></li><li><a href="#manager/rendering">Rendering a batch</a></li><li><a href="#manager/copied-clips">Copied clips</a></li><li><a href="#manager/updating">Updating</a></li></ul></li>
+<li><a class="section" href="#reference/index">Reference</a><ul><li><a href="#reference/status">Status and colours</a></li><li><a href="#reference/files">Where files are stored</a></li><li><a href="#reference/controls">Keyboard and mouse</a></li></ul></li>
+<li><a class="section" href="#help/index">Help</a><ul><li><a href="#help/troubleshooting">Troubleshooting</a></li></ul></li>
+</ul>
+<p class="none" hidden>No pages found.</p>
+</details></nav>
+<main>
+<article id="index" data-find="Welcome What FileCache does and where to start.">
+<h2>Welcome</h2>
+<p>FileCache saves any point in a Fusion comp to disk as image files, then plays those files instead of working out everything before that point again.</p>
+<p>It has two parts:</p>
+<ul><li><strong>The node</strong>, a macro you add in a Fusion comp. It renders, loads and checks one cache.</li><li><strong>The render manager</strong>, a window in Resolve. It lists every FileCache node on your timelines, shows which ones need rendering, and renders them one after another without you opening each comp.</li></ul>
+<p><strong>New here?</strong> Read <a href="#get-started/install">Install</a>, then <a href="#get-started/first-cache">Your first cache</a>.</p>
+<p><strong>A colour you don't recognise?</strong> See <a href="#reference/status">Status and colours</a>.</p>
+<h3>Loader or MediaIn?</h3>
+<p>There are two versions. They look and work almost the same, and each has its own macro and its own render manager.</p>
+<div class="wide"><table><thead><tr><th></th><th>Loader version</th><th>MediaIn version</th></tr></thead><tbody><tr><td>Macro</td><td>FileCache</td><td>FileCache MI</td></tr><tr><td>Render manager</td><td>FileCache Render Manager</td><td>FileCache MI Render Manager</td></tr><tr><td>Plays the frames</td><td>Straight from disk</td><td>Through a clip in the Media Pool</td></tr><tr><td>Extra</td><td>Nothing is added to your Media Pool</td><td>Resolve can relink the clips on another computer</td></tr></tbody></table></div>
+<p>You can install both. Each render manager only lists its own version's nodes. Where these pages say <strong>MediaIn version</strong>, that part doesn't apply to the Loader version.</p>
+</article>
+<article id="get-started/index" data-find="Get started Install FileCache and make your first cache.">
+<h2>Get started</h2>
+<p>Put the files in place, cache one comp, and find your way around the render manager.</p><ul><li><a href="#get-started/install">Install</a>: Where the files go on Windows and Mac.</li><li><a href="#get-started/first-cache">Your first cache</a>: Add the node, render it and play it back.</li><li><a href="#get-started/the-window">The render manager window</a>: What each part of the window is for.</li></ul>
+</article>
+<article id="get-started/install" data-find="Install Where the files go on Windows and Mac.">
+<h2>Install</h2>
+<p>You need DaVinci Resolve Studio. The download has a <strong>Loader</strong> folder and a <strong>MediaIn</strong> folder, and each holds a <strong>Macro</strong> folder and a <strong>Render Manager</strong> folder.</p>
+<p class="box note"><strong>Note:</strong> The Mac steps haven't been tested yet.</p>
+<h3>1. Python (first time only)</h3>
+<p>The render manager needs Python 3.11 and PySide6. The node works without them. Install Python 3.11 from python.org, then run one line:</p>
+<ul><li>Windows, in PowerShell: <code>py -3.11 -m pip install PySide6</code></li><li>Mac, in Terminal: <code>python3.11 -m pip install PySide6</code></li></ul>
+<h3>2. The macro</h3>
+<p>Copy the .setting file from <strong>Macro</strong> into:</p>
+<ul><li>Windows: <code>%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion\Macros</code></li><li>Mac: <code>~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Macros</code></li></ul>
+<h3>3. The render manager</h3>
+<p>Copy the .py file and the folder from <strong>Render Manager</strong> into:</p>
+<ul><li>Windows: <code>%PROGRAMDATA%\Blackmagic Design\DaVinci Resolve\Support\Workflow Integration Plugins</code></li><li>Mac: <code>/Library/Application Support/Blackmagic Design/DaVinci Resolve/Workflow Integration Plugins</code></li></ul>
+<p>Create any folder that isn't there. You may be asked for administrator permission.</p>
+<h3>4. Restart Resolve once</h3>
+<p>The render manager then appears under <strong>Workspace &gt; Workflow Integrations</strong>. Later updates don't need a restart: see <a href="#manager/updating">Updating</a>.</p>
+</article>
+<article id="get-started/first-cache" data-find="Your first cache Add the node, render it and play it back.">
+<h2>Your first cache</h2>
+<ol><li>Save your project, then open a clip's comp on the Fusion page.</li><li>Add the <strong>FileCache</strong> macro (MediaIn version: <strong>FileCache MI</strong>) from the Macros part of Fusion's effects or tool list.</li><li>Connect it after the slow part of the comp. What feeds the node is cached, and everything after it stays live.</li><li>Set the comp's render range (the yellow brackets) to the frames you need.</li><li>In the Inspector, click <strong>Render This Cache</strong>.</li></ol>
+<p>When the render ends the cache loads by itself: <strong>Read From Disk</strong> is ticked and the node turns green. The comp now plays the files on disk.</p>
+<p>To go back to the live picture, untick <strong>Read From Disk</strong>.</p>
+<h3>If something changes</h3>
+<p>Change a node before the FileCache and its cache is out of date. It keeps playing the old frames until you render again. <strong>Check Cache</strong> on the node, or a rescan in the render manager, shows it as stale.</p>
+<p>Next: <a href="#node/rendering">Rendering</a>, or <a href="#get-started/the-window">the render manager's window</a>.</p>
+</article>
+<article id="get-started/the-window" data-find="The render manager window What each part of the window is for.">
+<h2>The render manager window</h2>
+<p>Open it from <strong>Workspace &gt; Workflow Integrations</strong>. It reads the timeline you're on and lists its FileCache nodes. Only one opens at a time: opening it again brings the first one forward.</p>
+<h3>From top to bottom</h3>
+<div class="wide"><table><thead><tr><th>Part</th><th>What it's for</th></tr></thead><tbody><tr><td>Timeline picker</td><td>Which timeline to show. <strong>All timelines</strong> shows every timeline read so far</td></tr><tr><td><strong>Rescan Selected</strong>, <strong>Rescan Current Timeline</strong>, <strong>Scan All Timelines</strong></td><td>Read the comps again after a change</td></tr><tr><td><strong>? Help</strong> and the version number</td><td>These pages, and a check for updates</td></tr><tr><td>Status buttons</td><td>One for each status, with a count. Click one to pick those clips</td></tr><tr><td>Timeline view</td><td>The clips on their tracks, coloured by status</td></tr><tr><td>List</td><td>One row for each cache, with a tick box</td></tr><tr><td>Render Queue</td><td>Every ticked cache, on every timeline</td></tr><tr><td>Log</td><td>What was done and what went wrong</td></tr><tr><td>Bottom rows</td><td>Ticking, updating nodes, rendering and stopping</td></tr></tbody></table></div>
+<p>Drag the lines between the panels to resize them.</p>
+<p class="box note"><strong>Note:</strong> The window doesn't watch your comps. After changing something in Resolve, rescan to bring the list up to date.</p>
+<p>More on <a href="#manager/list-timeline">the list and timeline view</a>.</p>
+</article>
+<article id="node/index" data-find="The node Every control on the FileCache node.">
+<h2>The node</h2>
+<p>The node's controls are on one page in the Inspector, in the same order as these pages.</p><ul><li><a href="#node/format">Format</a>: Bit depth, compression and saved defaults.</li><li><a href="#node/versions">Versions</a>: Keep older renders and go back to them.</li><li><a href="#node/rendering">Rendering</a>: Which frames are rendered, handles and test frames.</li><li><a href="#node/loading">Loading and checking</a>: Play a cache, turn it off and see if it's up to date.</li><li><a href="#node/finding">Finding your cache</a>: Open the folder, or show the clip in the Media Pool.</li></ul>
+</article>
+<article id="node/format" data-find="Format Bit depth, compression and saved defaults.">
+<h2>Format</h2>
+<h3>Bit Depth</h3>
+<div class="wide"><table><thead><tr><th>Setting</th><th>Files</th></tr></thead><tbody><tr><td><strong>Original</strong></td><td>EXR, at the depth the comp gives</td></tr><tr><td><strong>8-bit (TGA)</strong></td><td>TGA, 8 bits. No values above white</td></tr><tr><td><strong>16-bit Float</strong></td><td>EXR, half float</td></tr></tbody></table></div>
+<h3>EXR Compression</h3>
+<div class="wide"><table><thead><tr><th>Setting</th><th>Good for</th></tr></thead><tbody><tr><td><strong>Zip</strong></td><td>No loss of quality</td></tr><tr><td><strong>DWA (small)</strong></td><td>Much smaller files, with a slight loss that's hard to see</td></tr><tr><td><strong>Piz</strong></td><td>No loss, often good with grainy pictures</td></tr><tr><td><strong>None</strong></td><td>The biggest files, with no compression to undo</td></tr></tbody></table></div>
+<p>A new format applies from the next render. To keep the frames you have, click <strong>New Version</strong> first.</p>
+<h3>Defaults</h3>
+<p><strong>Save as Default</strong> makes this node's Bit Depth, EXR Compression, Frames, Handles and test settings the starting point for nodes you add from now on. <strong>Reset Defaults</strong> goes back to the original settings. Nodes already in your comps don't change.</p>
+<p class="box note"><strong>Note:</strong> Defaults are written into the installed macro file. Copying a new macro file over it when you update resets them.</p>
+</article>
+<article id="node/versions" data-find="Versions Keep older renders and go back to them.">
+<h2>Versions</h2>
+<p>Each node can hold several versions, <code>v001</code>, <code>v002</code> and so on, each in its own folder.</p>
+<div class="wide"><table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Version</strong></td><td>Which version the node's buttons work on</td></tr><tr><td><strong>New Version</strong></td><td>Moves to the next free number. The old frames stay on disk</td></tr><tr><td><strong>Delete This Version</strong></td><td>Deletes that version's frames from disk, at once</td></tr></tbody></table></div>
+<p class="box warning"><strong>Warning:</strong> <strong>Delete This Version</strong> can't be undone, and it doesn't ask first.</p>
+<h3>See an older version</h3>
+<ol><li>Set <strong>Version</strong> to its number.</li><li>Click <strong>Load Rendered Cache</strong>.</li></ol>
+<p>Changing <strong>Version</strong> alone doesn't change the picture until you load.</p>
+<p>In the MediaIn version, deleting a version also removes its clip from the Media Pool.</p>
+</article>
+<article id="node/rendering" data-find="Rendering Which frames are rendered, handles and test frames.">
+<h2>Rendering</h2>
+<p><strong>Render This Cache</strong> renders the comp's render range (the yellow brackets) plus the handles, then loads the result. It writes over the version shown. The old frames stay until the new render has finished, so stopping one doesn't lose them.</p>
+<h3>Frames</h3>
+<div class="wide"><table><thead><tr><th>Setting</th><th>What's rendered</th></tr></thead><tbody><tr><td><strong>All</strong></td><td>Every frame. Use this when the comp has changed</td></tr><tr><td><strong>Missing Only</strong></td><td>Only the frames that aren't on disk, for example after making the range longer</td></tr><tr><td><strong>Current Frame</strong></td><td>Only the frame you're on</td></tr></tbody></table></div>
+<p><strong>Missing Only</strong> and <strong>Current Frame</strong> refuse to add to a stale cache, because the new frames wouldn't match the old ones. Use <strong>All</strong> or <strong>New Version</strong> instead.</p>
+<h3>Handles</h3>
+<p>Extra frames before and after the render range, so you can trim or slip the clip without rendering again. They're cut where the comp's own range ends.</p>
+<h3>Test frames</h3>
+<p><strong>Test First Frame</strong> and <strong>Test Last Frame</strong> render that one frame before the full render. If it fails, the full render doesn't start and your old cache is kept. That saves waiting for a long render that was never going to work.</p>
+<p>Leave <strong>Test Last Frame</strong> off with a particle simulation: Fusion may have to work out every frame before it first.</p>
+<h3>Other Savers</h3>
+<p>Any other Saver in the comp is switched off during the render, so it can't write by accident, and switched back on afterwards.</p>
+</article>
+<article id="node/loading" data-find="Loading and checking Play a cache, turn it off and see if it&#x27;s up to date.">
+<h2>Loading and checking</h2>
+<div class="wide"><table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Load Rendered Cache</strong></td><td>Loads the frames of the version shown and ticks Read From Disk</td></tr><tr><td><strong>Read From Disk</strong></td><td>Ticked: plays the cache. Unticked: shows the live comp</td></tr><tr><td><strong>Check Cache</strong></td><td>Compares the cache with the comp and updates Cache Info</td></tr><tr><td><strong>Cache Info</strong></td><td>What's on disk and whether it's up to date</td></tr></tbody></table></div>
+<h3>What Cache Info shows</h3>
+<ul><li>The version, its frames and handles, the size on disk and when it was rendered.</li><li>A bar: <code>█</code> clip frames on disk, <code>░</code> handles, <code>·</code> clip frames that aren't on disk.</li><li><strong>OK: up to date</strong>, or what's wrong.</li><li>The versions on disk.</li></ul>
+<h3>What makes a cache stale</h3>
+<p>The node remembers how the nodes before it were set when it rendered. If one of them changes, the cache is <strong>stale</strong>. Changes after the FileCache don't matter.</p>
+<p>The check happens when you click <strong>Check Cache</strong>, load, or scan in the render manager. The node's colour doesn't change by itself while you work.</p>
+<p>Node colours: green is loaded and up to date, orange is stale or missing frames, gold is not loaded. The render manager has <a href="#reference/status">more statuses</a>.</p>
+</article>
+<article id="node/finding" data-find="Finding your cache Open the folder, or show the clip in the Media Pool.">
+<h2>Finding your cache</h2>
+<p><strong>Open Cache Directory</strong> opens the folder of the version shown in Explorer or Finder. If it doesn't exist yet, it opens the nearest folder above it.</p>
+<h3>Find in Media Pool (MediaIn version)</h3>
+<p><strong>Find in Media Pool</strong> opens the bin of the version shown and selects its clip. If you can't see it, turn on <strong>Media Pool</strong> at the top left of the Fusion page.</p>
+<p>If the version isn't in the Media Pool, Cache Info says so. When its frames are on disk, click <strong>Load Rendered Cache</strong> to bring the clip back.</p>
+<p>Clips are kept in their own bins: <code>Fusion Caches &gt; timeline &gt; clip &gt; node &gt; v001</code>.</p>
+<p class="box note"><strong>Note:</strong> Leave these clips in the Media Pool, because the node plays through them. If one is deleted, its frames are still on disk: click <strong>Load Rendered Cache</strong>.</p>
+<p>No button on the node? It was made with an older macro. See <a href="#manager/updating">Updating</a>.</p>
+<p>For the full folder layout, see <a href="#reference/files">Where files are stored</a>.</p>
+</article>
+<article id="manager/index" data-find="The render manager Work on every cache on your timelines at once.">
+<h2>The render manager</h2>
+<p>See what needs rendering, render it, and look after copied and older nodes.</p><ul><li><a href="#manager/list-timeline">The list and timeline view</a>: Pick clips, open comps and choose what to render.</li><li><a href="#manager/rendering">Rendering a batch</a>: Tick caches, render the queue and stop it.</li><li><a href="#manager/copied-clips">Copied clips</a>: What happens to a cache when you duplicate a timeline or clip.</li><li><a href="#manager/updating">Updating</a>: Get a new version and bring older nodes up to date.</li></ul>
+</article>
+<article id="manager/list-timeline" data-find="The list and timeline view Pick clips, open comps and choose what to render.">
+<h2>The list and timeline view</h2>
+<p>Picking clips in the timeline view selects their rows in the list, and the other way round.</p>
+<h3>Pick and find</h3>
+<ul><li>Click a clip or a row. Ctrl+click adds one, and dragging a box in the timeline view picks several.</li><li>Click a status button above the timeline to pick every clip with that status.</li><li>Double-click a clip or a row to move Resolve's playhead to it.</li></ul>
+<p>A clip with several caches has one row that opens with its triangle. The caches are listed in the order they render.</p>
+<h3>Right-click a clip or row</h3>
+<div class="wide"><table><thead><tr><th>Action</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Go to Clip</strong></td><td>Moves the playhead to the clip</td></tr><tr><td><strong>Open Comp</strong></td><td>Opens the clip's comp on the Fusion page</td></tr><tr><td><strong>Select Node</strong></td><td>Opens the comp and selects this FileCache</td></tr><tr><td><strong>Rescan Clip</strong></td><td>Reads that comp again</td></tr><tr><td><strong>Load Cache</strong></td><td>Plays frames already on disk, with no render</td></tr><tr><td><strong>Copy Cache</strong></td><td>See <a href="#manager/copied-clips">Copied clips</a></td></tr><tr><td><strong>Render Selected</strong></td><td>Replaces the queue with the picked caches and starts</td></tr><tr><td><strong>Tick</strong> / <strong>Untick</strong></td><td>Adds them to the Render Queue, or takes them out</td></tr><tr><td><strong>Test First Frame</strong> / <strong>Test Last Frame</strong></td><td>Sets the node's <a href="#node/rendering">test frames</a></td></tr></tbody></table></div>
+<p>Load Cache and Copy Cache only appear when they apply.</p>
+<p>If another clip fully covers the one you open, the tracks above it are switched off so you can see it. They come back when you open another comp or close the manager, or with <strong>Switch Tracks Back On</strong> in the same menu.</p>
+<h3>Other timelines</h3>
+<p>Pick any timeline at the top; it doesn't have to be open in Resolve. <strong>Scan All Timelines</strong> reads every timeline in the project, which can take a while on a big one.</p>
+</article>
+<article id="manager/rendering" data-find="Rendering a batch Tick caches, render the queue and stop it.">
+<h2>Rendering a batch</h2>
+<ol><li>Click <strong>Tick Stale &amp; Missing</strong> to tick every cache that needs rendering, or tick rows yourself.</li><li>Check the <strong>Render Queue</strong>. It holds the ticked caches of every timeline.</li><li>Click <strong>Render Queue</strong>.</li></ol>
+<p>They render timeline by timeline, in order. Where a comp has several caches, the ones feeding others go first. The bar shows the node, the frame it's on, the speed and the time left, and the clip fills up in blue.</p>
+<p>A cache that finishes leaves the queue. One that stops or fails stays, so you can click <strong>Render Queue</strong> again.</p>
+<h3>Frames: All for every node</h3>
+<p>Each cache normally uses the <strong>Frames</strong> setting on its own node. Tick <strong>Frames: All for every node</strong> to render them in full, whatever the nodes say. Stale caches need <strong>All</strong>.</p>
+<h3>Stopping</h3>
+<div class="wide"><table><thead><tr><th>Button</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Stop</strong></td><td>Stops now</td></tr><tr><td><strong>Stop After This Node</strong></td><td>Finishes the current cache, then stops</td></tr></tbody></table></div>
+<p>When a render of all frames is stopped, the cache keeps the frames it had before.</p>
+<h3>If a render fails</h3>
+<p>The log says why, the clip turns red, and the batch goes on with the next cache. If Resolve closes during a batch, restart it and open the render manager again.</p>
+<p class="box note"><strong>Note:</strong> A node with nothing connected to its input can't render, so it has no tick box.</p>
+</article>
+<article id="manager/copied-clips" data-find="Copied clips What happens to a cache when you duplicate a timeline or clip.">
+<h2>Copied clips</h2>
+<p>Every FileCache has its own folder. When you duplicate a timeline, or paste a clip or node, the copy starts with an empty folder but may still play the original's frames. The render manager shows it as <strong>borrowed</strong>.</p>
+<p>A borrowed cache works, but it depends on the original: rendering or deleting the original changes what the copy plays.</p>
+<h3>Give the copy its own frames</h3>
+<ul><li>One clip: right-click it and choose <strong>Copy Cache</strong>.</li><li>All of them: click <strong>Copy Borrowed Caches</strong> at the bottom.</li></ul>
+<p>The frames are copied on disk and loaded. Nothing is rendered.</p>
+<p>If the copy's comp has changed since the original was rendered, it shows as stale and needs a render instead.</p>
+</article>
+<article id="manager/updating" data-find="Updating Get a new version and bring older nodes up to date.">
+<h2>Updating</h2>
+<p>When a new version is out, a blue bar appears at the top of the render manager. <strong>Get It</strong> downloads it in your browser. Nothing installs itself. To check yourself, click the version number at the top right.</p>
+<h3>Install the new files</h3>
+<ol><li>Copy the new files over the old ones, in the <a href="#get-started/install">same folders</a>.</li><li>Close the render manager and open it again. Resolve doesn't need a restart.</li></ol>
+<h3>Nodes already in your comps</h3>
+<p>Each node carries the code of the macro it was made with. When some are older than the installed macro, the list shows a <strong>Macro Version</strong> column.</p>
+<ol><li>Tick the older nodes.</li><li>Click <strong>Update Macro Version</strong>.</li><li>Save the project.</li></ol>
+<p>Their settings and caches aren't touched.</p>
+<p class="box warning"><strong>Warning:</strong> <strong>Update Macro Version</strong> updates how a node's buttons work. It can't add a button or setting the node doesn't have. For those, replace the node.</p>
+<h3>Replace a node to get new buttons</h3>
+<ol><li>Note the node's name, <strong>Version</strong> and other settings.</li><li>Delete it and add the macro again.</li><li>Give the new node exactly the same name, connect it the same way, and copy the settings across.</li><li>Set <strong>Version</strong> and click <strong>Load Rendered Cache</strong>.</li></ol>
+<p>With the same name in the same clip, it finds the frames already on disk, so there's nothing to render.</p>
+<h3>Sort Media Pool Bins (MediaIn version)</h3>
+<p>Moves cache clips from the older bin layout into the current one. Nothing else changes. Save the project afterwards.</p>
+</article>
+<article id="reference/index" data-find="Reference Statuses, folders and shortcuts to look up.">
+<h2>Reference</h2>
+<p>Look things up here.</p><ul><li><a href="#reference/status">Status and colours</a>: What each status means and what to do about it.</li><li><a href="#reference/files">Where files are stored</a>: The cache folders and how frames are numbered.</li><li><a href="#reference/controls">Keyboard and mouse</a>: Shortcuts in the render manager.</li></ul>
+</article>
+<article id="reference/status" data-find="Status and colours What each status means and what to do about it.">
+<h2>Status and colours</h2>
+<p>These are the render manager's statuses. A clip with several caches takes the colour of the most urgent one.</p>
+<div class="wide"><table><thead><tr><th>Status</th><th>Colour</th><th>Meaning</th><th>What to do</th></tr></thead><tbody><tr><td><strong>up to date</strong></td><td>Green</td><td>The frames match the comp and are playing</td><td>Nothing</td></tr><tr><td><strong>not loaded</strong></td><td>Teal</td><td>The frames match, but the node isn't playing them</td><td>Right-click &gt; <strong>Load Cache</strong></td></tr><tr><td><strong>borrowed</strong></td><td>Purple</td><td>A copy that uses another clip's frames</td><td><a href="#manager/copied-clips">Copy Cache</a></td></tr><tr><td><strong>stale</strong></td><td>Orange</td><td>Something before the node changed since the render</td><td>Render with Frames: All</td></tr><tr><td><strong>not rendered</strong></td><td>Gold</td><td>No frames on disk</td><td>Render</td></tr><tr><td><strong>missing frames</strong></td><td>Red</td><td>Some frames aren't on disk, or the render range is now longer</td><td>Render with Missing Only</td></tr><tr><td><strong>render failed</strong></td><td>Red</td><td>The last render had an error, or its test frame failed</td><td>Read the log, fix the comp, render</td></tr><tr><td><strong>not finished</strong></td><td>Red</td><td>The last render was stopped</td><td>Render again</td></tr><tr><td><strong>no record</strong></td><td>Grey blue</td><td>Made by an older FileCache, so it can't be checked</td><td>Render to be sure</td></tr><tr><td><strong>disconnected</strong></td><td>Grey</td><td>Nothing is connected to the node's input</td><td>Connect it if you want to render</td></tr><tr><td><strong>error</strong></td><td>Red</td><td>The node couldn't be read</td><td>Point at the row to see why</td></tr></tbody></table></div>
+<p>Blue is a cache rendering now. Dark grey is a clip with a comp but no FileCache, or no comp.</p>
+<p>Point at a status or a clip to see the details.</p>
+<h3>On the node</h3>
+<div class="wide"><table><thead><tr><th>Colour</th><th>Meaning</th></tr></thead><tbody><tr><td>Green</td><td>Loaded and up to date</td></tr><tr><td>Orange</td><td>Loaded, but stale or missing frames</td></tr><tr><td>Gold</td><td>Not loaded</td></tr></tbody></table></div>
+<p>The node's colour only changes when you load, render or check it, so the render manager may know something newer.</p>
+</article>
+<article id="reference/files" data-find="Where files are stored The cache folders and how frames are numbered.">
+<h2>Where files are stored</h2>
+<p>Caches go in a <strong>Fusion Caches</strong> folder, beside the <strong>CacheClip</strong> folder Resolve makes in the project's cache location:</p>
+<p><code>Fusion Caches / project / timeline / clip / node / v001</code></p>
+<p>Project, timeline and clip folders end in a short ID, so two clips with the same name never share a cache. Renaming a timeline or clip doesn't lose its cache.</p>
+<p>In each version folder:</p>
+<ul><li><strong>The frames.</strong> The number in the name is the comp's frame plus 100000, so frame 0 is <code>100000</code> and frame -15 is <code>099985</code>. This keeps frames before 0 in order.</li><li><strong>cache_info.txt</strong>, the record used to tell whether the cache is stale. Leave it there.</li></ul>
+<h3>Free up space</h3>
+<p>Use <strong>Delete This Version</strong> on the node, or <strong>Open Cache Directory</strong> to see what's there.</p>
+<p>Deleting a clip or timeline in Resolve leaves its frames on disk.</p>
+</article>
+<article id="reference/controls" data-find="Keyboard and mouse Shortcuts in the render manager.">
+<h2>Keyboard and mouse</h2>
+<div class="wide"><table><thead><tr><th>Where</th><th>Do this</th><th>To</th></tr></thead><tbody><tr><td>Anywhere</td><td>F1</td><td>Open these pages</td></tr><tr><td>Timeline view</td><td>Click, Ctrl+click, drag a box</td><td>Pick clips</td></tr><tr><td>Timeline view</td><td>Esc</td><td>Pick nothing</td></tr><tr><td>Timeline view</td><td>Middle drag, Alt+drag or Alt+wheel</td><td>Move along the timeline</td></tr><tr><td>Timeline view</td><td>Ctrl+wheel or Ctrl+middle drag</td><td>Zoom</td></tr><tr><td>Timeline view</td><td>Ctrl+F or <strong>Frame All</strong></td><td>Show the whole timeline</td></tr><tr><td>List</td><td>Shift+click, Ctrl+click</td><td>Select several rows</td></tr><tr><td>List</td><td>Space, or click a tick box in the selection</td><td>Tick or untick every selected row</td></tr><tr><td>List and queue</td><td>Middle drag</td><td>Scroll</td></tr><tr><td>Timeline view and list</td><td>Double-click</td><td>Go to the clip</td></tr><tr><td>Timeline view and list</td><td>Right-click</td><td>See every action</td></tr><tr><td>Help</td><td>Type in the search box, then Enter</td><td>Open the first page found</td></tr></tbody></table></div>
+<p>On the Mac, Ctrl is Cmd and Alt is Option.</p>
+</article>
+<article id="help/index" data-find="Help When something isn&#x27;t working.">
+<h2>Help</h2>
+<p>Answers to the most common problems.</p><ul><li><a href="#help/troubleshooting">Troubleshooting</a>: Common problems and how to fix them.</li></ul>
+</article>
+<article id="help/troubleshooting" data-find="Troubleshooting Common problems and how to fix them.">
+<h2>Troubleshooting</h2>
+<h3>The render manager isn't in the menu</h3>
+<ul><li>Restart Resolve after the first install.</li><li>Check that the .py file is directly in <strong>Workflow Integration Plugins</strong>, with its folder beside it.</li><li>Check that you have Resolve Studio.</li></ul>
+<h3>It's in the menu but doesn't open</h3>
+<p>Python 3.11 or PySide6 is probably missing. See <a href="#get-started/install">Install</a>.</p>
+<h3>The list is empty or out of date</h3>
+<ul><li>Click <strong>Rescan Current Timeline</strong>.</li><li>Check that this is the right render manager: the Loader and MediaIn versions each list only their own nodes.</li></ul>
+<h3>"Couldn't find the timeline clip that owns this comp"</h3>
+<p>Put the playhead over the clip, open it on the Fusion page, and try again.</p>
+<h3>The cache is stale and I didn't change anything</h3>
+<p>A node somewhere before the FileCache is set differently from when it rendered. Render with <strong>Frames: All</strong>, or <strong>New Version</strong> to keep the old frames.</p>
+<h3>A frame test failed</h3>
+<p>The comp couldn't make that frame, so the full render never started. Go to the frame the message names and look for a node with an error. If the frame can't exist, shorten the render range or lower <strong>Handles</strong>.</p>
+<h3>"RENDER INCOMPLETE"</h3>
+<p>Some frames weren't written. Fix the comp if a node has an error, then set <strong>Frames</strong> to <strong>Missing Only</strong> and render again.</p>
+<h3>The picture is wrong or missing</h3>
+<ol><li>Check that <strong>Read From Disk</strong> is ticked.</li><li>Click <strong>Load Rendered Cache</strong>.</li><li>In the MediaIn version, click <strong>Find in Media Pool</strong> to check that the clip is still there.</li></ol>
+<h3>My updated nodes went back to the old version</h3>
+<p>The project wasn't saved after <strong>Update Macro Version</strong>. Update them again, then save.</p>
+<h3>A button in these pages isn't on my node</h3>
+<p>The node was made with an older macro. <a href="#manager/updating">Replace it</a>.</p>
+</article>
+
+</main>
+</div>
+<script>
+// One page at a time, named in the address. Without scripts every page shows, one under the other.
+const pages = [...document.querySelectorAll("article")], links = [...document.querySelectorAll("nav a")];
+const box = document.querySelector("nav input"), menu = document.querySelector("nav details"), none = document.querySelector(".none");
+const narrow = matchMedia("(max-width: 800px)"), title = document.title;
+const words = new Map(pages.map(p => [p.id, (p.dataset.find + " " + p.textContent).toLowerCase()]));
+function show(first) {
+  const page = document.getElementById(decodeURIComponent(location.hash.slice(1))) || pages[0];
+  if (!pages.includes(page)) return;
+  pages.forEach(p => p.classList.toggle("shown", p === page));
+  links.forEach(a => a.hash === "#" + page.id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.title = page === pages[0] ? title : page.querySelector("h2").textContent + " - " + title;
+  if (narrow.matches) menu.open = false;
+  if (first !== true) scrollTo(0, 0);
+}
+function find() {
+  const typed = box.value.toLowerCase().split(/\s+/).filter(Boolean);
+  links.forEach(a => a.hidden = !typed.every(w => words.get(a.hash.slice(1)).includes(w)));
+  document.querySelectorAll("nav a.section").forEach(a => {
+    if (a.nextElementSibling.querySelector("a:not([hidden])")) a.hidden = false;
+  });
+  none.hidden = links.some(a => !a.hidden);
+}
+document.body.classList.add("one");
+box.hidden = false;
+box.addEventListener("input", find);
+box.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const a = links.find(a => !a.hidden && !a.classList.contains("section"));
+  if (a && box.value.trim()) location.hash = a.hash;
+});
+menu.addEventListener("toggle", () => { if (!narrow.matches) menu.open = true; });
+narrow.addEventListener("change", () => menu.open = !narrow.matches);
+addEventListener("hashchange", show);
+show(true);
+</script>
+</body>
+</html>
