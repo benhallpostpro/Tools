@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Project Console Help</title>
+<style>
+@font-face { font-family: "Open Sans"; src: url(OpenSans-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "Open Sans"; src: url(OpenSans-SemiBold.ttf); font-weight: 600; }
+:root { --page: #18181b; --panel: #202024; --well: #141417; --line: #35353c; --text: #d4d4d4; --bright: #fff; --muted: #a0a0a8; --gold: #ffb432; }
+* { box-sizing: border-box; }
+html { scrollbar-color: #4a4a52 var(--page); }
+body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.6 "Open Sans", system-ui, sans-serif; }
+header { border-bottom: 1px solid var(--line); }
+.bar { max-width: 1120px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.bar img { width: 44px; height: 44px; }
+h1 { font-size: 22px; line-height: 1.25; font-weight: 600; color: var(--bright); margin: 0; flex: 1; min-width: 200px; }
+.bar a { color: var(--text); text-decoration: none; }
+.bar a:hover { color: var(--bright); }
+.bar .btn { background: var(--gold); color: #000; font-weight: 600; padding: 8px 18px; border-radius: 6px; }
+.bar .btn:hover { background: #ffc864; color: #000; }
+.layout { max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: start; }
+nav { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 28px 4px 28px 0; font-size: 15px; scrollbar-width: thin; }
+nav summary { display: none; }
+input { width: 100%; background: var(--well); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 8px 11px; font: inherit; margin-bottom: 14px; }
+input::placeholder { color: var(--muted); }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav a { display: block; padding: 4px 11px; border-radius: 6px; color: var(--text); text-decoration: none; }
+nav a:hover { color: var(--bright); background: var(--panel); }
+nav a.section { color: var(--gold); font-weight: 600; margin-top: 12px; }
+nav a[aria-current] { background: #2c2c32; color: var(--bright); }
+.none { color: var(--muted); padding: 4px 11px; margin: 0; }
+main { padding-top: 32px; min-width: 0; }
+article { max-width: 720px; }
+article + article { margin-top: 56px; }
+.one article { display: none; margin: 0; scroll-margin-top: 100vh; }
+.one article.shown { display: block; }
+h2, h3, h4 { color: var(--bright); font-weight: 600; line-height: 1.3; margin: 0; text-wrap: balance; }
+h2 { font-size: 30px; margin-bottom: 16px; }
+h3 { font-size: 20px; margin: 36px 0 10px; }
+h4 { font-size: 16px; margin: 26px 0 8px; }
+p, article ul, article ol { margin: 0 0 14px; }
+article ul, article ol { padding-left: 24px; }
+li { margin-bottom: 5px; }
+nav li { margin: 0; }
+strong { color: var(--bright); font-weight: 600; }
+article a { color: var(--gold); }
+code { background: #2a2a30; border-radius: 4px; padding: 1px 6px; font: 14px/1.5 Consolas, Menlo, monospace; overflow-wrap: anywhere; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin: 20px 0; }
+.box.warning { border-color: #a8553c; }
+.wide { overflow-x: auto; margin: 0 0 20px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); min-width: 110px; }
+th { color: var(--muted); font-weight: 600; }
+a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+[hidden] { display: none !important; }
+@media (max-width: 800px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  nav { position: static; max-height: none; padding: 16px 0 0; }
+  nav summary { display: block; cursor: pointer; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+  nav details[open] summary { margin-bottom: 12px; }
+  main { padding-top: 24px; }
+  h2 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<img src="resolve-project-console.svg" alt="">
+<h1>The Project Console Help</h1>
+<a href="./">All tools</a>
+<a class="btn" href="https://github.com/benhallpostpro/Tools/releases/download/resolve-project-console/TheProjectConsole.zip">Download</a>
+</div></header>
+<div class="layout">
+<nav aria-label="Help contents"><details open>
+<summary>Contents and search</summary>
+<input type="search" placeholder="Search help" aria-label="Search help" hidden>
+<ul>
+<li><ul><li><a href="#index">Welcome</a></li></ul></li>
+<li><a class="section" href="#get-started/index">Get started</a><ul><li><a href="#get-started/install">Install</a></li><li><a href="#get-started/the-window">The window</a></li><li><a href="#get-started/free-space">Free up disk space</a></li></ul></li>
+<li><a class="section" href="#tabs/index">The tabs</a><ul><li><a href="#tabs/overview">Overview</a></li><li><a href="#tabs/caches">Caches</a></li><li><a href="#tabs/media">Media</a></li><li><a href="#tabs/timelines">Timelines</a></li><li><a href="#tabs/fusion">Fusion</a></li><li><a href="#tabs/color">Color</a></li><li><a href="#tabs/deliverables">Deliverables</a></li></ul></li>
+<li><a class="section" href="#working/index">Working with it</a><ul><li><a href="#working/deleting">Deleting caches</a></li><li><a href="#working/timeline-view">The timeline view</a></li><li><a href="#working/open-comp">Open a comp</a></li><li><a href="#working/filecache">FileCache nodes</a></li><li><a href="#working/export">Export a report</a></li><li><a href="#working/updating">Updating</a></li></ul></li>
+<li><a class="section" href="#reference/index">Reference</a><ul><li><a href="#reference/status">Status and colours</a></li><li><a href="#reference/keys">Mouse and keys</a></li><li><a href="#reference/files">Where things are</a></li></ul></li>
+<li><a class="section" href="#help/index">Help</a><ul><li><a href="#help/troubleshooting">Troubleshooting</a></li></ul></li>
+</ul>
+<p class="none" hidden>No pages found.</p>
+</details></nav>
+<main>
+<article id="index" data-find="Welcome What The Project Console does and where to start.">
+<h2>Welcome</h2>
+<p>The Project Console shows your whole DaVinci Resolve project in one window: media, caches, timelines, Fusion comps, color grades and renders. It shows what fills your disk, and lets you clear out the caches nothing uses.</p>
+<p>It reads your project without changing it. Something changes only when you click a button that says so, and it always asks before it deletes.</p>
+<p><strong>New here?</strong> Read <a href="#get-started/install">Install</a>, then <a href="#get-started/the-window">The window</a>.</p>
+<p><strong>Short of disk space?</strong> Go straight to <a href="#get-started/free-space">Free up disk space</a>.</p>
+<p><strong>A colour or status you don't recognise?</strong> See <a href="#reference/status">Status and colours</a>.</p>
+</article>
+<article id="get-started/index" data-find="Get started Install it, find your way around, and free up some space.">
+<h2>Get started</h2>
+<p>Start here if you haven't used The Project Console before.</p><ul><li><a href="#get-started/install">Install</a>: Where the files go on Windows and Mac.</li><li><a href="#get-started/the-window">The window</a>: The tabs, the buttons along the top, and how the lists work.</li><li><a href="#get-started/free-space">Free up disk space</a>: Find caches nothing uses, and delete them safely.</li></ul>
+</article>
+<article id="get-started/install" data-find="Install Where the files go on Windows and Mac.">
+<h2>Install</h2>
+<p>You need DaVinci Resolve Studio. The free version doesn't run Workflow Integrations.</p>
+<p class="box note"><strong>Note:</strong> The Mac steps haven't been tested yet.</p>
+<h3>1. Python (first time only)</h3>
+<p>Install 64-bit Python 3.11 from python.org, then run one line:</p>
+<ul><li>Windows, in PowerShell: <code>py -3.11 -m pip install PySide6</code></li><li>Mac, in Terminal: <code>python3.11 -m pip install PySide6</code></li></ul>
+<h3>2. The Project Console</h3>
+<p>The download has a <strong>Workflow Integration Plugins</strong> folder. Copy both things in it, the .py file and the <strong>The_Project_Console</strong> folder, into:</p>
+<ul><li>Windows: <code>%PROGRAMDATA%\Blackmagic Design\DaVinci Resolve\Support\Workflow Integration Plugins</code></li><li>Mac: <code>/Library/Application Support/Blackmagic Design/DaVinci Resolve/Workflow Integration Plugins</code></li></ul>
+<p>Create the folder if it isn't there. You may be asked for administrator permission.</p>
+<h3>3. Restart Resolve once</h3>
+<p>Open a project, then choose <strong>Workspace &gt; Workflow Integrations &gt; The Project Console</strong>. Later updates don't need a restart: see <a href="#working/updating">Updating</a>.</p>
+</article>
+<article id="get-started/the-window" data-find="The window The tabs, the buttons along the top, and how the lists work.">
+<h2>The window</h2>
+<p>Opening the window reads the project. In a big project this takes a little while, and a bar at the top shows how far it has got.</p>
+<h3>Along the top</h3>
+<ul><li><strong>Stay on top</strong> keeps the window in front of Resolve.</li><li><strong>Refresh</strong> reads the project and the disk again. Click it after you change something in Resolve.</li><li><strong>Export</strong> saves what you see: see <a href="#working/export">Export a report</a>.</li><li><strong>? Help</strong> (these pages) also opens with F1.</li><li>The version number checks for updates.</li></ul>
+<h3>The tabs</h3>
+<div class="wide"><table><thead><tr><th>Tab</th><th>Shows</th></tr></thead><tbody><tr><td><a href="#tabs/overview">Overview</a></td><td>The project in numbers, and how they changed</td></tr><tr><td><a href="#tabs/caches">Caches</a></td><td>Every cache, what it takes on disk, and which ones nothing uses</td></tr><tr><td><a href="#tabs/media">Media</a></td><td>Source media: offline, unused, or not matching its timeline</td></tr><tr><td><a href="#tabs/timelines">Timelines</a></td><td>Each timeline, with its markers, flags and gaps</td></tr><tr><td><a href="#tabs/fusion">Fusion</a></td><td>Clips with comps: slow tools, caches and FileCache nodes</td></tr><tr><td><a href="#tabs/color">Color</a></td><td>Grades: nodes, heavy tools, LUTs, groups and versions</td></tr><tr><td><a href="#tabs/deliverables">Deliverables</a></td><td>The render queue and the files in your render folders</td></tr></tbody></table></div>
+<p>A tab reads its part of the project the first time you open it after a Refresh.</p>
+<h3>The lists</h3>
+<ul><li>Click a column heading to sort.</li><li>Right-click a row for what you can do with it. Greyed-out items say why when you point at them.</li><li>Hold the middle mouse button and drag to scroll.</li><li>Drag the handle between two sections to resize them.</li><li>Point at a chart, tab or column heading to see what it means.</li></ul>
+</article>
+<article id="get-started/free-space" data-find="Free up disk space Find caches nothing uses, and delete them safely.">
+<h2>Free up disk space</h2>
+<p>An <strong>orphaned</strong> cache belongs to a clip or timeline that is gone, or to a node that no longer uses it. It only takes up space.</p>
+<ol><li>Open the <strong>Caches</strong> tab. The <strong>Caches</strong> chart shows how much is orphaned.</li><li>Tick <strong>Orphans only</strong> to list just those.</li><li>To delete some, select them and click <strong>Delete Selected</strong>. To delete them all, click <strong>Delete All Orphans</strong>.</li><li>Read the question. It gives the number of folders and their size, and says whether they go to the Recycle Bin.</li><li>Click <strong>Move to Recycle Bin</strong>, or <strong>Delete Permanently</strong> on a network drive.</li></ol>
+<p class="box warning"><strong>Warning:</strong> Network drives have no Recycle Bin. Anything deleted there is gone for good.</p>
+<h3>Still short of space?</h3>
+<ul><li><strong>Resolve's own render cache:</strong> in Resolve, use <strong>Playback &gt; Delete Render Cache</strong>. The Console only deletes the orphaned part.</li><li><strong>Old FileCache versions:</strong> open a clip under <strong>Fusion File Cache Nodes</strong> and delete the versions you no longer need.</li><li><strong>Media nothing uses:</strong> the <a href="#tabs/media">Media</a> tab's <strong>Unused</strong> filter lists it. The Console never deletes source media.</li><li><strong>Old exports:</strong> see <a href="#tabs/deliverables">Deliverables</a>.</li></ul>
+<p>What can and can't be deleted, and why: <a href="#working/deleting">Deleting caches</a>.</p>
+</article>
+<article id="tabs/index" data-find="The tabs What each tab shows and what you can do there.">
+<h2>The tabs</h2>
+<p>Each tab looks at one part of the project.</p><ul><li><a href="#tabs/overview">Overview</a>: The project in numbers, with links into the other tabs.</li><li><a href="#tabs/caches">Caches</a>: Every cache in the project, by clip or by kind.</li><li><a href="#tabs/media">Media</a>: Find source media that is offline, unused or doesn't match.</li><li><a href="#tabs/timelines">Timelines</a>: Compare timelines, and find markers, flags and gaps.</li><li><a href="#tabs/fusion">Fusion</a>: Clips with comps: slow tools, caches and FileCache nodes.</li><li><a href="#tabs/color">Color</a>: Grades at a glance: nodes, heavy tools, LUTs, groups and versions.</li><li><a href="#tabs/deliverables">Deliverables</a>: The render queue, and the exports already on disk.</li></ul>
+</article>
+<article id="tabs/overview" data-find="Overview The project in numbers, with links into the other tabs.">
+<h2>Overview</h2>
+<p>Each card sums up one part of the project. Click a coloured line to open the matching tab, already filtered.</p>
+<ul><li><strong>Source media:</strong> its size, and how much is offline, unused or doesn't match its timeline.</li><li><strong>Caches:</strong> their size, and how much is orphaned.</li><li><strong>Timelines:</strong> how many, how long and how many markers.</li><li><strong>Fusion and color:</strong> how many clips have comps.</li><li><strong>Render queue:</strong> how many jobs.</li><li><strong>Drives:</strong> the media on each drive and the space left. <strong>Low</strong> means less than 10% is free.</li></ul>
+<h3>History</h3>
+<p>Refresh adds a row for the day, with the change since the row before it. It keeps 30 rows for each project, so you can see when a project started growing.</p>
+</article>
+<article id="tabs/caches" data-find="Caches Every cache in the project, by clip or by kind.">
+<h2>Caches</h2>
+<h3>Three kinds of cache</h3>
+<div class="wide"><table><thead><tr><th>Colour</th><th>Kind</th><th>Made by</th></tr></thead><tbody><tr><td>Blue</td><td><strong>Render cache</strong></td><td>Resolve, for color, effects, transitions and comps</td></tr><tr><td>Teal</td><td><strong>Fusion Cache</strong></td><td>Fusion's own Cache to Disk, on single nodes</td></tr><tr><td>Gold</td><td><strong>Fusion File Cache Nodes</strong></td><td>The FileCache macro, saved as versions</td></tr></tbody></table></div>
+<h3>The charts</h3>
+<p><strong>Project on disk</strong> compares the caches with your source media. <strong>Caches</strong> splits each kind into in use and orphaned. <strong>Cache by clip</strong> shows the clips whose caches take the most space. Click a slice to find it in the list. The <strong>Charts</strong> and <strong>Timeline</strong> headings fold those sections away.</p>
+<h3>The views</h3>
+<ul><li><strong>By Clip:</strong> every clip with its caches side by side. Open a clip to see each one.</li><li><strong>Render Cache</strong>, <strong>Fusion Cache</strong> and <strong>Fusion File Cache Nodes:</strong> one kind at a time.</li><li><strong>Other:</strong> the largest source media, audio waveforms and gallery stills. It's only there to show sizes.</li></ul>
+<p><strong>Timeline order</strong> lists clips as they sit on the timeline. Click it again for the biggest first. <strong>Orphans only</strong> hides everything still in use.</p>
+<h3>Buttons</h3>
+<ul><li><strong>Go to Clip</strong> opens the timeline with the playhead on the clip.</li><li><strong>Open Folder</strong> shows the cache's folder. Double-clicking a row does the same.</li><li><strong>Delete Selected</strong> and <strong>Delete All Orphans:</strong> see <a href="#working/deleting">Deleting caches</a>.</li></ul>
+<p>Right-click a Fusion row for <strong>Open Comp</strong> and <strong>Select Node</strong>. The timeline above the list is explained in <a href="#working/timeline-view">The timeline view</a>.</p>
+</article>
+<article id="tabs/media" data-find="Media Find source media that is offline, unused or doesn&#x27;t match.">
+<h2>Media</h2>
+<p>The list has every Media Pool clip that points at source files. Timelines, compound clips, generators and Fusion clips aren't listed.</p>
+<div class="wide"><table><thead><tr><th>Filter</th><th>Shows</th></tr></thead><tbody><tr><td><strong>Offline</strong></td><td>Clips whose files aren't on disk: moved, renamed, or on a drive that isn't connected</td></tr><tr><td><strong>Unused</strong></td><td>Clips on no timeline. Their files still take up space</td></tr><tr><td><strong>Mismatched</strong></td><td>Video with another frame rate than its timeline, or smaller than it and so scaled up</td></tr><tr><td><strong>With proxy</strong></td><td>Clips with proxy media linked</td></tr><tr><td><strong>FileCache clips</strong></td><td>Clips made by the FileCache macro, not source media</td></tr></tbody></table></div>
+<p>Use <strong>Group by</strong> to group the list by bin, drive, type, codec or status, and the search box to find a name, bin or path. Clicking a slice of a chart sets the filter or the grouping.</p>
+<ul><li><strong>Go to First Use</strong> puts the playhead on the first place the clip is used.</li><li><strong>Open Folder</strong> and <strong>Copy Path</strong> lead you to the file.</li></ul>
+<p class="box note"><strong>Note:</strong> The Console never deletes source media. Check a clip before you delete its file yourself: another project may use it.</p>
+<h3>FileCache clips</h3>
+<p>The MediaIn version of FileCache plays its frames through Media Pool clips in a <strong>Fusion Caches</strong> bin. They're counted with the caches here.</p>
+<p><strong>Remove Offline Cache Clips</strong> removes the ones whose frames are gone, and any Fusion Caches bins left empty. Save the project afterwards, or Resolve can bring them back.</p>
+</article>
+<article id="tabs/timelines" data-find="Timelines Compare timelines, and find markers, flags and gaps.">
+<h2>Timelines</h2>
+<p>The top list has every timeline with its frame rate, size, length, tracks, clips, markers, comps and caches. Double-click one to open it in Resolve.</p>
+<h3>Markers, flags and gaps</h3>
+<p>Pick a timeline to see it drawn below. Its markers sit in the ruler, clip markers and flags sit on their clips, and gaps are red. A <strong>gap</strong> is a stretch with no video clip switched on.</p>
+<p>The list underneath has the same things as text:</p>
+<ul><li>Filter it by kind or colour, or search names and notes.</li><li>Tick <strong>Every timeline</strong> to list the markers of all of them.</li><li>Double-click a row, or click <strong>Go to Marker</strong>, to put the playhead there.</li><li><strong>Copy Notes</strong> copies the selected rows, ready to paste into a spreadsheet.</li></ul>
+</article>
+<article id="tabs/fusion" data-find="Fusion Clips with comps: slow tools, caches and FileCache nodes.">
+<h2>Fusion</h2>
+<p>The list has every clip with a Fusion comp on the timeline you picked. Tick <strong>Every timeline</strong> for all of them. Open a clip to see its caches.</p>
+<div class="wide"><table><thead><tr><th>Filter</th><th>Shows</th></tr></thead><tbody><tr><td><strong>Slow tools</strong></td><td>Comps with tools that are usually slow: optical flow, 3D, trackers, particles, any OFX plugin</td></tr><tr><td><strong>Slow, nothing cached</strong></td><td>Slow tools and no cache of any kind. Good ones to cache first</td></tr><tr><td><strong>Cache to Disk</strong></td><td>Comps with a node that has Cache to Disk on</td></tr><tr><td><strong>Passed through</strong></td><td>Comps with tools switched off</td></tr><tr><td><strong>File Cache nodes</strong></td><td>Clips with a FileCache node</td></tr><tr><td><strong>File Cache needs work</strong></td><td>Clips with a FileCache node to render, load or look at</td></tr></tbody></table></div>
+<p class="box note"><strong>Note:</strong> Slow tools is a guide by type of tool. The Console doesn't time them.</p>
+<p><strong>Colour clips by</strong> colours the timeline by the same things, such as tool count, slow tools or File Cache status. Grey clips have nothing of that kind, or are filtered out.</p>
+<ul><li><strong>Open Comp</strong> opens the clip's comp on the Fusion page. <strong>Select Node</strong> also selects the row's node. See <a href="#working/open-comp">Open a comp</a>.</li><li><strong>Open Folder</strong> and <strong>Delete</strong> work on the cache rows under a clip.</li><li><strong>Rescan</strong> reads every comp again.</li></ul>
+<p>For the <strong>File Cache status</strong> column, see <a href="#working/filecache">FileCache nodes</a>.</p>
+</article>
+<article id="tabs/color" data-find="Color Grades at a glance: nodes, heavy tools, LUTs, groups and versions.">
+<h2>Color</h2>
+<p>The list has every clip that can have a grade on the timeline you picked. The line above it sums up the project's color management. Point at it for the full settings.</p>
+<div class="wide"><table><thead><tr><th>Filter</th><th>Shows</th></tr></thead><tbody><tr><td><strong>Graded</strong></td><td>A node uses a palette, an effect or a LUT</td></tr><tr><td><strong>Ungraded</strong></td><td>No node does, as far as Resolve tells</td></tr><tr><td><strong>Heavy</strong></td><td>Tools that are usually slow to play: noise reduction, Magic Mask, Relight, Depth Map and similar</td></tr><tr><td><strong>LUTs</strong></td><td>A node has a LUT</td></tr><tr><td><strong>Nodes off</strong></td><td>A node is switched off</td></tr><tr><td><strong>Grouped</strong></td><td>The clip is in a color group</td></tr><tr><td><strong>Versions</strong></td><td>More than one local version, or a remote version in use</td></tr><tr><td><strong>Notes</strong></td><td>Something to check: nodes off, a LUT that can't be found, heavy with no cache, or a remote version in use</td></tr></tbody></table></div>
+<ul><li><strong>Nodes</strong> reads as nodes switched on / all nodes.</li><li><strong>LUTs</strong> are orange when they aren't in Resolve's LUT folders.</li><li><strong>Version</strong> shows the one in use and how many local versions there are. An <strong>r</strong> means a remote version is in use.</li></ul>
+<p><strong>Colour clips by</strong> colours the timeline by node count, heavy tools, group, input color space, versions, notes or render cache.</p>
+</article>
+<article id="tabs/deliverables" data-find="Deliverables The render queue, and the exports already on disk.">
+<h2>Deliverables</h2>
+<h3>Render queue</h3>
+<p>Every job with its status, format, size and target folder. Double-click a job to open its folder.</p>
+<h3>Render folders</h3>
+<p>The files in the queue's target folders, so you can find and clear old exports. An image sequence shows as one row.</p>
+<ul><li><strong>Add Folder...</strong> adds a folder of your own. The Console remembers it for this project.</li><li><strong>Remove Folder</strong> takes one you added off the list. Its files aren't touched.</li><li><strong>Delete Selected</strong> deletes the selected files, after asking. They go to the Recycle Bin, except on a network drive, where they're gone for good.</li></ul>
+<p class="box warning"><strong>Warning:</strong> The Console can't tell whether you still need an export. Check the files before you delete them.</p>
+</article>
+<article id="working/index" data-find="Working with it Delete safely, use the timeline view, open comps, export and update.">
+<h2>Working with it</h2>
+<p>How to do the things that work the same way on several tabs.</p><ul><li><a href="#working/deleting">Deleting caches</a>: What can be deleted, what is kept, and why.</li><li><a href="#working/timeline-view">The timeline view</a>: Move around it, pick clips, and read the cache bar.</li><li><a href="#working/open-comp">Open a comp</a>: Go from a row straight to its comp or node in Fusion.</li><li><a href="#working/filecache">FileCache nodes</a>: See the state of every FileCache node without opening its comp.</li><li><a href="#working/export">Export a report</a>: Save the project's report as a web page or a spreadsheet.</li><li><a href="#working/updating">Updating</a>: Hear about new versions, and install them.</li></ul>
+</article>
+<article id="working/deleting" data-find="Deleting caches What can be deleted, what is kept, and why.">
+<h2>Deleting caches</h2>
+<div class="wide"><table><thead><tr><th>Cache</th><th>In use</th><th>Orphaned</th></tr></thead><tbody><tr><td>Render cache</td><td>Not here. Use <strong>Playback &gt; Delete Render Cache</strong> in Resolve</td><td>Yes</td></tr><tr><td>Fusion Cache</td><td>Not here. Clear it from its node in Fusion</td><td>Yes</td></tr><tr><td>Fusion File Cache Nodes</td><td>Yes. The node then has to render again</td><td>Yes</td></tr></tbody></table></div>
+<p>Source media, audio waveforms and gallery stills are never deleted.</p>
+<h3>Where they go</h3>
+<p>On a local drive, folders go to the Recycle Bin. A network drive has no Recycle Bin, so they are deleted for good. The question tells you which before anything happens.</p>
+<h3>Caches it keeps</h3>
+<p>Some FileCache folders can't be deleted here. Their status says <strong>KEEP</strong> with the reason:</p>
+<ul><li><strong>The node is disconnected.</strong> Nothing feeds it, so it plays only from this cache and couldn't render it again.</li><li><strong>A copy plays these frames.</strong> Duplicating a timeline or clip copies its nodes, and the copies play the original's frames until they have their own.</li><li><strong>It's being written now.</strong> A render or a Copy Cache is running.</li></ul>
+<p><strong>Delete All Orphans</strong> skips these too.</p>
+<h3>Clips in the Media Pool</h3>
+<p>The MediaIn version of FileCache has a Media Pool clip for each cache. Deleting the cache removes that clip too, unless you put it on a timeline or in a bin of your own. The Console then offers to save the project. Until it's saved, Resolve can bring the clips back.</p>
+<h3>If a folder couldn't be removed</h3>
+<p>Something still has its files open, often Resolve playing that cache. Turn off <strong>Read From Disk</strong> on the node, or close the project, and try again.</p>
+</article>
+<article id="working/timeline-view" data-find="The timeline view Move around it, pick clips, and read the cache bar.">
+<h2>The timeline view</h2>
+<p>Several tabs draw the timeline above their list. It works the same way on each.</p>
+<div class="wide"><table><thead><tr><th>Do this</th><th>To</th></tr></thead><tbody><tr><td>Click a clip</td><td>Find it in the list</td></tr><tr><td>Drag a box</td><td>Pick several clips</td></tr><tr><td>Ctrl or Shift + click</td><td>Add to what's picked</td></tr><tr><td>Esc</td><td>Clear what's picked</td></tr><tr><td>Double-click a clip</td><td>Go to it in Resolve</td></tr><tr><td>Right-click a clip</td><td>See what you can do with it</td></tr><tr><td>Middle-drag, or Alt + drag</td><td>Move along the timeline</td></tr><tr><td>Ctrl + wheel, or Ctrl + middle-drag</td><td>Zoom</td></tr><tr><td>Ctrl + F, or <strong>Frame All</strong></td><td>See the whole timeline</td></tr></tbody></table></div>
+<h3>The cache bar</h3>
+<p>On the <strong>Caches</strong> and <strong>Fusion</strong> tabs, a bar sits above the timeline. The whole bar is all the cache of that timeline. The coloured part is the clip under the pointer, or the clips you picked, or everything.</p>
+<p>Click a kind under the bar to show only that kind. Clips without it go grey. You can pick more than one, and Esc clears them.</p>
+</article>
+<article id="working/open-comp" data-find="Open a comp Go from a row straight to its comp or node in Fusion.">
+<h2>Open a comp</h2>
+<p>Right-click a clip on the <strong>Caches</strong> or <strong>Fusion</strong> tab and choose <strong>Open Comp</strong>. Resolve goes to the clip and opens its comp on the Fusion page. <strong>Select Node</strong> also selects the node the row belongs to.</p>
+<h3>When another clip covers it</h3>
+<p>Fusion opens the top clip under the playhead. The Console looks for a frame where your clip is on top. If it's covered from start to end, the Console switches off the tracks above it.</p>
+<p>Those tracks come back on by themselves the next time you use Open Comp, or when you close the Console. To do it now, right-click in the Caches list and choose <strong>Switch Tracks Back On</strong>.</p>
+<p class="box note"><strong>Note:</strong> Close the Console, or switch the tracks back on, before you render. A track that is off isn't in the render.</p>
+</article>
+<article id="working/filecache" data-find="FileCache nodes See the state of every FileCache node without opening its comp.">
+<h2>FileCache nodes</h2>
+<p>FileCache is a separate macro that saves a point in a Fusion comp to disk. You only need this page if you use it.</p>
+<p>Refresh reads every FileCache node in the project, in both the Loader and the MediaIn version. You see their state in three places:</p>
+<ul><li>The <strong>File Cache status</strong> column on the <strong>Fusion</strong> tab.</li><li>The Fusion timeline, with <strong>Colour clips by</strong> set to <strong>File Cache status</strong>. A clip with several nodes shows the one most in need.</li><li>The <strong>Status</strong> column on the <strong>Caches</strong> tab.</li></ul>
+<p>Point at a status to see what it means. All of them are listed in <a href="#reference/status">Status and colours</a>.</p>
+<h3>What needs doing</h3>
+<p>Choose <strong>File Cache needs work</strong> on the <strong>Fusion</strong> tab. The Console shows what needs doing, and the FileCache Render Manager does it: rendering, loading and copying caches.</p>
+<h3>Leftover folders</h3>
+<p>When you rename or delete a FileCache node, its old folder stays on disk. The Console lists it as orphaned, so <strong>Delete All Orphans</strong> clears it.</p>
+<p class="box note"><strong>Note:</strong> Nodes with an older macro version don't record a failed render, so they can't show <strong>render failed</strong> or <strong>not finished</strong>. Update them in the render manager.</p>
+</article>
+<article id="working/export" data-find="Export a report Save the project&#x27;s report as a web page or a spreadsheet.">
+<h2>Export a report</h2>
+<p>Click <strong>Export</strong> at the top.</p>
+<ul><li><strong>Report as HTML (every tab)...</strong> saves every tab in one file that opens in any browser.</li><li><strong>This tab's list as CSV...</strong> saves the current list for Excel or Google Sheets, as it's filtered now.</li></ul>
+<p class="box note"><strong>Note:</strong> A report has your file paths, clip names and marker notes in it. Look through it before you send it to anyone.</p>
+</article>
+<article id="working/updating" data-find="Updating Hear about new versions, and install them.">
+<h2>Updating</h2>
+<p>The Console looks for a newer version each time you open it. If there is one, a bar appears under the top row:</p>
+<ul><li><strong>What's New</strong> says what changed.</li><li><strong>Get It</strong> downloads it in your browser. Nothing installs by itself.</li><li><strong>Skip This Version</strong> hides this version for good. You'll still hear about the next one.</li><li><strong>Not Now</strong> hides the bar until you open the Console again.</li></ul>
+<p>Click the version number at the top right to check at any time.</p>
+<h3>Install an update</h3>
+<ol><li>Unzip the download.</li><li>Copy the .py file and the <strong>The_Project_Console</strong> folder over the old ones. <a href="#get-started/install">Install</a> says where they go.</li><li>Close the Console and open it again. Resolve doesn't need a restart.</li></ol>
+<p>Your settings and history are kept.</p>
+<p>The check reads one small file from GitHub. It sends nothing about you or your project.</p>
+</article>
+<article id="reference/index" data-find="Reference Statuses, keys and where the files are.">
+<h2>Reference</h2>
+<p>Look things up here.</p><ul><li><a href="#reference/status">Status and colours</a>: What each status means and what to do about it.</li><li><a href="#reference/keys">Mouse and keys</a>: Every shortcut in the window.</li><li><a href="#reference/files">Where things are</a>: The folders the Console reads, and what it stores.</li></ul>
+</article>
+<article id="reference/status" data-find="Status and colours What each status means and what to do about it.">
+<h2>Status and colours</h2>
+<h3>Caches</h3>
+<div class="wide"><table><thead><tr><th>Status</th><th>Means</th></tr></thead><tbody><tr><td><strong>In use</strong></td><td>Its clip or timeline is still there</td></tr><tr><td><strong>Orphaned</strong></td><td>Its clip, timeline or node is gone. Safe to delete</td></tr><tr><td><strong>KEEP</strong> (red)</td><td>Can't be deleted here. The reason is beside it</td></tr></tbody></table></div>
+<h3>FileCache nodes</h3>
+<div class="wide"><table><thead><tr><th>Status</th><th>Colour</th><th>Means</th><th>What to do</th></tr></thead><tbody><tr><td><strong>up to date</strong></td><td>Green</td><td>The frames match the comp, and the node plays them</td><td>Nothing</td></tr><tr><td><strong>render failed</strong></td><td>Red</td><td>The last render failed or missed frames. Point at it for the reason</td><td>Fix the comp, then render</td></tr><tr><td><strong>not finished</strong></td><td>Red</td><td>The last render was stopped</td><td>Render again</td></tr><tr><td><strong>missing frames</strong></td><td>Red</td><td>There are gaps, or the clip is now longer than the cache</td><td>Render the missing frames</td></tr><tr><td><strong>stale</strong></td><td>Orange</td><td>Something before the node changed since it rendered</td><td>Render again</td></tr><tr><td><strong>not rendered</strong></td><td>Gold</td><td>It has no frames yet</td><td>Render it</td></tr><tr><td><strong>no record</strong></td><td>Pale blue</td><td>It has frames, but no record to check them against</td><td>Render it to be sure</td></tr><tr><td><strong>not loaded</strong></td><td>Teal</td><td>The frames are fine, but the node doesn't play them</td><td>Load the cache</td></tr><tr><td><strong>borrowed</strong> or <strong>copy</strong></td><td>Purple</td><td>A copied node playing the original's frames</td><td>Copy Cache in the render manager</td></tr><tr><td><strong>disconnected</strong></td><td>Grey</td><td>Nothing feeds it, so it plays only from its cache</td><td>Nothing. The Console keeps the cache</td></tr><tr><td><strong>unused</strong></td><td>Dark grey</td><td>Connected to nothing at all</td><td>Delete the node if you don't need it</td></tr><tr><td><strong>error</strong></td><td>Red</td><td>The node couldn't be read</td><td>Point at it for the message</td></tr></tbody></table></div>
+<p>A node set to a different status than you expect? Click <strong>Refresh</strong> first: the Console shows what it read last.</p>
+</article>
+<article id="reference/keys" data-find="Mouse and keys Every shortcut in the window.">
+<h2>Mouse and keys</h2>
+<div class="wide"><table><thead><tr><th>Key or mouse</th><th>Does</th></tr></thead><tbody><tr><td>F1</td><td>Opens the help</td></tr><tr><td>Ctrl + F (timeline view)</td><td>Shows the whole timeline</td></tr><tr><td>Esc (timeline view)</td><td>Clears what's picked</td></tr><tr><td>Ctrl + wheel (timeline view)</td><td>Zooms</td></tr><tr><td>Alt + wheel (timeline view)</td><td>Moves along the timeline</td></tr><tr><td>Middle-drag (timeline view)</td><td>Moves along the timeline</td></tr><tr><td>Middle-drag (a list or the charts)</td><td>Scrolls</td></tr><tr><td>Ctrl or Shift + click (a list)</td><td>Selects several rows</td></tr><tr><td>Alt or Shift + click a triangle (Caches list)</td><td>Opens or closes everything under that row</td></tr><tr><td>Double-click a row</td><td>Opens its folder, goes to its clip or marker, or opens its timeline, depending on the list</td></tr></tbody></table></div>
+<p>The timeline view's keys work after you click in it.</p>
+</article>
+<article id="reference/files" data-find="Where things are The folders the Console reads, and what it stores.">
+<h2>Where things are</h2>
+<p>The Console finds the caches from the project's cache location in Resolve's <strong>Project Settings</strong>.</p>
+<div class="wide"><table><thead><tr><th>What</th><th>Where</th></tr></thead><tbody><tr><td>Resolve's render cache</td><td>The project's folder inside <strong>CacheClip</strong></td></tr><tr><td>Fusion Cache</td><td>A <strong>Fusion</strong> folder inside the clip's render cache</td></tr><tr><td>FileCache nodes</td><td><strong>Fusion Caches</strong>, beside CacheClip: project, timeline, clip, node, version</td></tr><tr><td>Audio waveforms</td><td><strong>CacheClip</strong>, in <strong>audio</strong></td></tr><tr><td>Gallery stills</td><td>The project's gallery folder</td></tr></tbody></table></div>
+<p>Folders are matched to clips by Resolve's own clip IDs, so renaming a clip doesn't orphan its cache.</p>
+<h3>What it stores</h3>
+<p>Your window settings, the history and the render folders you added are stored on this computer, for your user. Nothing is added to the project.</p>
+</article>
+<article id="help/index" data-find="Help When something isn&#x27;t working.">
+<h2>Help</h2>
+<p>Answers to the most common problems.</p><ul><li><a href="#help/troubleshooting">Troubleshooting</a>: Common problems and how to fix them.</li></ul>
+</article>
+<article id="help/troubleshooting" data-find="Troubleshooting Common problems and how to fix them.">
+<h2>Troubleshooting</h2>
+<h3>It isn't in the Workflow Integrations menu</h3>
+<ul><li>Restart Resolve after the first install.</li><li>Check that the .py file is directly in <strong>Workflow Integration Plugins</strong>, not in a folder inside it.</li><li>Check that you have Resolve Studio.</li></ul>
+<h3>It's in the menu but doesn't open</h3>
+<p>Python 3.11 or PySide6 is probably missing. See <a href="#get-started/install">Install</a>. It may also be open already, behind another window.</p>
+<h3>The help pages are missing</h3>
+<p>The <strong>The_Project_Console</strong> folder isn't beside the .py file. Copy it there from the download.</p>
+<h3>The numbers look wrong or old</h3>
+<p>Click <strong>Refresh</strong>. The Console shows what it read last, not what changed since.</p>
+<h3>No caches are listed</h3>
+<p>Check the cache location in Resolve's <strong>Project Settings</strong>. If you changed it, the old caches are still in the old place, and the Console only looks in the new one.</p>
+<h3>Refresh is slow</h3>
+<p>It reads every comp in the project. Many comps with FileCache nodes, or caches on a slow network drive, take longer.</p>
+<h3>"A comp didn't answer"</h3>
+<p>Resolve was busy, or a comp couldn't be read. Click <strong>Refresh</strong> again. Until it answers, the Console doesn't list any of that clip's FileCache folders as leftovers.</p>
+<h3>Delete is greyed out or refuses</h3>
+<p>Point at the greyed-out item, or read the line at the bottom of the window. <a href="#working/deleting">Deleting caches</a> explains each reason.</p>
+<h3>A track is switched off in my timeline</h3>
+<p><strong>Open Comp</strong> switches off tracks that cover your clip. Right-click in the Caches list and choose <strong>Switch Tracks Back On</strong>, or close the Console.</p>
+<h3>Removed Media Pool clips came back</h3>
+<p>The project wasn't saved afterwards. Remove them again, then save.</p>
+</article>
+
+</main>
+</div>
+<script>
+// One page at a time, named in the address. Without scripts every page shows, one under the other.
+const pages = [...document.querySelectorAll("article")], links = [...document.querySelectorAll("nav a")];
+const box = document.querySelector("nav input"), menu = document.querySelector("nav details"), none = document.querySelector(".none");
+const narrow = matchMedia("(max-width: 800px)"), title = document.title;
+const words = new Map(pages.map(p => [p.id, (p.dataset.find + " " + p.textContent).toLowerCase()]));
+function show(first) {
+  const page = document.getElementById(decodeURIComponent(location.hash.slice(1))) || pages[0];
+  if (!pages.includes(page)) return;
+  pages.forEach(p => p.classList.toggle("shown", p === page));
+  links.forEach(a => a.hash === "#" + page.id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.title = page === pages[0] ? title : page.querySelector("h2").textContent + " - " + title;
+  if (narrow.matches) menu.open = false;
+  if (first !== true) scrollTo(0, 0);
+}
+function find() {
+  const typed = box.value.toLowerCase().split(/\s+/).filter(Boolean);
+  links.forEach(a => a.hidden = !typed.every(w => words.get(a.hash.slice(1)).includes(w)));
+  document.querySelectorAll("nav a.section").forEach(a => {
+    if (a.nextElementSibling.querySelector("a:not([hidden])")) a.hidden = false;
+  });
+  none.hidden = links.some(a => !a.hidden);
+}
+document.body.classList.add("one");
+box.hidden = false;
+box.addEventListener("input", find);
+box.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const a = links.find(a => !a.hidden && !a.classList.contains("section"));
+  if (a && box.value.trim()) location.hash = a.hash;
+});
+menu.addEventListener("toggle", () => { if (!narrow.matches) menu.open = true; });
+narrow.addEventListener("change", () => menu.open = !narrow.matches);
+addEventListener("hashchange", show);
+show(true);
+</script>
+</body>
+</html>
