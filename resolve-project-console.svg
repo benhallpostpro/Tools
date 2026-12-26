@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#202226"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="47.5" fill="none" stroke="#3a3d44" stroke-width="1"/>
+  <path d="M129.84,32.02 A96,96 0 1 1 94.38,217.92 L106.29,186.07 A62,62 0 1 0 129.19,66.01 Z" fill="#4c9be8"/><path d="M90.95,216.56 A96,96 0 0 1 32.09,123.81 L66.06,125.30 A62,62 0 0 0 104.07,185.20 Z" fill="#e2a91c"/><path d="M32.32,120.13 A96,96 0 0 1 65.40,55.22 L87.57,81.00 A62,62 0 0 0 66.21,122.92 Z" fill="#3fc1c9"/><path d="M68.24,52.87 A96,96 0 0 1 126.16,32.02 L126.81,66.01 A62,62 0 0 0 89.40,79.48 Z" fill="#f2731a"/>
+  <circle cx="128" cy="128" r="60" fill="#16171a"/>
+  <clipPath id="hole"><circle cx="128" cy="128" r="54"/></clipPath>
+  <g clip-path="url(#hole)"><rect x="84" y="104" width="20" height="13" rx="3" fill="#4f86b8"/><rect x="106" y="104" width="26" height="13" rx="3" fill="#e8792f"/><rect x="134" y="104" width="38" height="13" rx="3" fill="#8a5ac8"/><rect x="84" y="122" width="34" height="13" rx="3" fill="#e8792f"/><rect x="120" y="122" width="18" height="13" rx="3" fill="#4f86b8"/><rect x="140" y="122" width="32" height="13" rx="3" fill="#e0a52a"/><rect x="84" y="140" width="24" height="13" rx="3" fill="#8a5ac8"/><rect x="110" y="140" width="30" height="13" rx="3" fill="#4f86b8"/><rect x="142" y="140" width="30" height="13" rx="3" fill="#e8792f"/></g>
+</svg>
