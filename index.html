@@ -24,9 +24,11 @@ h3 { font-size: 19px; }
 .desc { margin: 8px 0 16px; }
 @media (min-width: 1080px) { .desc { min-height: 125px; } .needs { min-height: 42px; } }
 .needs { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.5; }
-.get { display: flex; align-items: center; gap: 14px; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .btn { background: var(--gold); color: #000; font-weight: 600; text-decoration: none; padding: 9px 20px; border-radius: 6px; }
 .btn:hover { background: #ffc864; }
+.help { color: var(--text); padding: 9px 4px; }
+.help:hover { color: var(--bright); }
 .ver { color: var(--muted); font-size: 14px; }
 details { border-top: 1px solid var(--line); font-size: 14px; }
 summary { padding: 12px 20px; cursor: pointer; }
@@ -51,7 +53,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
     <h3>Keyframe Editor Redux</h3>
     <p class="desc">A fast dope sheet for Fusion comps. Move, stretch, ease and copy keys, edit values and expressions, and play back with sound, all in one window.</p>
     <p class="needs">Resolve Studio 21, Python 3.11<br>Windows and Mac</p>
-    <div class="get"><a class="btn" href="https://github.com/benhallpostpro/Tools/releases/download/resolve-keyframe-editor/KeyframeEditorRedux.zip" aria-label="Download Keyframe Editor Redux">Download</a><span class="ver">Version 1.0.0</span></div>
+    <div class="get"><a class="btn" href="https://github.com/benhallpostpro/Tools/releases/download/resolve-keyframe-editor/KeyframeEditorRedux.zip" aria-label="Download Keyframe Editor Redux">Download</a><a class="help" href="resolve-keyframe-editor-help.html" aria-label="Keyframe Editor Redux help">Help</a><span class="ver">Version 1.0.0</span></div>
   </div>
   <details><summary>How to install</summary><div><ol><li>Install Python 3.11 and PySide6.</li><li>Copy the files into Resolve&#x27;s Scripts folder.</li><li>Open it from Workspace &gt; Scripts.</li></ol><p>The full steps are in the download.</p></div></details>
   <details><summary>What's new</summary><div><p>First numbered release. Tells you when an update is out.</p></div></details>
@@ -73,7 +75,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
     <h3>FileCache</h3>
     <p class="desc">Cache any point in a Fusion comp to disk, then render every cache on the timeline from one window without opening each comp.</p>
     <p class="needs">Resolve Studio 21, Python 3.11<br>Windows (Mac untested)</p>
-    <div class="get"><a class="btn" href="https://github.com/benhallpostpro/Tools/releases/download/resolve-filecache/FileCache.zip" aria-label="Download FileCache">Download</a><span class="ver">Version 1.0.0</span></div>
+    <div class="get"><a class="btn" href="https://github.com/benhallpostpro/Tools/releases/download/resolve-filecache/FileCache.zip" aria-label="Download FileCache">Download</a><a class="help" href="resolve-filecache-help.html" aria-label="FileCache help">Help</a><span class="ver">Version 1.0.0</span></div>
   </div>
   <details><summary>How to install</summary><div><ol><li>Install Python 3.11 and PySide6.</li><li>Copy the macro and the render manager into Resolve&#x27;s folders.</li><li>Restart Resolve once.</li></ol><p>The full steps are in the download.</p></div></details>
   <details><summary>What's new</summary><div><p><strong>FileCache macro 1.0.0</strong><br>First numbered release.</p><p><strong>FileCache Render Manager 1.0.0</strong><br>First numbered release. Tells you when an update is out.</p><p><strong>FileCache MI macro 1.0.0</strong><br>First numbered release.</p><p><strong>FileCache MI Render Manager 1.0.0</strong><br>First numbered release. Tells you when an update is out.</p></div></details>
