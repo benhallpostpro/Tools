@@ -15,6 +15,16 @@ h1, h2, h3 { color: var(--bright); font-weight: 600; margin: 0; text-wrap: balan
 h1 { font-size: 36px; line-height: 1.2; }
 .lead { margin: 10px 0 0; color: var(--muted); max-width: 56ch; }
 h2 { font-size: 20px; margin: 48px 0 16px; }
+.app { display: flex; gap: 28px; align-items: center; background: var(--panel); border: 1px solid #75591f; border-radius: 10px; padding: 26px 28px; margin-top: 36px; }
+.app > img { width: 104px; height: 104px; flex: none; }
+.app h2 { margin: 0; font-size: 22px; }
+.app p { margin: 6px 0 16px; max-width: 64ch; }
+.app .ver { flex-basis: auto; }
+.app details { border: 0; margin-top: 12px; }
+.app summary { padding: 0; color: var(--muted); }
+.app details p { margin: 6px 0 0; }
+.app .or { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+@media (max-width: 640px) { .app { flex-direction: column; align-items: flex-start; padding: 20px; gap: 16px; } .app > img { width: 72px; height: 72px; } }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 20px; align-items: start; }
 .tool { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .pic { background: var(--well); border-bottom: 1px solid var(--line); display: grid; place-items: center; padding: 28px; }
@@ -49,6 +59,16 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 <h1>Tools</h1>
 <p class="lead">Free to download. Each one tells you when a new version is out.</p>
 
+<section class="app">
+  <img src="tools-installer.svg" alt="">
+  <div>
+    <h2>Install them all with one app</h2>
+    <p>Pick the tools you want, and it puts them in the right folders. It shows when one has an update, and helps you set up Python, which the tools run on.</p>
+    <div class="get"><a class="btn" href="https://github.com/benhallpostpro/Tools/releases/download/tools-installer/ToolsInstaller.exe" aria-label="Download the Tools Installer">Download for Windows</a><span class="ver">Version 1.0.0 · 27 MB<span class="count" data-tool="tools-installer" data-zip="ToolsInstaller.exe" data-before="0"></span></span></div>
+    <details><summary>Windows says "Windows protected your PC"?</summary><p>That's because the app isn't signed yet. Check that you downloaded it from this page, then click More info, then Run anyway.</p></details>
+    <p class="or">On a Mac, or want just one? Each tool has its own download below.</p>
+  </div>
+</section>
 <h2>DaVinci Resolve</h2>
 <div class="grid">
 <article class="tool">
