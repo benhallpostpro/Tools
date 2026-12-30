@@ -1,0 +1,1055 @@
+{
+ "format": 1,
+ "app": {
+  "version": "1.0.0"
+ },
+ "programs": {
+  "DaVinci Resolve": {
+   "windows": [
+    "%PROGRAMDATA%/Blackmagic Design/DaVinci Resolve",
+    "%APPDATA%/Blackmagic Design/DaVinci Resolve"
+   ],
+   "mac": [
+    "/Library/Application Support/Blackmagic Design/DaVinci Resolve"
+   ],
+   "exe": "Resolve.exe"
+  }
+ },
+ "places": {
+  "resolve-scripts": {
+   "windows": "%APPDATA%/Blackmagic Design/DaVinci Resolve/Support/Fusion/Scripts/Utility",
+   "mac": "~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Utility"
+  },
+  "resolve-macros": {
+   "windows": "%APPDATA%/Blackmagic Design/DaVinci Resolve/Support/Fusion/Macros",
+   "mac": "~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Macros"
+  },
+  "resolve-plugins": {
+   "windows": "%PROGRAMDATA%/Blackmagic Design/DaVinci Resolve/Support/Workflow Integration Plugins",
+   "mac": "/Library/Application Support/Blackmagic Design/DaVinci Resolve/Workflow Integration Plugins"
+  }
+ },
+ "tools": [
+  {
+   "id": "resolve-keyframe-editor",
+   "name": "Keyframe Editor Redux",
+   "group": "DaVinci Resolve",
+   "short": "A fast dope sheet for Fusion comps, with sound.",
+   "about": "A fast dope sheet for Fusion comps. Move, stretch, ease and copy keys, edit values and expressions, and play back with sound, all in one window.",
+   "icon": "resolve-keyframe-editor.svg",
+   "help": "resolve-keyframe-editor-help.html",
+   "open": "In Resolve: Workspace > Scripts > Keyframe Editor Redux.",
+   "zip": "KeyframeEditorRedux.zip",
+   "size": 1362050,
+   "sha256": "ccd3429c3d9c3d80f5ccf3b18eb4fe7eba3ef6aa83ae822d5f9d19f1ade1298d",
+   "needs": {
+    "python": "3.11",
+    "packages": [
+     {
+      "pip": "PySide6",
+      "module": "PySide6",
+      "name": "PySide6"
+     },
+     {
+      "pip": "numpy",
+      "module": "numpy",
+      "name": "NumPy"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "keyframe-editor",
+     "name": "Keyframe Editor Redux",
+     "choice": null,
+     "version": "1.0.0",
+     "notes": "First numbered release. Tells you when an update is out.",
+     "restart": "never",
+     "find": {
+      "zip": "Utility/.backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_update.py",
+      "pattern": "^VERSION = \"([\\d.]+)\""
+     },
+     "files": [
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux.py",
+       "sha256": "4e2db57ec5c28b8f76d3f782953d6d3d31d3aca81ce12a7bc560fe0b0941c12b"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_api.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_api.py",
+       "sha256": "f79be43ee2ce3294e3c5edd21702ac0733e4116f51dfaa3ab0b1b4bed2e92566"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_defaults.json",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_defaults.json",
+       "sha256": "4c249cb100ad43d0f3da253374947559ed5c4f813a5725841ca7dbced548e988"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_icon.svg",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_icon.svg",
+       "sha256": "8969842d5bc4ebdef2a34bb44e352a2df722a2d6abfe134f50664160efc7ada4"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_setup.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_setup.py",
+       "sha256": "c3fcdb6156e5c18f55da2bbc2f2adb777e57c3a98d99f4a96208016b0b27ec3b"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_update.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_update.py",
+       "sha256": "69efa5a3e1b8c188f4de63b19826274cd554d6fa970eb000e78340bfb6aa1c12"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/Open Sans license.txt",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/Open Sans license.txt",
+       "sha256": "838388c9058227da6985463d4b55bc544fa02a70ffac48712a19c4ea1876fc99"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/OpenSans-Bold.ttf",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/OpenSans-Bold.ttf",
+       "sha256": "f7916a37377e38527d4306303cfe89b653b49b0a6b0b05c6b7593f7ab0248da8"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/OpenSans-BoldItalic.ttf",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/OpenSans-BoldItalic.ttf",
+       "sha256": "b08b454c8e47e7ba3cbb59c0e6a8344174363c034d581fe12cb3c6fc3942b6d3"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/OpenSans-Italic.ttf",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/OpenSans-Italic.ttf",
+       "sha256": "df8cd21a27b100aeb75454d0c4cb04bbf5d1cc54676cc35718189bf07b774000"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/OpenSans-Regular.ttf",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/OpenSans-Regular.ttf",
+       "sha256": "037236ed4bf58a85f67074c165d308260fd6be01c86d7df4e79ea16eb273f8c5"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/01-get-started/first-session.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/01-get-started/first-session.md",
+       "sha256": "150846f6db8cf661ddcb3957b93dde3413109b54b76326a27fe2db7b44158433"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/01-get-started/index.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/01-get-started/index.md",
+       "sha256": "31e5102777196b81805515bb309ad48849292ae463c71c1c76509ab16f96c071"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/01-get-started/the-window.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/01-get-started/the-window.md",
+       "sha256": "f41b9c23d95b64e2a1f21ca04cc91cf88e182481fea9550f54eb8a080463d293"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/02-editing/expressions-modifiers.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/02-editing/expressions-modifiers.md",
+       "sha256": "f37a843724c50f9cec0d39b5c6f43eddc386a24ee004807c997d1f06999ac538"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/02-editing/index.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/02-editing/index.md",
+       "sha256": "dbf2c3661390e3104deb2e3be406f991259a9abab63269a4f43e2c38ba10c4d1"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/02-editing/keys.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/02-editing/keys.md",
+       "sha256": "2802eebb939595df6729d0af27d467d9fbc9370148b46929322faa631be8207b"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/02-editing/media-ranges.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/02-editing/media-ranges.md",
+       "sha256": "9e9b2bc13cee7471190fc002ed253158d509c4188a753c57efc3399e37e3b8c0"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/02-editing/paths.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/02-editing/paths.md",
+       "sha256": "a25441258aab819bdaef7cc70bf587e868a81cbe603b27bb51d28a46e9fa8bc1"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/02-editing/values.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/02-editing/values.md",
+       "sha256": "bdabed0473511d64693c7880a82f06822c9dd0593705c9851468a6b8b819b2fc"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/03-working/audio.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/03-working/audio.md",
+       "sha256": "a94ba7c0d2b0d460fdd229a646aa1d7a9675f8934175403fe39ae471f3655bf3"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/03-working/index.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/03-working/index.md",
+       "sha256": "8e82b5decf64daff6b46692a5fa535d079526acd57c5dbdd2e9d8bc91d12b7fc"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/03-working/list-filters.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/03-working/list-filters.md",
+       "sha256": "7f24dd4548b98b26e0fe6249e63639102f283b897db6405923779c70939d4c1a"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/03-working/playback.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/03-working/playback.md",
+       "sha256": "9cf836b7271c2ae8c03b1c6c670439b62e53015ec204942465573021dfd09696"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/03-working/resolve.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/03-working/resolve.md",
+       "sha256": "4d4e6a6d625f11fb6608c14e8e988daefb0c96fbff499e51c65ce4eecd1099f2"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/04-reference/index.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/04-reference/index.md",
+       "sha256": "9e712fc921c37db153dd9cb7aefec40c05de3036e83764989113e5b54c093126"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/04-reference/keyboard.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/04-reference/keyboard.md",
+       "sha256": "9553c91316dfd5ccd2c1f22d135adaf3f15a346a067da528a358b3082ecc1b69"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/04-reference/settings.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/04-reference/settings.md",
+       "sha256": "6f9d38a39c53cd41243e410d54d6ff394c7d11d3e201e313b187e7d070ac3fba"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/05-help/index.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/05-help/index.md",
+       "sha256": "41b2fe5bcfd72fd2d410478d588216fe8d361a64d678bdf46aae3aae4759a7a1"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/05-help/troubleshooting.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/05-help/troubleshooting.md",
+       "sha256": "e3653c7ee8f06d8c198d7cebac0a5c5edbafb4bd8a1f629786069c4e2bf6f871"
+      },
+      {
+       "zip": "Utility/.backend/Keyframe_Editor_Redux/help/index.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Keyframe_Editor_Redux/help/index.md",
+       "sha256": "3e9c596162d997be7047454af671c1c45a4b62d104228e21e353181affaa8dde"
+      },
+      {
+       "zip": "Utility/Keyframe Editor Redux.py",
+       "place": "resolve-scripts",
+       "to": "Keyframe Editor Redux.py",
+       "sha256": "f1fdfb523c2c6286d830ced8b5a3dfd76443ad4ab6b9d99c9db04ccc41a564b1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "resolve-illustrator-bridge",
+   "name": "Illustrator Resolve Bridge",
+   "group": "DaVinci Resolve",
+   "short": "Send Illustrator or Inkscape shapes to Fusion as editable shape nodes.",
+   "about": "Copy shapes in Illustrator or Inkscape and send them to Fusion as editable shape nodes, with text, holes, strokes and opacity kept.",
+   "icon": "resolve-illustrator-bridge.svg",
+   "open": "In Resolve: Workspace > Scripts > Illustrator Resolve Bridge.",
+   "zip": "IllustratorResolveBridge.zip",
+   "size": 385354,
+   "sha256": "04edd75d804ac192eccd772266041316a7194dfe65260740998b1d49279bb8db",
+   "needs": {
+    "python": "3.11",
+    "packages": [
+     {
+      "pip": "PySide6",
+      "module": "PySide6",
+      "name": "PySide6"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "illustrator-bridge",
+     "name": "Illustrator Resolve Bridge",
+     "choice": null,
+     "version": "1.0.0",
+     "notes": "First numbered release. Tells you when an update is out.",
+     "restart": "never",
+     "find": {
+      "zip": "Utility/.backend/Illustrator_Resolve_Bridge/illustrator_resolve_bridge_update.py",
+      "pattern": "^VERSION = \"([\\d.]+)\""
+     },
+     "files": [
+      {
+       "zip": "Utility/.backend/Illustrator_Resolve_Bridge/Illustrator_Resolve_Bridge.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Illustrator_Resolve_Bridge/Illustrator_Resolve_Bridge.py",
+       "sha256": "408be349a01bbff8f7596982f3d29d52e02552a0ab8e66e0b2cc9603fb9db245"
+      },
+      {
+       "zip": "Utility/.backend/Illustrator_Resolve_Bridge/Illustrator_Resolve_Bridge_icon.svg",
+       "place": "resolve-scripts",
+       "to": ".backend/Illustrator_Resolve_Bridge/Illustrator_Resolve_Bridge_icon.svg",
+       "sha256": "56ea861322a0f70128061281e395e6b2a6918a74f07b065d17bc1bfe02c5e022"
+      },
+      {
+       "zip": "Utility/.backend/Illustrator_Resolve_Bridge/Open Sans license.txt",
+       "place": "resolve-scripts",
+       "to": ".backend/Illustrator_Resolve_Bridge/Open Sans license.txt",
+       "sha256": "838388c9058227da6985463d4b55bc544fa02a70ffac48712a19c4ea1876fc99"
+      },
+      {
+       "zip": "Utility/.backend/Illustrator_Resolve_Bridge/OpenSans-Bold.ttf",
+       "place": "resolve-scripts",
+       "to": ".backend/Illustrator_Resolve_Bridge/OpenSans-Bold.ttf",
+       "sha256": "f7916a37377e38527d4306303cfe89b653b49b0a6b0b05c6b7593f7ab0248da8"
+      },
+      {
+       "zip": "Utility/.backend/Illustrator_Resolve_Bridge/OpenSans-BoldItalic.ttf",
+       "place": "resolve-scripts",
+       "to": ".backend/Illustrator_Resolve_Bridge/OpenSans-BoldItalic.ttf",
+       "sha256": "b08b454c8e47e7ba3cbb59c0e6a8344174363c034d581fe12cb3c6fc3942b6d3"
+      },
+      {
+       "zip": "Utility/.backend/Illustrator_Resolve_Bridge/OpenSans-Italic.ttf",
+       "place": "resolve-scripts",
+       "to": ".backend/Illustrator_Resolve_Bridge/OpenSans-Italic.ttf",
+       "sha256": "df8cd21a27b100aeb75454d0c4cb04bbf5d1cc54676cc35718189bf07b774000"
+      },
+      {
+       "zip": "Utility/.backend/Illustrator_Resolve_Bridge/OpenSans-Regular.ttf",
+       "place": "resolve-scripts",
+       "to": ".backend/Illustrator_Resolve_Bridge/OpenSans-Regular.ttf",
+       "sha256": "037236ed4bf58a85f67074c165d308260fd6be01c86d7df4e79ea16eb273f8c5"
+      },
+      {
+       "zip": "Utility/.backend/Illustrator_Resolve_Bridge/OpenSans-SemiBold.ttf",
+       "place": "resolve-scripts",
+       "to": ".backend/Illustrator_Resolve_Bridge/OpenSans-SemiBold.ttf",
+       "sha256": "5e8d9e1a89083cd1b0849993fe2f3acc9aa33b7f439f7e8616872f6897f30684"
+      },
+      {
+       "zip": "Utility/.backend/Illustrator_Resolve_Bridge/illustrator_resolve_bridge_clipboard.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Illustrator_Resolve_Bridge/illustrator_resolve_bridge_clipboard.py",
+       "sha256": "6413e0b81b0f6445487a27a73e9adb4afb68f729b53909b7835016fe4298fac4"
+      },
+      {
+       "zip": "Utility/.backend/Illustrator_Resolve_Bridge/illustrator_resolve_bridge_setup.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Illustrator_Resolve_Bridge/illustrator_resolve_bridge_setup.py",
+       "sha256": "c67c46c7980d77e49d5484fc45a2a5e69406a5997ed9b186671048133a174272"
+      },
+      {
+       "zip": "Utility/.backend/Illustrator_Resolve_Bridge/illustrator_resolve_bridge_sources/__init__.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Illustrator_Resolve_Bridge/illustrator_resolve_bridge_sources/__init__.py",
+       "sha256": "80be7ad221aef8ec9dfebe4985609e4e8bb8b3397f4452d6c22b4a08910fb4ff"
+      },
+      {
+       "zip": "Utility/.backend/Illustrator_Resolve_Bridge/illustrator_resolve_bridge_sources/common.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Illustrator_Resolve_Bridge/illustrator_resolve_bridge_sources/common.py",
+       "sha256": "345865270cc97471985037f95b6c0ac938473a239d4a70bc9d4b26467807bb94"
+      },
+      {
+       "zip": "Utility/.backend/Illustrator_Resolve_Bridge/illustrator_resolve_bridge_sources/illustrator.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Illustrator_Resolve_Bridge/illustrator_resolve_bridge_sources/illustrator.py",
+       "sha256": "de5260034cd8f722eb5472d57a959fe77cc57d45a91bd076963865f64e6ce5d2"
+      },
+      {
+       "zip": "Utility/.backend/Illustrator_Resolve_Bridge/illustrator_resolve_bridge_sources/inkscape.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Illustrator_Resolve_Bridge/illustrator_resolve_bridge_sources/inkscape.py",
+       "sha256": "b9d251b08b9fb087632af72fdfcc9a53ee5e009795e5a6e49f265234a43255bb"
+      },
+      {
+       "zip": "Utility/.backend/Illustrator_Resolve_Bridge/illustrator_resolve_bridge_update.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Illustrator_Resolve_Bridge/illustrator_resolve_bridge_update.py",
+       "sha256": "f50d18042fdca627c859ba2aa60895a39ee0ef1c30bbd05b317e9704981e6f95"
+      },
+      {
+       "zip": "Utility/Illustrator Resolve Bridge.py",
+       "place": "resolve-scripts",
+       "to": "Illustrator Resolve Bridge.py",
+       "sha256": "c620b8c3a90e675a0afc36f37edfd47d5af3664a0ad7f694439385bc096f9311"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "resolve-filecache",
+   "name": "File Cache + Manager",
+   "group": "DaVinci Resolve",
+   "short": "Cache any point in a Fusion comp to disk, and render every cache from one window.",
+   "about": "Cache any point in a Fusion comp to disk, then render every cache on the timeline from one window without opening each comp.",
+   "icon": "resolve-filecache.svg",
+   "help": "resolve-filecache-help.html",
+   "choose": "resolve-filecache-help.html",
+   "open": "The node: on Resolve's Fusion page, in the Macros part of the effects or tool list.\nThe render manager: Workspace > Workflow Integrations.",
+   "zip": "FileCache.zip",
+   "size": 201875,
+   "sha256": "9436aab749aa06db558e39027b2fb0a63c17318d9be62e56100fe67f3a3e0c2a",
+   "needs": {
+    "python": "3.11",
+    "packages": [
+     {
+      "pip": "PySide6",
+      "module": "PySide6",
+      "name": "PySide6"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "loader-macro",
+     "name": "FileCache macro",
+     "choice": "Loader version",
+     "version": "1.0.0",
+     "notes": "First numbered release.",
+     "restart": "first",
+     "find": {
+      "zip": "Loader/Macro/File_Cache.setting",
+      "pattern": "L\\.RELEASE = '([\\d.]+)'"
+     },
+     "files": [
+      {
+       "zip": "Loader/Macro/File_Cache.setting",
+       "place": "resolve-macros",
+       "to": "File_Cache.setting",
+       "sha256": "8286bb5bf35f73efc7bee8f26928c8eccadd6c8d5dd73e32c6f77ae463866176",
+       "keep": {
+        "defaults": "File_Cache.defaults",
+        "anchor": "OutputFormat = Input { Value = FuID { \"OpenEXRFormat\" }, },",
+        "keys": [
+         "BitDepthSelector",
+         "CompressionSelector",
+         "RenderFrames",
+         "Handles",
+         "TestFirst",
+         "TestLast"
+        ]
+       },
+       "plain": "7e962873c8cd612b6655c7cc533a4da9404fcdfc7a87102514c9d01c65cfc2e9"
+      }
+     ]
+    },
+    {
+     "id": "loader-manager",
+     "name": "FileCache Render Manager",
+     "choice": "Loader version",
+     "version": "1.0.0",
+     "notes": "First numbered release. Tells you when an update is out.",
+     "restart": "first",
+     "find": {
+      "zip": "Loader/Render Manager/FileCache_Render_Manager/fcrm_update.py",
+      "pattern": "^VERSION = \"([\\d.]+)\""
+     },
+     "files": [
+      {
+       "zip": "Loader/Render Manager/FileCache Render Manager.py",
+       "place": "resolve-plugins",
+       "to": "FileCache Render Manager.py",
+       "sha256": "d91970509e69a66c3910d160f2e64f1771f54eb591ba0f550256965325819293"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/fcrm_core.py",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/fcrm_core.py",
+       "sha256": "b430257c7a4226c38563c9e54035e8cc7fa284cc9b46dad7833d253ac02ec4a7"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/fcrm_help.py",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/fcrm_help.py",
+       "sha256": "61ce312779118a93897a985a19dc1ef98f7b045cc92a8eeb3e8d06ea39ca5187"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/fcrm_update.py",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/fcrm_update.py",
+       "sha256": "2d6b34146a12f755472920e8bcff3a2419754e1411bcd3f09dfd830a1209e52a"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/fcrm_window.py",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/fcrm_window.py",
+       "sha256": "9a65dbb6a3ad06be56b56702f4f836e0f3991a94c51c959ac313fb3df76a5329"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/01-get-started/first-cache.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/01-get-started/first-cache.md",
+       "sha256": "b773b184748855a72ab179deab137fd1e32b558856a2505f7bb618aed176ca2a"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/01-get-started/index.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/01-get-started/index.md",
+       "sha256": "50e185c4c32b1e91841a365fdb275881a617916fd5590dd8cb40ee0760023ca7"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/01-get-started/install.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/01-get-started/install.md",
+       "sha256": "288a16932193970b28a60d9b799075f714a330e8fc465605d44509a90257eab7"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/01-get-started/the-window.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/01-get-started/the-window.md",
+       "sha256": "cb747d1dba22bcc318528dda9453dbd09ce5e9d27dd5bd612aa3149e82a6c008"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/02-node/finding.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/02-node/finding.md",
+       "sha256": "12039e082c88cce0d82074e1d549eadc99ed1ed3a5617c3b96540002fc535229"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/02-node/format.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/02-node/format.md",
+       "sha256": "87a178a268c4dc873e137125e552117094cc1db84e3bdde02e34928c25b8f418"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/02-node/index.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/02-node/index.md",
+       "sha256": "2930738d4f1ac88526a0f64fcd6641e33c353b0c861b250d6639831e29286db2"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/02-node/loading.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/02-node/loading.md",
+       "sha256": "038dc76c94d5d1407ffb9ca81d6aa11fddf0ea879906cd9e6ae05434ec147625"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/02-node/rendering.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/02-node/rendering.md",
+       "sha256": "75607e341c170d2acf3421101f39c2af679c5bf76d500e2e8db29ee97ec16717"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/02-node/versions.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/02-node/versions.md",
+       "sha256": "8dc4dcf659d02553e4a813d2cbcea7965daa72ee000f3a598407df72bb37a803"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/03-manager/copied-clips.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/03-manager/copied-clips.md",
+       "sha256": "4e9bc03706a531806149e817956db3409515f7f92761d91464d680d64f24b81a"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/03-manager/index.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/03-manager/index.md",
+       "sha256": "910595039baf45b43116c8535bc5bfd845e631601ac3f695d7ec536260db95d2"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/03-manager/list-timeline.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/03-manager/list-timeline.md",
+       "sha256": "808aaaf1fe2b26c8d782d10920ed4dd5635c01c7d9ff4517e605b898d3d8883a"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/03-manager/rendering.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/03-manager/rendering.md",
+       "sha256": "cb77b25518da80f337fcb8b405da39db7d0839c8499d127a4a673481ebba22e4"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/03-manager/updating.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/03-manager/updating.md",
+       "sha256": "c717ad13c14b994bbab2e5cb0d37af46c6cfb1331f5670611bf650cbf645a054"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/04-reference/controls.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/04-reference/controls.md",
+       "sha256": "e1a4c31db1c0491a63926f41fb2a0e9982c9b774925f19e2dad36091cbe9c985"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/04-reference/files.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/04-reference/files.md",
+       "sha256": "46b6d64d9b44e0001c5bcd907f60950091e382b0a3bf51da53ae808c8bc4c44e"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/04-reference/index.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/04-reference/index.md",
+       "sha256": "f86e4be3a5b7b24607acac47894689c4b2b33c7c298757989a8d5d0efa920450"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/04-reference/status.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/04-reference/status.md",
+       "sha256": "89421f1b54ca7faf58276d070fe73e65d23cea2493fbfa79dfc7e0e0a345679b"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/05-help/index.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/05-help/index.md",
+       "sha256": "99903c795a5f41ad567132355512680db639aad3a7ba211c53234bbe810d3825"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/05-help/troubleshooting.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/05-help/troubleshooting.md",
+       "sha256": "9283286a2daab73e125bdc916a15b0d0cc72e7cc6f9facef2da1867a59df2a32"
+      },
+      {
+       "zip": "Loader/Render Manager/FileCache_Render_Manager/help/index.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_Render_Manager/help/index.md",
+       "sha256": "e0c95b6f16a485a4abdd09091f67730cd7dde5c94afe63cac33850f20cbb3981"
+      }
+     ]
+    },
+    {
+     "id": "mediain-macro",
+     "name": "FileCache MI macro",
+     "choice": "MediaIn version",
+     "version": "1.0.0",
+     "notes": "First numbered release.",
+     "restart": "first",
+     "find": {
+      "zip": "MediaIn/Macro/File_Cache_MI.setting",
+      "pattern": "L\\.RELEASE = '([\\d.]+)'"
+     },
+     "files": [
+      {
+       "zip": "MediaIn/Macro/File_Cache_MI.setting",
+       "place": "resolve-macros",
+       "to": "File_Cache_MI.setting",
+       "sha256": "546d2225a700c7a982a2826c9802e58bcb9db30b440a3e17882bf54ef47ab36d",
+       "keep": {
+        "defaults": "File_Cache_MI.defaults",
+        "anchor": "OutputFormat = Input { Value = FuID { \"OpenEXRFormat\" }, },",
+        "keys": [
+         "BitDepthSelector",
+         "CompressionSelector",
+         "RenderFrames",
+         "Handles",
+         "TestFirst",
+         "TestLast"
+        ]
+       },
+       "plain": "0d0aa8879f05474f5378217e509ece5bd905651f144ee9b7de48fd5b924fc0b5"
+      }
+     ]
+    },
+    {
+     "id": "mediain-manager",
+     "name": "FileCache MI Render Manager",
+     "choice": "MediaIn version",
+     "version": "1.0.0",
+     "notes": "First numbered release. Tells you when an update is out.",
+     "restart": "first",
+     "find": {
+      "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/fcrm_update.py",
+      "pattern": "^VERSION = \"([\\d.]+)\""
+     },
+     "files": [
+      {
+       "zip": "MediaIn/Render Manager/FileCache MI Render Manager.py",
+       "place": "resolve-plugins",
+       "to": "FileCache MI Render Manager.py",
+       "sha256": "542426e7f35148f9fa605152940e0bb365cb61c666b7e2fe903f0d44496affb8"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/fcrm_core.py",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/fcrm_core.py",
+       "sha256": "2f8f00f607fc97e2d3533ed1de8dd351a1b61a4c55e16639343f9ee962e73489"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/fcrm_help.py",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/fcrm_help.py",
+       "sha256": "61ce312779118a93897a985a19dc1ef98f7b045cc92a8eeb3e8d06ea39ca5187"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/fcrm_update.py",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/fcrm_update.py",
+       "sha256": "3d77a4a3aac4cdc1f2497f997050221201d1514aa79d97ab5c67bc18f8ec904f"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/fcrm_window.py",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/fcrm_window.py",
+       "sha256": "564fff43007fe648d2eb391bc097a9191b57b3f40744b8738d4d99036624c61d"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/01-get-started/first-cache.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/01-get-started/first-cache.md",
+       "sha256": "b773b184748855a72ab179deab137fd1e32b558856a2505f7bb618aed176ca2a"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/01-get-started/index.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/01-get-started/index.md",
+       "sha256": "50e185c4c32b1e91841a365fdb275881a617916fd5590dd8cb40ee0760023ca7"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/01-get-started/install.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/01-get-started/install.md",
+       "sha256": "288a16932193970b28a60d9b799075f714a330e8fc465605d44509a90257eab7"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/01-get-started/the-window.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/01-get-started/the-window.md",
+       "sha256": "cb747d1dba22bcc318528dda9453dbd09ce5e9d27dd5bd612aa3149e82a6c008"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/02-node/finding.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/02-node/finding.md",
+       "sha256": "12039e082c88cce0d82074e1d549eadc99ed1ed3a5617c3b96540002fc535229"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/02-node/format.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/02-node/format.md",
+       "sha256": "87a178a268c4dc873e137125e552117094cc1db84e3bdde02e34928c25b8f418"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/02-node/index.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/02-node/index.md",
+       "sha256": "2930738d4f1ac88526a0f64fcd6641e33c353b0c861b250d6639831e29286db2"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/02-node/loading.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/02-node/loading.md",
+       "sha256": "038dc76c94d5d1407ffb9ca81d6aa11fddf0ea879906cd9e6ae05434ec147625"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/02-node/rendering.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/02-node/rendering.md",
+       "sha256": "75607e341c170d2acf3421101f39c2af679c5bf76d500e2e8db29ee97ec16717"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/02-node/versions.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/02-node/versions.md",
+       "sha256": "8dc4dcf659d02553e4a813d2cbcea7965daa72ee000f3a598407df72bb37a803"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/03-manager/copied-clips.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/03-manager/copied-clips.md",
+       "sha256": "4e9bc03706a531806149e817956db3409515f7f92761d91464d680d64f24b81a"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/03-manager/index.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/03-manager/index.md",
+       "sha256": "910595039baf45b43116c8535bc5bfd845e631601ac3f695d7ec536260db95d2"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/03-manager/list-timeline.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/03-manager/list-timeline.md",
+       "sha256": "808aaaf1fe2b26c8d782d10920ed4dd5635c01c7d9ff4517e605b898d3d8883a"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/03-manager/rendering.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/03-manager/rendering.md",
+       "sha256": "cb77b25518da80f337fcb8b405da39db7d0839c8499d127a4a673481ebba22e4"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/03-manager/updating.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/03-manager/updating.md",
+       "sha256": "c717ad13c14b994bbab2e5cb0d37af46c6cfb1331f5670611bf650cbf645a054"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/04-reference/controls.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/04-reference/controls.md",
+       "sha256": "e1a4c31db1c0491a63926f41fb2a0e9982c9b774925f19e2dad36091cbe9c985"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/04-reference/files.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/04-reference/files.md",
+       "sha256": "46b6d64d9b44e0001c5bcd907f60950091e382b0a3bf51da53ae808c8bc4c44e"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/04-reference/index.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/04-reference/index.md",
+       "sha256": "f86e4be3a5b7b24607acac47894689c4b2b33c7c298757989a8d5d0efa920450"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/04-reference/status.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/04-reference/status.md",
+       "sha256": "89421f1b54ca7faf58276d070fe73e65d23cea2493fbfa79dfc7e0e0a345679b"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/05-help/index.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/05-help/index.md",
+       "sha256": "99903c795a5f41ad567132355512680db639aad3a7ba211c53234bbe810d3825"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/05-help/troubleshooting.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/05-help/troubleshooting.md",
+       "sha256": "9283286a2daab73e125bdc916a15b0d0cc72e7cc6f9facef2da1867a59df2a32"
+      },
+      {
+       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/index.md",
+       "place": "resolve-plugins",
+       "to": "FileCache_MI_Render_Manager/help/index.md",
+       "sha256": "e0c95b6f16a485a4abdd09091f67730cd7dde5c94afe63cac33850f20cbb3981"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "resolve-project-console",
+   "name": "The Project Console",
+   "group": "DaVinci Resolve",
+   "short": "Your whole project at a glance, and what fills your disk.",
+   "about": "See your whole Resolve project at a glance: media, caches, timelines, Fusion comps, grades and renders. Find what fills your disk, and clear out the caches nothing uses.",
+   "icon": "resolve-project-console.svg",
+   "help": "resolve-project-console-help.html",
+   "open": "In Resolve: Workspace > Workflow Integrations > The Project Console.",
+   "zip": "TheProjectConsole.zip",
+   "size": 120487,
+   "sha256": "133b2404850df2d1ff747d2a70de2f5022bcead50562b8af6efeec5afb6baee0",
+   "needs": {
+    "python": "3.11",
+    "packages": [
+     {
+      "pip": "PySide6",
+      "module": "PySide6",
+      "name": "PySide6"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "project-console",
+     "name": "The Project Console",
+     "choice": null,
+     "version": "1.0.0",
+     "notes": "First numbered release. Tells you when an update is out.",
+     "restart": "first",
+     "find": {
+      "zip": "Workflow Integration Plugins/The Project Console.py",
+      "pattern": "^VERSION = \"([\\d.]+)\""
+     },
+     "files": [
+      {
+       "zip": "Workflow Integration Plugins/The Project Console.py",
+       "place": "resolve-plugins",
+       "to": "The Project Console.py",
+       "sha256": "a45119acdb1634e8cb7d4155006202555cbca88809b04b46b1089290a783f371"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/console_help.py",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/console_help.py",
+       "sha256": "03ec0c6eab3bef917673915ad1c6d86cfb2ba9872c54d10322d2dcb5b0260246"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/01-get-started/free-space.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/01-get-started/free-space.md",
+       "sha256": "cd5f66f0e0438564fe6941a3f84d5a7bba6add5236ec3a599ff0773475f4d416"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/01-get-started/index.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/01-get-started/index.md",
+       "sha256": "a3e16ae3ae0d76bb87260bbccd0046ca8a886c3a505c8ab3f640f6d03d488a0b"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/01-get-started/install.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/01-get-started/install.md",
+       "sha256": "5976c66d6ba58c3d462d1efd38b9657536012b1a1716c67ec81c9088bf981af1"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/01-get-started/the-window.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/01-get-started/the-window.md",
+       "sha256": "eebcc75ddd7680f798e8cb4aaf7196129247b041af388f652eaa80085b5602a9"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/02-tabs/caches.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/02-tabs/caches.md",
+       "sha256": "e4c9800dade1e717e06c03b9be9d90b010d3913cc5f2df95ae85c2d58c29a1a5"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/02-tabs/color.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/02-tabs/color.md",
+       "sha256": "452769dd095d6e4a85df65e8192980d1d380e692257fa4c68d16889ed9f489fb"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/02-tabs/deliverables.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/02-tabs/deliverables.md",
+       "sha256": "a4d58f26d22bf01a1ddef2652f3128bc3b7ed173729987a5cf3455689599ffc1"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/02-tabs/fusion.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/02-tabs/fusion.md",
+       "sha256": "f022eca3fdfc37fecf93bfa839c9af8e2637edd10463eae5431e286a653dec53"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/02-tabs/index.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/02-tabs/index.md",
+       "sha256": "6e8c98e346a5fa5fce7b428d435a4d188900d73b32a2302927d5448ff58db771"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/02-tabs/media.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/02-tabs/media.md",
+       "sha256": "2905a943b5770dbef2d7b86e9a933647b7de9620f06adf6586777822814f3de6"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/02-tabs/overview.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/02-tabs/overview.md",
+       "sha256": "bb53447487d5d6dcdfbdc161a4ece37378070cac46f53ef507189b3a85281a7f"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/02-tabs/timelines.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/02-tabs/timelines.md",
+       "sha256": "6060abe3e49a20ba59fe5e8f883a36c6c2b010ba72ecab9d14c1e1f46f66007c"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/03-working/deleting.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/03-working/deleting.md",
+       "sha256": "4204924edad874f250c67cdc3465039cdf99d12e2ce4ed37c1918e5c31daff6b"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/03-working/export.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/03-working/export.md",
+       "sha256": "dded80c01d02da4a1a0ac63c1f8f153954844705db02147fc8205cc395268f35"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/03-working/filecache.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/03-working/filecache.md",
+       "sha256": "0044c0d482a30abaf2b7f6c7eceb23ae299faf10c7dfe0c4c037bb3d67e45d17"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/03-working/index.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/03-working/index.md",
+       "sha256": "a5cab4a0f81d62332817e5ae018a8ec4eaf10bb93e11786b38e7eea528fea0c6"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/03-working/open-comp.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/03-working/open-comp.md",
+       "sha256": "34e54393c95b1ed7101ac8050fc2c80a497a005e95324dc1be55ecc6becf477c"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/03-working/timeline-view.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/03-working/timeline-view.md",
+       "sha256": "0e190099175f4b99ef205dcddf1cb352e545c18d161e590249ee19a57075914f"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/03-working/updating.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/03-working/updating.md",
+       "sha256": "b6fd8ab1e7331b4f3331dc365af0bd73f62b75fdc4a89df0a8efe42bb6954798"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/04-reference/files.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/04-reference/files.md",
+       "sha256": "ad5c28fdb640c3da462e72f1e033babd9d383dbd887866352b37585c35998ce1"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/04-reference/index.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/04-reference/index.md",
+       "sha256": "fb570fe43e33ba68b9beb1dfc91154f57d7c4fdeeaabc3d2b9d2e7aead946a4d"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/04-reference/keys.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/04-reference/keys.md",
+       "sha256": "52c2a396ba257090899e2767fee333164b8a19da5460147365f378dc08d660e6"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/04-reference/status.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/04-reference/status.md",
+       "sha256": "8820bfff8adbfb95ff49a5acc77b1c8d58f231a97e63f2b070d60d4bcd94f0f4"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/05-help/index.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/05-help/index.md",
+       "sha256": "517ff939b10b602cac256a5babf4984cb0bf878c5adb6345fb58304570ce8ee6"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/05-help/troubleshooting.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/05-help/troubleshooting.md",
+       "sha256": "dc7bbaccf3c07b4fd23567c1e39c1e86d6e5398ff9b92f0744c995eeb62bc017"
+      },
+      {
+       "zip": "Workflow Integration Plugins/The_Project_Console/help/index.md",
+       "place": "resolve-plugins",
+       "to": "The_Project_Console/help/index.md",
+       "sha256": "0fa38a8b7334ad49099754ba65ffc6831ba70607a402680e5ce3a90f14d6571f"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
