@@ -1,7 +1,7 @@
 {
  "format": 1,
  "app": {
-  "version": "1.0.0"
+  "version": "1.1.0"
  },
  "programs": {
   "DaVinci Resolve": {
@@ -1266,6 +1266,7 @@
    "id": "resolve-3d-texture-set",
    "name": "3D Texture Set",
    "group": "DaVinci Resolve",
+   "section": "Macros & Scripts",
    "short": "Four macros to move, scale and rotate UVs, and to texture without them.",
    "about": "Four macros for Fusion's 3D. Move, scale, rotate and flip the UVs of a mesh or a single texture, or project a texture from three sides with blended edges and no UVs at all.",
    "icon": "resolve-3d-texture-set.svg",
@@ -1349,6 +1350,7 @@
    "id": "resolve-select-nodes",
    "name": "Select Upstream & Downstream",
    "group": "DaVinci Resolve",
+   "section": "Macros & Scripts",
    "short": "Select everything feeding a node, or everything it feeds, with a key.",
    "about": "Two scripts for the flow editor, made to be given a key. One selects everything feeding the selected node, the other everything it feeds.",
    "icon": "resolve-select-nodes.svg",
