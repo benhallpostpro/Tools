@@ -1137,6 +1137,50 @@
      ]
     }
    ]
+  },
+  {
+   "id": "resolve-select-nodes",
+   "name": "Select Upstream & Downstream",
+   "group": "DaVinci Resolve",
+   "short": "Select everything feeding a node, or everything it feeds, with a key.",
+   "about": "Two scripts for the flow editor, made to be given a key. One selects everything feeding the selected node, the other everything it feeds.",
+   "icon": "resolve-select-nodes.svg",
+   "open": "Give each one a key: DaVinci Resolve > Keyboard Customization, and search for Select_.\nOr, on the Fusion page: Workspace > Scripts > Select_Upstream_Nodes or Select_Downstream_Nodes.",
+   "zip": "SelectUpstreamDownstream.zip",
+   "size": 12071,
+   "sha256": "121e500c378154e57ed878de01650aa2510a8e9f57f69a90220b51a896476dc6",
+   "needs": {
+    "python": "3.11",
+    "packages": []
+   },
+   "parts": [
+    {
+     "id": "select-nodes",
+     "name": "Select Upstream and Downstream",
+     "choice": null,
+     "version": "1.0.0",
+     "notes": "First numbered release.",
+     "restart": "first",
+     "find": {
+      "zip": "Comp/Select_Upstream_Nodes.py",
+      "pattern": "^VERSION = \"([\\d.]+)\""
+     },
+     "files": [
+      {
+       "zip": "Comp/Select_Downstream_Nodes.py",
+       "place": "resolve-comp-scripts",
+       "to": "Select_Downstream_Nodes.py",
+       "sha256": "9beb22455607a270cc0b22785ddb2f076abfa358146f5f8da391903c2d8394b3"
+      },
+      {
+       "zip": "Comp/Select_Upstream_Nodes.py",
+       "place": "resolve-comp-scripts",
+       "to": "Select_Upstream_Nodes.py",
+       "sha256": "e780150c473b6e25bdbe891c4a09b6dfcd80bb523a0c0f16a30c8e5a2dc4fc74"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
