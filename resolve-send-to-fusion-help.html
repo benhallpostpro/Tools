@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send to Fusion Help</title>
+<style>
+@font-face { font-family: "Open Sans"; src: url(OpenSans-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "Open Sans"; src: url(OpenSans-SemiBold.ttf); font-weight: 600; }
+:root { --page: #18181b; --panel: #202024; --well: #141417; --line: #35353c; --text: #d4d4d4; --bright: #fff; --muted: #a0a0a8; --gold: #ffb432; }
+* { box-sizing: border-box; }
+html { scrollbar-color: #4a4a52 var(--page); }
+body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.6 "Open Sans", system-ui, sans-serif; }
+header { border-bottom: 1px solid var(--line); }
+.bar { max-width: 1120px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.bar img { width: 44px; height: 44px; }
+h1 { font-size: 22px; line-height: 1.25; font-weight: 600; color: var(--bright); margin: 0; flex: 1; min-width: 200px; }
+.bar a { color: var(--text); text-decoration: none; }
+.bar a:hover { color: var(--bright); }
+.bar .btn { background: var(--gold); color: #000; font-weight: 600; padding: 8px 18px; border-radius: 6px; }
+.bar .btn:hover { background: #ffc864; color: #000; }
+.layout { max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: start; }
+nav { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 28px 4px 28px 0; font-size: 15px; scrollbar-width: thin; }
+nav summary { display: none; }
+input { width: 100%; background: var(--well); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 8px 11px; font: inherit; margin-bottom: 14px; }
+input::placeholder { color: var(--muted); }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav a { display: block; padding: 4px 11px; border-radius: 6px; color: var(--text); text-decoration: none; }
+nav a:hover { color: var(--bright); background: var(--panel); }
+nav a.section { color: var(--gold); font-weight: 600; margin-top: 12px; }
+nav a[aria-current] { background: #2c2c32; color: var(--bright); }
+.none { color: var(--muted); padding: 4px 11px; margin: 0; }
+main { padding-top: 32px; min-width: 0; }
+article { max-width: 720px; }
+article + article { margin-top: 56px; }
+.one article { display: none; margin: 0; scroll-margin-top: 100vh; }
+.one article.shown { display: block; }
+h2, h3, h4 { color: var(--bright); font-weight: 600; line-height: 1.3; margin: 0; text-wrap: balance; }
+h2 { font-size: 30px; margin-bottom: 16px; }
+h3 { font-size: 20px; margin: 36px 0 10px; }
+h4 { font-size: 16px; margin: 26px 0 8px; }
+p, article ul, article ol { margin: 0 0 14px; }
+article ul, article ol { padding-left: 24px; }
+li { margin-bottom: 5px; }
+nav li { margin: 0; }
+strong { color: var(--bright); font-weight: 600; }
+article a { color: var(--gold); }
+code { background: #2a2a30; border-radius: 4px; padding: 1px 6px; font: 14px/1.5 Consolas, Menlo, monospace; overflow-wrap: anywhere; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin: 20px 0; }
+.box.warning { border-color: #a8553c; }
+.wide { overflow-x: auto; margin: 0 0 20px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); min-width: 110px; }
+th { color: var(--muted); font-weight: 600; }
+a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+[hidden] { display: none !important; }
+@media (max-width: 800px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  nav { position: static; max-height: none; padding: 16px 0 0; }
+  nav summary { display: block; cursor: pointer; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+  nav details[open] summary { margin-bottom: 12px; }
+  main { padding-top: 24px; }
+  h2 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<img src="resolve-send-to-fusion.svg" alt="">
+<h1>Send to Fusion Help</h1>
+<a href="./">All tools</a>
+<a class="btn" href="https://github.com/benhallpostpro/Tools/releases/download/resolve-send-to-fusion/SendToFusion.zip">Download</a>
+</div></header>
+<div class="layout">
+<nav aria-label="Help contents"><details open>
+<summary>Contents and search</summary>
+<input type="search" placeholder="Search help" aria-label="Search help" hidden>
+<ul>
+<li><ul><li><a href="#index">Welcome</a></li></ul></li>
+<li><a class="section" href="#get-started/index">Get started</a><ul><li><a href="#get-started/install">Install</a></li><li><a href="#get-started/first-send">Send your first clips</a></li></ul></li>
+<li><a class="section" href="#using-it/index">Using it</a><ul><li><a href="#using-it/choosing-clips">Choosing clips</a></li><li><a href="#using-it/options">Options</a></li><li><a href="#using-it/the-comp">The comp</a></li></ul></li>
+<li><a class="section" href="#reference/index">Reference</a><ul><li><a href="#reference/carried-over">What comes across</a></li><li><a href="#reference/versions">Resolve versions</a></li></ul></li>
+<li><a class="section" href="#help/index">Help</a><ul><li><a href="#help/troubleshooting">Troubleshooting</a></li></ul></li>
+</ul>
+<p class="none" hidden>No pages found.</p>
+</details></nav>
+<main>
+<article id="index" data-find="Welcome What Send to Fusion does and where to start.">
+<h2>Welcome</h2>
+<p>Send to Fusion takes clips from your timeline and builds one Fusion comp from them, using the <strong>original files in the Media Pool</strong>.</p>
+<p>Resolve's own New Fusion Clip gives Fusion the clips after they've been fitted to the timeline. A 6K shot in an HD timeline arrives as HD. Send to Fusion brings in the 6K shot, then adds nodes that place it, time it and layer it the way your edit does.</p>
+<ul><li>The comp goes on <strong>the first open video track above your clips</strong>, or a new track if there isn't one.</li><li>Your clips stay where they are, so you can keep editing.</li><li>Each clip keeps its full size, its handles and its own frame rate.</li></ul>
+<p><strong>New here?</strong> Read <a href="#get-started/install">Install</a>, then <a href="#get-started/first-send">Send your first clips</a>.</p>
+<p><strong>Not on the newest Resolve?</strong> See <a href="#reference/versions">Resolve versions</a> for what works differently.</p>
+</article>
+<article id="get-started/index" data-find="Get started Install it and send your first clips.">
+<h2>Get started</h2>
+<p>Install the script, then send a few clips.</p><ul><li><a href="#get-started/install">Install</a>: What you need and where the files go.</li><li><a href="#get-started/first-send">Send your first clips</a>: From a few clips to a comp, step by step.</li></ul>
+</article>
+<article id="get-started/install" data-find="Install What you need and where the files go.">
+<h2>Install</h2>
+<p>You need <strong>DaVinci Resolve Studio 20 or newer</strong>, 64-bit <strong>Python 3.11</strong> and <strong>PySide6</strong>. The free version of Resolve can't run scripts with windows.</p>
+<p>The easiest way is the Tools Installer app, which puts the files in place and tells you when there's an update. To do it by hand, follow <strong>How to install.txt</strong> in the download.</p>
+<p>Then open it in Resolve: <strong>Workspace &gt; Scripts &gt; Send to Fusion</strong>.</p>
+<p>If PySide6 is missing, a small window opens instead and shows the line to run.</p>
+</article>
+<article id="get-started/first-send" data-find="Send your first clips From a few clips to a comp, step by step.">
+<h2>Send your first clips</h2>
+<ol><li>Open your timeline on the <strong>Edit</strong> page.</li><li>Select the clips you want. On Resolve older than 21.0.4, give them all the same clip color instead.</li><li>Open <strong>Workspace &gt; Scripts &gt; Send to Fusion</strong>. If it's already open, click its window: the list updates.</li><li>Check the list. Untick anything you don't want.</li><li>Press <strong>Send to Fusion</strong>.</li></ol>
+<p>The new Fusion clip goes on the first open video track above your clips. The window shows which one before you send. Press <strong>Open in Fusion</strong> to work on it.</p>
+<p class="box tip"><strong>Tip:</strong> If you don't like the result, delete the new clip. Nothing else in your edit was changed, unless you chose to turn off the sent clips.</p>
+</article>
+<article id="using-it/index" data-find="Using it Choosing clips, the options and the comp.">
+<h2>Using it</h2>
+<p>How to choose clips, what the options do and what the comp is made of.</p><ul><li><a href="#using-it/choosing-clips">Choosing clips</a>: By selection or by clip color.</li><li><a href="#using-it/options">Options</a>: The comp's name, node layout, turning off the originals, and where you end up.</li><li><a href="#using-it/the-comp">The comp</a>: Which nodes each clip gets, and how to change them.</li></ul>
+</article>
+<article id="using-it/choosing-clips" data-find="Choosing clips By selection or by clip color.">
+<h2>Choosing clips</h2>
+<h3>Selected clips</h3>
+<p>Sends the video clips selected on the timeline. Linked audio and transitions are ignored. This needs Resolve 21.0.4 or newer.</p>
+<h3>Clip color</h3>
+<p>Sends every clip with the color you pick, on all tracks. The number after a color is how many clips have it. To color clips, select them on the Edit page, right-click and choose <strong>Clip Color</strong>.</p>
+<h3>The list</h3>
+<p>The top layer is first, as on the timeline. <strong>Not carried over</strong> lists what the comp won't have for that clip. Hold the pointer over it to read all of it.</p>
+<p>Clips that are turned off in the edit, or are on a track that's turned off, start unticked. Tick them to send them anyway.</p>
+<h3>The timeline strip</h3>
+<div class="wide"><table><thead><tr><th>Look</th><th>Meaning</th></tr></thead><tbody><tr><td>Blue</td><td>The new comp</td></tr><tr><td>Gold</td><td>Will be sent</td></tr><tr><td>Dashed</td><td>Chosen, but can't be sent</td></tr><tr><td>Gray</td><td>Not chosen</td></tr></tbody></table></div>
+</article>
+<article id="using-it/options" data-find="Options The comp&#x27;s name, node layout, turning off the originals, and where you end up.">
+<h2>Options</h2>
+<div class="wide"><table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Fusion Composition Name</strong></td><td>What the new Fusion clip is called, on the timeline and in the Media Pool. It starts with a suggestion: the timeline's name and the next free number. Clear it to keep Resolve's own name. Needs Resolve 20.2 or newer</td></tr><tr><td><strong>Node layout</strong></td><td><strong>Horizontal</strong>: the layers run left to right, sources above. <strong>Vertical</strong>: they run top to bottom, sources to the left</td></tr><tr><td><strong>Turn off the sent clips in the edit</strong></td><td>Turns off the original clips once the comp is built. They stay in place</td></tr><tr><td><strong>Stay on top</strong></td><td>Keeps the window in front of Resolve and your other apps. It's at the top of the window, and it's remembered</td></tr><tr><td><strong>Return to the Edit page</strong></td><td>On: you're back where you were. Off: the new comp stays open in Fusion</td></tr></tbody></table></div>
+<h3>Which track the comp goes on</h3>
+<p>The lowest video track above the highest clip you're sending that:</p>
+<ul><li>has nothing on it for the time the comp covers,</li><li>isn't locked,</li><li>isn't turned off.</li></ul>
+<p>If no track fits, the comp gets a new track at the top. The preview shows the track before you send.</p>
+<p>If clips on a higher track cover the whole comp, the window tells you after sending. The Fusion page always opens the top clip, so turn that track off when you want to open the comp.</p>
+<h3>When to turn off the originals</h3>
+<p>The comp is see-through where no clip covers it, so the edit shows underneath. If a sent clip has a fade, is partly see-through or is a title, you'd see it twice: once in the comp and once below. Turn off the originals and only the comp shows.</p>
+</article>
+<article id="using-it/the-comp" data-find="The comp Which nodes each clip gets, and how to change them.">
+<h2>The comp</h2>
+<p>Every clip has its own branch, named after it, ending in a Merge.</p>
+<div class="wide"><table><thead><tr><th>Node</th><th>What it's for</th></tr></thead><tbody><tr><td><strong>MediaIn</strong></td><td>The source at full size, trimmed to the frames the clip uses and placed where the clip sits. Stills and freeze frames fill the clip's length with <strong>Hold Last Frame</strong></td></tr><tr><td><strong>..._Time</strong></td><td>A Time Speed node: only there if the clip's speed was changed, it plays backwards, or its frame rate differs from the timeline's</td></tr><tr><td><strong>..._Crop</strong></td><td>The crop from the Inspector, if there is one</td></tr><tr><td><strong>..._Shape</strong></td><td>Flips, or different Zoom X and Zoom Y</td></tr><tr><td><strong>..._Size</strong>, <strong>..._Corners</strong></td><td>Pitch and Yaw</td></tr><tr><td><strong>..._Window</strong></td><td>A crop with <strong>Retain Image Position</strong> on</td></tr><tr><td><strong>..._Merge</strong></td><td>Position, zoom, rotation, opacity, fades and composite mode</td></tr></tbody></table></div>
+<p><strong>Canvas</strong> at the start is an empty picture at the timeline's size. <strong>Cache</strong> at the end passes the picture on unchanged: a handy place to look at the result or cache it.</p>
+<h3>Working with it</h3>
+<ul><li><strong>Effects on one clip</strong> go between its MediaIn and its Merge. Before <strong>_Crop</strong> or <strong>_Merge</strong> the picture is still at the source's full size.</li><li><strong>To slip a clip</strong>, move the <strong>Trim</strong> range on its MediaIn. The MediaIn stays the same length, so the clip stays in place.</li><li><strong>To change when a clip starts or ends</strong>, drag the ends of its MediaIn bar in the Keyframes panel. Drag the middle to move it. The Merges aren't trimmed: they pass on the layers below whenever the MediaIn has no picture.</li></ul>
+<p class="box note"><strong>Note:</strong> A MediaIn with a <strong>_Time</strong> node starts where the clip starts, but its bar has the source's own length: longer than the clip if it's sped up, shorter if it's slowed. The _Time node counts from the start of that bar, so it moves with it. On some slowed clips the _Time node is itself limited to the clip's frames: change its bar too if you move or lengthen one of those.</p>
+</article>
+<article id="reference/index" data-find="Reference What comes across, and what each Resolve version can do.">
+<h2>Reference</h2>
+<p>What comes across exactly, what doesn't, and how it depends on your version of Resolve.</p><ul><li><a href="#reference/carried-over">What comes across</a>: What the comp matches and what it leaves out.</li><li><a href="#reference/versions">Resolve versions</a>: What works differently on older versions of Resolve.</li></ul>
+</article>
+<article id="reference/carried-over" data-find="What comes across What the comp matches and what it leaves out.">
+<h2>What comes across</h2>
+<h3>Matched</h3>
+<ul><li>Trims, speed, reverse, freeze frames, and sources with another frame rate than the timeline</li><li>Position, Zoom X and Y, Rotation, Anchor Point, Pitch, Yaw and flips</li><li>Crop, with or without Retain Image Position</li><li>Scaling: Crop, Fit, Fill, Stretch or the timeline's own setting</li><li>Opacity and most composite modes</li><li>Fades</li><li>Retime process: Nearest, Frame Blend or Optical Flow. Nearest shows the same frames as the timeline. The other two use Fusion's own blending, so they look slightly different</li><li>Titles made in Fusion, such as Text+, with their nodes and animation</li><li>Compound clips, Fusion clips and nested timelines, as one source each. If your timeline isn't the project's size, Resolve hands compound and Fusion clips over at the project's size: they fit, but can look softer. The window tells you. To keep them sharp, set the project to the timeline's size, or send the clips inside them instead</li></ul>
+<h3>Left out</h3>
+<p>These stay on the clip in your edit. The list tells you when a clip has them.</p>
+<ul><li>Color grades</li><li>Keyframes in the Inspector, and Dynamic Zoom. The comp uses one steady value</li><li>Speed ramps. The comp uses one steady speed</li><li>Effects from the Effects library, transitions, lens correction and crop softness</li><li>A clip's own Fusion comp</li></ul>
+<h3>Can't be sent</h3>
+<p>Generators such as Solid Color, titles that aren't made in Fusion, and adjustment clips. They have no media or comp to bring in.</p>
+<h3>Composite modes</h3>
+<p>These have no exact match in Fusion. The window tells you after sending.</p>
+<div class="wide"><table><thead><tr><th>Mode</th><th>In the comp</th></tr></thead><tbody><tr><td>Subtract, Divide, Foreground, Alpha, Inverted Alpha, Lum, Inverted Lum</td><td>Normal</td></tr><tr><td>Hue, Saturate</td><td>Fusion's own version, which looks different</td></tr><tr><td>Add, Linear Dodge, Linear Light, Vivid Light</td><td>Exact at 100% opacity. Below that, brighter where the picture clips</td></tr></tbody></table></div>
+</article>
+<article id="reference/versions" data-find="Resolve versions What works differently on older versions of Resolve.">
+<h2>Resolve versions</h2>
+<p>Send to Fusion works on Resolve Studio 20 and newer. It uses the newest, most accurate way your version offers, and an older way when there isn't one.</p>
+<div class="wide"><table><thead><tr><th></th><th>20.0 to 21.0.3</th><th>21.0.4 to 21.0.x</th><th>21.1 to 21.2.0</th><th>21.2.1 and newer</th></tr></thead><tbody><tr><td><strong>Choose by selection</strong></td><td>No: use clip color</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td><strong>Choose by clip color</strong></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td><strong>Speed and fades</strong></td><td>From a timeline export</td><td>From a timeline export</td><td>Read directly</td><td>Read directly</td></tr><tr><td><strong>Length of the new clip</strong></td><td>Can be too long</td><td>Can be too long</td><td>Can be too long</td><td>Exact</td></tr></tbody></table></div>
+<h3>Restrictions on older versions</h3>
+<ul><li><strong>Selection.</strong> Before 21.0.4, Resolve doesn't tell scripts what's selected. The window shows only <strong>Clip color</strong>.</li><li><strong>Name.</strong> Before 20.2, scripts can't rename a clip. The <strong>Fusion Composition Name</strong> box is greyed out, and the new clip gets Resolve's own name. Rename it in Resolve.</li><li><strong>Speed and fades.</strong> Before 21.1, scripts can't read these from a clip. They come from a temporary timeline export that's deleted straight away. If your version's export leaves one out, the clip arrives without it, so check fades and retimed clips against your edit.</li><li><strong>Length.</strong> The new clip needs a source to get its length from. Before 21.2.1 the new clip can come out too long if the project has only stills, or when frame rates differ. The window tells you by how many frames: trim its end.</li><li><strong>Adding clips.</strong> Before 20.3.2, Resolve could fail to add a script's clip to the timeline when no clip was selected in the Media Pool. If sending stops with "Resolve didn't put the new clip on the new track", select one and try again, or update Resolve.</li><li><strong>Python.</strong> From 21.1, only the Studio version runs Python scripts.</li></ul>
+<p class="box note"><strong>Note:</strong> The picture matching was measured on Resolve 21.2. Older versions haven't been tested yet, so compare the comp with your edit the first time.</p>
+</article>
+<article id="help/index" data-find="Help When something isn&#x27;t working.">
+<h2>Help</h2>
+<p>Answers to the most common problems.</p><ul><li><a href="#help/troubleshooting">Troubleshooting</a>: Common problems and what to do.</li></ul>
+</article>
+<article id="help/troubleshooting" data-find="Troubleshooting Common problems and what to do.">
+<h2>Troubleshooting</h2>
+<h3>The list is empty</h3>
+<p>Select clips on the Edit page, then click the Send to Fusion window. With <strong>Clip color</strong>, check that the clips have the color you picked. <strong>F5</strong> reads the timeline again.</p>
+<h3>A clip can't be sent</h3>
+<p>It's a generator, an adjustment clip or a title that isn't made in Fusion, or its media is offline. Hold the pointer over its note to see which.</p>
+<h3>Clips look doubled or too bright</h3>
+<p>The originals show through the comp. Use <strong>Turn off the sent clips in the edit</strong>, or turn them off yourself with <strong>D</strong> on the Edit page.</p>
+<h3>The picture differs from the edit</h3>
+<p>Look at <strong>Not carried over</strong>, in the list and after sending. Grades, keyframes and effects are the usual reasons. Clips with non-square pixels need checking by eye.</p>
+<h3>Sending stopped with a message</h3>
+<p>The new clip and its track are taken away again, and your edit is as it was. Try again. If it keeps happening, send the clips a few at a time to find the one that causes it.</p>
+<h3>The window doesn't open</h3>
+<p>Open <strong>Workspace &gt; Console</strong> in Resolve and look for a line that starts with "Send to Fusion". On a new computer the usual cause is a missing PySide6: see <a href="#get-started/install">Install</a>.</p>
+</article>
+
+</main>
+</div>
+<script>
+// One page at a time, named in the address. Without scripts every page shows, one under the other.
+const pages = [...document.querySelectorAll("article")], links = [...document.querySelectorAll("nav a")];
+const box = document.querySelector("nav input"), menu = document.querySelector("nav details"), none = document.querySelector(".none");
+const narrow = matchMedia("(max-width: 800px)"), title = document.title;
+const words = new Map(pages.map(p => [p.id, (p.dataset.find + " " + p.textContent).toLowerCase()]));
+function show(first) {
+  const page = document.getElementById(decodeURIComponent(location.hash.slice(1))) || pages[0];
+  if (!pages.includes(page)) return;
+  pages.forEach(p => p.classList.toggle("shown", p === page));
+  links.forEach(a => a.hash === "#" + page.id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.title = page === pages[0] ? title : page.querySelector("h2").textContent + " - " + title;
+  if (narrow.matches) menu.open = false;
+  if (first !== true) scrollTo(0, 0);
+}
+function find() {
+  const typed = box.value.toLowerCase().split(/\s+/).filter(Boolean);
+  links.forEach(a => a.hidden = !typed.every(w => words.get(a.hash.slice(1)).includes(w)));
+  document.querySelectorAll("nav a.section").forEach(a => {
+    if (a.nextElementSibling.querySelector("a:not([hidden])")) a.hidden = false;
+  });
+  none.hidden = links.some(a => !a.hidden);
+}
+document.body.classList.add("one");
+box.hidden = false;
+box.addEventListener("input", find);
+box.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const a = links.find(a => !a.hidden && !a.classList.contains("section"));
+  if (a && box.value.trim()) location.hash = a.hash;
+});
+menu.addEventListener("toggle", () => { if (!narrow.matches) menu.open = true; });
+narrow.addEventListener("change", () => menu.open = !narrow.matches);
+addEventListener("hashchange", show);
+show(true);
+</script>
+</body>
+</html>

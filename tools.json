@@ -405,6 +405,213 @@
    ]
   },
   {
+   "id": "resolve-send-to-fusion",
+   "name": "Send to Fusion",
+   "group": "DaVinci Resolve",
+   "short": "Send timeline clips to one Fusion comp at their full source size.",
+   "about": "Turn timeline clips into one Fusion comp made from their original Media Pool files, at full size, with your edit's timing, position and layers rebuilt as nodes. The comp goes on an open track above your clips and your edit stays as it is.",
+   "icon": "resolve-send-to-fusion.svg",
+   "help": "resolve-send-to-fusion-help.html",
+   "open": "In Resolve: Workspace > Scripts > Send to Fusion.",
+   "zip": "SendToFusion.zip",
+   "size": 363701,
+   "sha256": "6e660af8046a0022e26da9a038d72058f054ef222409d5061af4ba05f516345f",
+   "needs": {
+    "python": "3.11",
+    "packages": [
+     {
+      "pip": "PySide6",
+      "module": "PySide6",
+      "name": "PySide6"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "send-to-fusion",
+     "name": "Send to Fusion",
+     "choice": null,
+     "version": "1.0.0",
+     "notes": "The first version.",
+     "restart": "never",
+     "find": {
+      "zip": "Utility/.backend/Send_to_Fusion/send_to_fusion_update.py",
+      "pattern": "^VERSION = \"([\\d.]+)\""
+     },
+     "files": [
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/Open Sans license.txt",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/Open Sans license.txt",
+       "sha256": "838388c9058227da6985463d4b55bc544fa02a70ffac48712a19c4ea1876fc99"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/OpenSans-Bold.ttf",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/OpenSans-Bold.ttf",
+       "sha256": "f7916a37377e38527d4306303cfe89b653b49b0a6b0b05c6b7593f7ab0248da8"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/OpenSans-BoldItalic.ttf",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/OpenSans-BoldItalic.ttf",
+       "sha256": "b08b454c8e47e7ba3cbb59c0e6a8344174363c034d581fe12cb3c6fc3942b6d3"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/OpenSans-Italic.ttf",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/OpenSans-Italic.ttf",
+       "sha256": "df8cd21a27b100aeb75454d0c4cb04bbf5d1cc54676cc35718189bf07b774000"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/OpenSans-Regular.ttf",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/OpenSans-Regular.ttf",
+       "sha256": "037236ed4bf58a85f67074c165d308260fd6be01c86d7df4e79ea16eb273f8c5"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/OpenSans-SemiBold.ttf",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/OpenSans-SemiBold.ttf",
+       "sha256": "5e8d9e1a89083cd1b0849993fe2f3acc9aa33b7f439f7e8616872f6897f30684"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/Send_to_Fusion.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/Send_to_Fusion.py",
+       "sha256": "fe18d107558d48ff026bcd0e9ef027f4bf4d0898c55f650b065640fea23fadd5"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/Send_to_Fusion_icon.svg",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/Send_to_Fusion_icon.svg",
+       "sha256": "b50131beb4a7e8718c53c4597dc446abb3a8b932abcb01c41fa377cb2486f548"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/help/01-get-started/first-send.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/help/01-get-started/first-send.md",
+       "sha256": "6693841b9fdaeee4fe1a7c4ce777c743bfc97c46959895f1de62c395cb0e2514"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/help/01-get-started/index.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/help/01-get-started/index.md",
+       "sha256": "2f0dfb3e87f151cd02271936cbab45475d45a9e444603890a98e90aeb26e7f3c"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/help/01-get-started/install.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/help/01-get-started/install.md",
+       "sha256": "58b9d8b67fe378fd618dcaed655f7e682bbd90ab09f94e98845c02fd014b18f0"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/help/02-using-it/choosing-clips.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/help/02-using-it/choosing-clips.md",
+       "sha256": "357db54760930a57485c247edde92b1d196494329cf2b43384f762138e18c62e"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/help/02-using-it/index.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/help/02-using-it/index.md",
+       "sha256": "41bcec9fc28c928f556a5b0b7489ed7fa7ba9c4a8adaacebb7e6085f9ec56c71"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/help/02-using-it/options.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/help/02-using-it/options.md",
+       "sha256": "a34eaea98df92725fe461ebd44b5d4c6aac4bfe36d4c243a0a1f7b0071ee11be"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/help/02-using-it/the-comp.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/help/02-using-it/the-comp.md",
+       "sha256": "75fc8128acc7df565fe694767e531f46ba5799fa1fb11a0d794d330d9d641ab7"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/help/03-reference/carried-over.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/help/03-reference/carried-over.md",
+       "sha256": "7d41348d354e0dc3ae9bafbf3818b668056644c915ef2131e8c6d56c5bcc1803"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/help/03-reference/index.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/help/03-reference/index.md",
+       "sha256": "0a30db31cf2cbd9153b85f1bcea7d6086821f059ef37a1cecd476a3c11ee85d1"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/help/03-reference/versions.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/help/03-reference/versions.md",
+       "sha256": "113a6e44f4bd6cadf8964d0b4372b2ebbb2a08f3b6b963a8c88f941c45e60061"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/help/04-help/index.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/help/04-help/index.md",
+       "sha256": "2cc1829b45636d1c246809f062c85ff8e6a022d953dbd2d210ccdbaa1c63958c"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/help/04-help/troubleshooting.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/help/04-help/troubleshooting.md",
+       "sha256": "f3a0422eeeb1cd4ed4e7d1a4e473c1e0d1f86131eac23a12d5f8e9fb3e5c8c98"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/help/index.md",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/help/index.md",
+       "sha256": "a1e78a903dc403f8bcf2a4307bac55dea73f812610bfde3025bdbddf4afa97e1"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/send_to_fusion_build.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/send_to_fusion_build.py",
+       "sha256": "589e5a6f1e6bed7730efb3cdb1b12cfc4637e6ceb93412b5cf8b676aea869760"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/send_to_fusion_chrome.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/send_to_fusion_chrome.py",
+       "sha256": "52bb281de2bd7b714476e5a9dcc04ee380657cfc47accc1c53ec3e6efa63bf86"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/send_to_fusion_help.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/send_to_fusion_help.py",
+       "sha256": "bfe7a3bd6159f3176bf15361563951c2e7e98a49cd2fe605513c13274863ff99"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/send_to_fusion_read.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/send_to_fusion_read.py",
+       "sha256": "895c6356e78abc111044771c19b83a266200ec7d5ccfb57a31e1121e2f571d3b"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/send_to_fusion_setup.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/send_to_fusion_setup.py",
+       "sha256": "6f6e3e0b2c3f5c8824c6c61f62fe0529b02f3ac7d1a88f4cc1e740ae9dc9f672"
+      },
+      {
+       "zip": "Utility/.backend/Send_to_Fusion/send_to_fusion_update.py",
+       "place": "resolve-scripts",
+       "to": ".backend/Send_to_Fusion/send_to_fusion_update.py",
+       "sha256": "e1d423e56d697b07e036868fbed14a86782b8b2c2aa6e4bca04e7a23da1f26fe"
+      },
+      {
+       "zip": "Utility/Send to Fusion.py",
+       "place": "resolve-scripts",
+       "to": "Send to Fusion.py",
+       "sha256": "5ace08bef8b31d003c4634c9a06e178ce4827b2ca01e7b0b766b8b059a2c510d"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "resolve-filecache",
    "name": "File Cache + Manager",
    "group": "DaVinci Resolve",
