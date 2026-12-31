@@ -1,7 +1,7 @@
 {
  "format": 1,
  "app": {
-  "version": "1.1.0"
+  "version": "1.2.0"
  },
  "programs": {
   "DaVinci Resolve": {
@@ -38,6 +38,7 @@
    "id": "resolve-keyframe-editor",
    "name": "Keyframe Editor Redux",
    "group": "DaVinci Resolve",
+   "section": "Apps",
    "short": "A fast dope sheet for Fusion comps, with sound.",
    "about": "A fast dope sheet for Fusion comps. Move, stretch, ease and copy keys, edit values and expressions, and play back with sound, all in one window.",
    "icon": "resolve-keyframe-editor.svg",
@@ -274,6 +275,7 @@
    "id": "resolve-illustrator-bridge",
    "name": "Illustrator Resolve Bridge",
    "group": "DaVinci Resolve",
+   "section": "Apps",
    "short": "Send Illustrator or Inkscape shapes to Fusion as editable shape nodes.",
    "about": "Copy shapes in Illustrator or Inkscape and send them to Fusion as editable shape nodes, with text, holes, strokes and opacity kept.",
    "icon": "resolve-illustrator-bridge.svg",
@@ -408,8 +410,9 @@
    "id": "resolve-send-to-fusion",
    "name": "Send to Fusion",
    "group": "DaVinci Resolve",
+   "section": "Apps",
    "short": "Send timeline clips to one Fusion comp at their full source size.",
-   "about": "Turn timeline clips into one Fusion comp made from their original Media Pool files, at full size, with your edit's timing, position and layers rebuilt as nodes. The comp goes on an open track above your clips and your edit stays as it is.",
+   "about": "Turn timeline clips into one Fusion comp from their original files, at full size, with your edit's timing, position and layers rebuilt as nodes. Your edit stays as it is.",
    "icon": "resolve-send-to-fusion.svg",
    "help": "resolve-send-to-fusion-help.html",
    "open": "In Resolve: Workspace > Scripts > Send to Fusion.",
@@ -615,6 +618,7 @@
    "id": "resolve-filecache",
    "name": "File Cache + Manager",
    "group": "DaVinci Resolve",
+   "section": "Apps",
    "short": "Cache any point in a Fusion comp to disk, and render every cache from one window.",
    "about": "Cache any point in a Fusion comp to disk, then render every cache on the timeline from one window without opening each comp.",
    "icon": "resolve-filecache.svg",
@@ -1059,6 +1063,7 @@
    "id": "resolve-project-console",
    "name": "The Project Console",
    "group": "DaVinci Resolve",
+   "section": "Apps",
    "short": "Your whole project at a glance, and what fills your disk.",
    "about": "See your whole Resolve project at a glance: media, caches, timelines, Fusion comps, grades and renders. Find what fills your disk, and clear out the caches nothing uses.",
    "icon": "resolve-project-console.svg",
