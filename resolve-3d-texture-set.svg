@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#363636"/>
+      <stop offset="1" stop-color="#1a1a1a"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg)" stroke="#5a5a5a" stroke-width="3"/>
+  <!-- A cube with a checker on each side: one projection for X, Y and Z -->
+  <polygon points="128.0,130.0 103.8,116.0 128.0,102.0 152.2,116.0" fill="#ffb432"/>
+  <polygon points="152.2,116.0 128.0,102.0 152.2,88.0 176.5,102.0" fill="#8a5c10"/>
+  <polygon points="176.5,102.0 152.2,88.0 176.5,74.0 200.7,88.0" fill="#ffb432"/>
+  <polygon points="103.8,116.0 79.5,102.0 103.8,88.0 128.0,102.0" fill="#8a5c10"/>
+  <polygon points="128.0,102.0 103.8,88.0 128.0,74.0 152.2,88.0" fill="#ffb432"/>
+  <polygon points="152.2,88.0 128.0,74.0 152.2,60.0 176.5,74.0" fill="#8a5c10"/>
+  <polygon points="79.5,102.0 55.3,88.0 79.5,74.0 103.8,88.0" fill="#ffb432"/>
+  <polygon points="103.8,88.0 79.5,74.0 103.8,60.0 128.0,74.0" fill="#8a5c10"/>
+  <polygon points="128.0,74.0 103.8,60.0 128.0,46.0 152.2,60.0" fill="#ffb432"/>
+  <polygon points="128.0,130.0 103.8,116.0 103.8,144.0 128.0,158.0" fill="#4c9be8"/>
+  <polygon points="128.0,158.0 103.8,144.0 103.8,172.0 128.0,186.0" fill="#22486e"/>
+  <polygon points="128.0,186.0 103.8,172.0 103.8,200.0 128.0,214.0" fill="#4c9be8"/>
+  <polygon points="103.8,116.0 79.5,102.0 79.5,130.0 103.8,144.0" fill="#22486e"/>
+  <polygon points="103.8,144.0 79.5,130.0 79.5,158.0 103.8,172.0" fill="#4c9be8"/>
+  <polygon points="103.8,172.0 79.5,158.0 79.5,186.0 103.8,200.0" fill="#22486e"/>
+  <polygon points="79.5,102.0 55.3,88.0 55.3,116.0 79.5,130.0" fill="#4c9be8"/>
+  <polygon points="79.5,130.0 55.3,116.0 55.3,144.0 79.5,158.0" fill="#22486e"/>
+  <polygon points="79.5,158.0 55.3,144.0 55.3,172.0 79.5,186.0" fill="#4c9be8"/>
+  <polygon points="128.0,130.0 152.2,116.0 152.2,144.0 128.0,158.0" fill="#e8792f"/>
+  <polygon points="128.0,158.0 152.2,144.0 152.2,172.0 128.0,186.0" fill="#74370f"/>
+  <polygon points="128.0,186.0 152.2,172.0 152.2,200.0 128.0,214.0" fill="#e8792f"/>
+  <polygon points="152.2,116.0 176.5,102.0 176.5,130.0 152.2,144.0" fill="#74370f"/>
+  <polygon points="152.2,144.0 176.5,130.0 176.5,158.0 152.2,172.0" fill="#e8792f"/>
+  <polygon points="152.2,172.0 176.5,158.0 176.5,186.0 152.2,200.0" fill="#74370f"/>
+  <polygon points="176.5,102.0 200.7,88.0 200.7,116.0 176.5,130.0" fill="#e8792f"/>
+  <polygon points="176.5,130.0 200.7,116.0 200.7,144.0 176.5,158.0" fill="#74370f"/>
+  <polygon points="176.5,158.0 200.7,144.0 200.7,172.0 176.5,186.0" fill="#e8792f"/>
+  <polygon points="128.0,46.0 200.7,88.0 200.7,172.0 128.0,214.0 55.3,172.0 55.3,88.0" fill="none" stroke="#18181b" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M 55.3,88.0 L 128.0,130.0 L 200.7,88.0 M 128.0,130.0 L 128.0,214.0" fill="none" stroke="#18181b" stroke-width="5" stroke-linejoin="round"/>
+</svg>

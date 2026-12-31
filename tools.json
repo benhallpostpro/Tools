@@ -20,6 +20,10 @@
    "windows": "%APPDATA%/Blackmagic Design/DaVinci Resolve/Support/Fusion/Scripts/Utility",
    "mac": "~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Utility"
   },
+  "resolve-comp-scripts": {
+   "windows": "%APPDATA%/Blackmagic Design/DaVinci Resolve/Support/Fusion/Scripts/Comp",
+   "mac": "~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Comp"
+  },
   "resolve-macros": {
    "windows": "%APPDATA%/Blackmagic Design/DaVinci Resolve/Support/Fusion/Macros",
    "mac": "~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Macros"
@@ -1046,6 +1050,89 @@
        "place": "resolve-plugins",
        "to": "The_Project_Console/help/index.md",
        "sha256": "0fa38a8b7334ad49099754ba65ffc6831ba70607a402680e5ce3a90f14d6571f"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "resolve-3d-texture-set",
+   "name": "3D Texture Set",
+   "group": "DaVinci Resolve",
+   "short": "Four macros to move, scale and rotate UVs, and to texture without them.",
+   "about": "Four macros for Fusion's 3D. Move, scale, rotate and flip the UVs of a mesh or a single texture, or project a texture from three sides with blended edges and no UVs at all.",
+   "icon": "resolve-3d-texture-set.svg",
+   "open": "On Resolve's Fusion page, in the Macros part of the effects or tool list. The Comments tab of each node says how to connect it.",
+   "zip": "3DTextureSet.zip",
+   "size": 11770,
+   "sha256": "ae6825d233b3ffa90b98fb22c7f08e630282c8b6ad8b1a37bff175ac3616f337",
+   "needs": {
+    "packages": []
+   },
+   "parts": [
+    {
+     "id": "uv-transform-3d",
+     "name": "UVTransform3D",
+     "choice": null,
+     "version": "1.0.0",
+     "notes": "First numbered release.",
+     "restart": "first",
+     "find": {
+      "zip": "Macros/UVTransform3D.setting",
+      "pattern": "\\bVersion = \"([\\d.]+)\""
+     },
+     "files": [
+      {
+       "zip": "Macros/UVTransform3D.setting",
+       "place": "resolve-macros",
+       "to": "UVTransform3D.setting",
+       "sha256": "870643feda7dc7a9b6b89357a8cf8928d4702aa484535d4713012cf262190c75"
+      }
+     ]
+    },
+    {
+     "id": "uv-transform-material",
+     "name": "UVTransformMaterial",
+     "choice": null,
+     "version": "1.0.0",
+     "notes": "First numbered release.",
+     "restart": "first",
+     "find": {
+      "zip": "Macros/UVTransformMaterial.setting",
+      "pattern": "\\bVersion = \"([\\d.]+)\""
+     },
+     "files": [
+      {
+       "zip": "Macros/UVTransformMaterial.setting",
+       "place": "resolve-macros",
+       "to": "UVTransformMaterial.setting",
+       "sha256": "965c14183b328122c111c0c6885031fb4e7e29ab820d28d55c6ea5575f5e9ea9"
+      }
+     ]
+    },
+    {
+     "id": "triplanar",
+     "name": "TriplanarCoords3D and TriplanarTexture",
+     "choice": null,
+     "version": "1.0.0",
+     "notes": "First numbered release.",
+     "restart": "first",
+     "find": {
+      "zip": "Macros/TriplanarTexture.setting",
+      "pattern": "\\bVersion = \"([\\d.]+)\""
+     },
+     "files": [
+      {
+       "zip": "Macros/TriplanarCoords3D.setting",
+       "place": "resolve-macros",
+       "to": "TriplanarCoords3D.setting",
+       "sha256": "d8f2c6ca7485878a37e12cc430457c41d4dfac920586c4cf227549d00d1fdb9b"
+      },
+      {
+       "zip": "Macros/TriplanarTexture.setting",
+       "place": "resolve-macros",
+       "to": "TriplanarTexture.setting",
+       "sha256": "5f60eec3c86239859fc824a12212978eb7bf1b218c2f0fcbb10fb63392346ce7"
       }
      ]
     }

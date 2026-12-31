@@ -11,7 +11,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.55 "Open Sans", system-ui, sans-serif; }
 main { max-width: 1120px; margin: 0 auto; padding: 56px 24px 72px; }
-h1, h2, h3 { color: var(--bright); font-weight: 600; margin: 0; text-wrap: balance; }
+h1, h2, h3, h4 { color: var(--bright); font-weight: 600; margin: 0; text-wrap: balance; }
 h1 { font-size: 36px; line-height: 1.2; }
 .lead { margin: 10px 0 0; color: var(--muted); max-width: 56ch; }
 h2 { font-size: 20px; margin: 48px 0 16px; }
@@ -30,7 +30,8 @@ h2 { font-size: 20px; margin: 48px 0 16px; }
 .pic { background: var(--well); border-bottom: 1px solid var(--line); display: grid; place-items: center; padding: 28px; }
 .pic img { width: 128px; height: 128px; display: block; }
 .body { padding: 20px; }
-h3 { font-size: 19px; }
+.tool h3, .tool h4 { font-size: 19px; }
+.section { font-size: 17px; margin: 36px 0 14px; }
 .desc { margin: 8px 0 16px; }
 @media (min-width: 1080px) { .desc { min-height: 125px; } .needs { min-height: 42px; } }
 .needs { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.5; }
@@ -57,7 +58,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 <body>
 <main>
 <h1>Tools</h1>
-<p class="lead">Free to download. Each one tells you when a new version is out.</p>
+<p class="lead">Free to download. The Tools Installer shows when a new version is out.</p>
 
 <section class="app">
   <img src="tools-installer.svg" alt="">
@@ -114,6 +115,20 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
   </div>
   <details><summary>How to install</summary><div><ol><li>Install Python 3.11 and PySide6.</li><li>Copy the files into Resolve&#x27;s Workflow Integration Plugins folder.</li><li>Restart Resolve once.</li></ol><p>The full steps are in the download.</p></div></details>
   <details><summary>What's new</summary><div><p>First numbered release. Tells you when an update is out.</p></div></details>
+</article>
+</div>
+<h3 class="section">Macros &amp; Scripts</h3>
+<div class="grid">
+<article class="tool">
+  <div class="pic"><img src="resolve-3d-texture-set.svg" alt=""></div>
+  <div class="body">
+    <h4>3D Texture Set</h4>
+    <p class="desc">Four macros for Fusion&#x27;s 3D. Move, scale, rotate and flip the UVs of a mesh or a single texture, or project a texture from three sides with blended edges and no UVs at all.</p>
+    <p class="needs">DaVinci Resolve 21<br>Windows (Mac untested)</p>
+    <div class="get"><a class="btn" href="https://github.com/benhallpostpro/Tools/releases/download/resolve-3d-texture-set/3DTextureSet.zip" aria-label="Download 3D Texture Set">Download</a><span class="ver">Version 1.0.0<span class="count" data-tool="resolve-3d-texture-set" data-zip="3DTextureSet.zip" data-before="0"></span></span></div>
+  </div>
+  <details><summary>How to install</summary><div><ol><li>Copy the four macros into Resolve&#x27;s Macros folder.</li><li>Restart Resolve once.</li><li>Find them under Macros on the Fusion page.</li></ol><p>The full steps are in the download.</p></div></details>
+  <details><summary>What's new</summary><div><p><strong>UVTransform3D 1.0.0</strong><br>First numbered release.</p><p><strong>UVTransformMaterial 1.0.0</strong><br>First numbered release.</p><p><strong>TriplanarCoords3D and TriplanarTexture 1.0.0</strong><br>First numbered release.</p></div></details>
 </article>
 </div>
 
