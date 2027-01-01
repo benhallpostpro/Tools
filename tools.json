@@ -1070,8 +1070,8 @@
    "help": "resolve-project-console-help.html",
    "open": "In Resolve: Workspace > Workflow Integrations > The Project Console.",
    "zip": "TheProjectConsole.zip",
-   "size": 120487,
-   "sha256": "133b2404850df2d1ff747d2a70de2f5022bcead50562b8af6efeec5afb6baee0",
+   "size": 124572,
+   "sha256": "02037d4c15199a6760a2c417a61d854e3f7da57ad1e88fabfa8ce0d7e48a8cd0",
    "needs": {
     "python": "3.11",
     "packages": [
@@ -1087,8 +1087,8 @@
      "id": "project-console",
      "name": "The Project Console",
      "choice": null,
-     "version": "1.0.0",
-     "notes": "First numbered release. Tells you when an update is out.",
+     "version": "1.1.0",
+     "notes": "On a Mac, deleted caches and files now go to the Trash, as the question says. Version 1.0.0 erased them for good. Deletes on a network drive are permanent there too, and the question says so. Folders and reports now open on a Mac. In shared projects, caches saved in each computer's own folder are listed too. New: a Cache Folder button.",
      "restart": "first",
      "find": {
       "zip": "Workflow Integration Plugins/The Project Console.py",
@@ -1099,7 +1099,7 @@
        "zip": "Workflow Integration Plugins/The Project Console.py",
        "place": "resolve-plugins",
        "to": "The Project Console.py",
-       "sha256": "a45119acdb1634e8cb7d4155006202555cbca88809b04b46b1089290a783f371"
+       "sha256": "fc9783f5ec30707b745197b54877c1a82678f63c22d8ddb15e642965a7c906b8"
       },
       {
        "zip": "Workflow Integration Plugins/The_Project_Console/console_help.py",
@@ -1111,7 +1111,7 @@
        "zip": "Workflow Integration Plugins/The_Project_Console/help/01-get-started/free-space.md",
        "place": "resolve-plugins",
        "to": "The_Project_Console/help/01-get-started/free-space.md",
-       "sha256": "cd5f66f0e0438564fe6941a3f84d5a7bba6add5236ec3a599ff0773475f4d416"
+       "sha256": "301e062baf40493b76bcd890c687c805f46ff2ba0054e0fbf9cca7465ab74609"
       },
       {
        "zip": "Workflow Integration Plugins/The_Project_Console/help/01-get-started/index.md",
@@ -1123,13 +1123,13 @@
        "zip": "Workflow Integration Plugins/The_Project_Console/help/01-get-started/install.md",
        "place": "resolve-plugins",
        "to": "The_Project_Console/help/01-get-started/install.md",
-       "sha256": "5976c66d6ba58c3d462d1efd38b9657536012b1a1716c67ec81c9088bf981af1"
+       "sha256": "5ba71055224fbe3f8d1faaa0dbc778a0718de94094e483924ed9bbc63a952319"
       },
       {
        "zip": "Workflow Integration Plugins/The_Project_Console/help/01-get-started/the-window.md",
        "place": "resolve-plugins",
        "to": "The_Project_Console/help/01-get-started/the-window.md",
-       "sha256": "eebcc75ddd7680f798e8cb4aaf7196129247b041af388f652eaa80085b5602a9"
+       "sha256": "40bb1f23a19c5b446750ebb727be2ae86c1d2e98a2427d999bc3f5a69fb212f6"
       },
       {
        "zip": "Workflow Integration Plugins/The_Project_Console/help/02-tabs/caches.md",
@@ -1147,7 +1147,7 @@
        "zip": "Workflow Integration Plugins/The_Project_Console/help/02-tabs/deliverables.md",
        "place": "resolve-plugins",
        "to": "The_Project_Console/help/02-tabs/deliverables.md",
-       "sha256": "a4d58f26d22bf01a1ddef2652f3128bc3b7ed173729987a5cf3455689599ffc1"
+       "sha256": "8afccdc5fcbe7a3b8de82db766470bde8ffdc027715ac9e05d093cd5efee5675"
       },
       {
        "zip": "Workflow Integration Plugins/The_Project_Console/help/02-tabs/fusion.md",
@@ -1183,7 +1183,7 @@
        "zip": "Workflow Integration Plugins/The_Project_Console/help/03-working/deleting.md",
        "place": "resolve-plugins",
        "to": "The_Project_Console/help/03-working/deleting.md",
-       "sha256": "4204924edad874f250c67cdc3465039cdf99d12e2ce4ed37c1918e5c31daff6b"
+       "sha256": "3a42d0e137e42fb510ab65ac7c4918b12f9f1db43e8a26e240ceb0c2a52851c8"
       },
       {
        "zip": "Workflow Integration Plugins/The_Project_Console/help/03-working/export.md",
@@ -1225,7 +1225,7 @@
        "zip": "Workflow Integration Plugins/The_Project_Console/help/04-reference/files.md",
        "place": "resolve-plugins",
        "to": "The_Project_Console/help/04-reference/files.md",
-       "sha256": "ad5c28fdb640c3da462e72f1e033babd9d383dbd887866352b37585c35998ce1"
+       "sha256": "c9ad3e289ec9d50c2ffa653cb4c8341fceb29754c0c6194c2153077f3561db54"
       },
       {
        "zip": "Workflow Integration Plugins/The_Project_Console/help/04-reference/index.md",

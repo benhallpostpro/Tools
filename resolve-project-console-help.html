@@ -101,7 +101,6 @@ a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid
 <article id="get-started/install" data-find="Install Where the files go on Windows and Mac.">
 <h2>Install</h2>
 <p>You need DaVinci Resolve Studio. The free version doesn't run Workflow Integrations.</p>
-<p class="box note"><strong>Note:</strong> The Mac steps haven't been tested yet.</p>
 <h3>1. Python (first time only)</h3>
 <p>Install 64-bit Python 3.11 from python.org, then run one line:</p>
 <ul><li>Windows, in PowerShell: <code>py -3.11 -m pip install PySide6</code></li><li>Mac, in Terminal: <code>python3.11 -m pip install PySide6</code></li></ul>
@@ -116,7 +115,7 @@ a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid
 <h2>The window</h2>
 <p>Opening the window reads the project. In a big project this takes a little while, and a bar at the top shows how far it has got.</p>
 <h3>Along the top</h3>
-<ul><li><strong>Stay on top</strong> keeps the window in front of Resolve.</li><li><strong>Refresh</strong> reads the project and the disk again. Click it after you change something in Resolve.</li><li><strong>Export</strong> saves what you see: see <a href="#working/export">Export a report</a>.</li><li><strong>? Help</strong> (these pages) also opens with F1.</li><li>The version number checks for updates.</li></ul>
+<ul><li><strong>Stay on top</strong> keeps the window, and anything it opens, in front of Resolve.</li><li><strong>Refresh</strong> reads the project and the disk again. Click it after you change something in Resolve.</li><li><strong>Export</strong> saves what you see: see <a href="#working/export">Export a report</a>.</li><li><strong>? Help</strong> (these pages) also opens with F1.</li><li>The version number checks for updates.</li></ul>
 <h3>The tabs</h3>
 <div class="wide"><table><thead><tr><th>Tab</th><th>Shows</th></tr></thead><tbody><tr><td><a href="#tabs/overview">Overview</a></td><td>The project in numbers, and how they changed</td></tr><tr><td><a href="#tabs/caches">Caches</a></td><td>Every cache, what it takes on disk, and which ones nothing uses</td></tr><tr><td><a href="#tabs/media">Media</a></td><td>Source media: offline, unused, or not matching its timeline</td></tr><tr><td><a href="#tabs/timelines">Timelines</a></td><td>Each timeline, with its markers, flags and gaps</td></tr><tr><td><a href="#tabs/fusion">Fusion</a></td><td>Clips with comps: slow tools, caches and FileCache nodes</td></tr><tr><td><a href="#tabs/color">Color</a></td><td>Grades: nodes, heavy tools, LUTs, groups and versions</td></tr><tr><td><a href="#tabs/deliverables">Deliverables</a></td><td>The render queue and the files in your render folders</td></tr></tbody></table></div>
 <p>A tab reads its part of the project the first time you open it after a Refresh.</p>
@@ -126,8 +125,8 @@ a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid
 <article id="get-started/free-space" data-find="Free up disk space Find caches nothing uses, and delete them safely.">
 <h2>Free up disk space</h2>
 <p>An <strong>orphaned</strong> cache belongs to a clip or timeline that is gone, or to a node that no longer uses it. It only takes up space.</p>
-<ol><li>Open the <strong>Caches</strong> tab. The <strong>Caches</strong> chart shows how much is orphaned.</li><li>Tick <strong>Orphans only</strong> to list just those.</li><li>To delete some, select them and click <strong>Delete Selected</strong>. To delete them all, click <strong>Delete All Orphans</strong>.</li><li>Read the question. It gives the number of folders and their size, and says whether they go to the Recycle Bin.</li><li>Click <strong>Move to Recycle Bin</strong>, or <strong>Delete Permanently</strong> on a network drive.</li></ol>
-<p class="box warning"><strong>Warning:</strong> Network drives have no Recycle Bin. Anything deleted there is gone for good.</p>
+<ol><li>Open the <strong>Caches</strong> tab. The <strong>Caches</strong> chart shows how much is orphaned.</li><li>Tick <strong>Orphans only</strong> to list just those.</li><li>To delete some, select them and click <strong>Delete Selected</strong>. To delete them all, click <strong>Delete All Orphans</strong>.</li><li>Read the question. It gives the number of folders and their size, and says whether they go to the Recycle Bin (the Trash on a Mac).</li><li>Click <strong>Move to Recycle Bin</strong> (<strong>Move to Trash</strong> on a Mac), or <strong>Delete Permanently</strong> on a network drive.</li></ol>
+<p class="box warning"><strong>Warning:</strong> Network drives have no Recycle Bin or Trash. Anything deleted there is gone for good.</p>
 <h3>Still short of space?</h3>
 <ul><li><strong>Resolve's own render cache:</strong> in Resolve, use <strong>Playback &gt; Delete Render Cache</strong>. The Console only deletes the orphaned part.</li><li><strong>Old FileCache versions:</strong> open a clip under <strong>Fusion File Cache Nodes</strong> and delete the versions you no longer need.</li><li><strong>Media nothing uses:</strong> the <a href="#tabs/media">Media</a> tab's <strong>Unused</strong> filter lists it. The Console never deletes source media.</li><li><strong>Old exports:</strong> see <a href="#tabs/deliverables">Deliverables</a>.</li></ul>
 <p>What can and can't be deleted, and why: <a href="#working/deleting">Deleting caches</a>.</p>
@@ -197,7 +196,7 @@ a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid
 <p>Every job with its status, format, size and target folder. Double-click a job to open its folder.</p>
 <h3>Render folders</h3>
 <p>The files in the queue's target folders, so you can find and clear old exports. An image sequence shows as one row.</p>
-<ul><li><strong>Add Folder...</strong> adds a folder of your own. The Console remembers it for this project.</li><li><strong>Remove Folder</strong> takes one you added off the list. Its files aren't touched.</li><li><strong>Delete Selected</strong> deletes the selected files, after asking. They go to the Recycle Bin, except on a network drive, where they're gone for good.</li></ul>
+<ul><li><strong>Add Folder...</strong> adds a folder of your own. The Console remembers it for this project.</li><li><strong>Remove Folder</strong> takes one you added off the list. Its files aren't touched.</li><li><strong>Delete Selected</strong> deletes the selected files, after asking. They go to the Recycle Bin (the Trash on a Mac), except on a network drive, where they're gone for good.</li></ul>
 <p class="box warning"><strong>Warning:</strong> The Console can't tell whether you still need an export. Check the files before you delete them.</p>
 </article>
 <article id="working/index" data-find="Working with it Delete safely, use the timeline view, open comps, export and update.">
@@ -209,7 +208,7 @@ a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid
 <div class="wide"><table><thead><tr><th>Cache</th><th>In use</th><th>Orphaned</th></tr></thead><tbody><tr><td>Render cache</td><td>Not here. Use <strong>Playback &gt; Delete Render Cache</strong> in Resolve</td><td>Yes</td></tr><tr><td>Fusion Cache</td><td>Not here. Clear it from its node in Fusion</td><td>Yes</td></tr><tr><td>Fusion File Cache Nodes</td><td>Yes. The node then has to render again</td><td>Yes</td></tr></tbody></table></div>
 <p>Source media, audio waveforms and gallery stills are never deleted.</p>
 <h3>Where they go</h3>
-<p>On a local drive, folders go to the Recycle Bin. A network drive has no Recycle Bin, so they are deleted for good. The question tells you which before anything happens.</p>
+<p>On a local drive, folders go to the Recycle Bin (the Trash on a Mac). A network drive has no Recycle Bin, so they are deleted for good. The question tells you which before anything happens.</p>
 <h3>Caches it keeps</h3>
 <p>Some FileCache folders can't be deleted here. Their status says <strong>KEEP</strong> with the reason:</p>
 <ul><li><strong>The node is disconnected.</strong> Nothing feeds it, so it plays only from this cache and couldn't render it again.</li><li><strong>A copy plays these frames.</strong> Duplicating a timeline or clip copies its nodes, and the copies play the original's frames until they have their own.</li><li><strong>It's being written now.</strong> A render or a Copy Cache is running.</li></ul>
@@ -285,6 +284,9 @@ a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid
 <p>The Console finds the caches from the project's cache location in Resolve's <strong>Project Settings</strong>.</p>
 <div class="wide"><table><thead><tr><th>What</th><th>Where</th></tr></thead><tbody><tr><td>Resolve's render cache</td><td>The project's folder inside <strong>CacheClip</strong></td></tr><tr><td>Fusion Cache</td><td>A <strong>Fusion</strong> folder inside the clip's render cache</td></tr><tr><td>FileCache nodes</td><td><strong>Fusion Caches</strong>, beside CacheClip: project, timeline, clip, node, version</td></tr><tr><td>Audio waveforms</td><td><strong>CacheClip</strong>, in <strong>audio</strong></td></tr><tr><td>Gallery stills</td><td>The project's gallery folder</td></tr></tbody></table></div>
 <p>Folders are matched to clips by Resolve's own clip IDs, so renaming a clip doesn't orphan its cache.</p>
+<p><strong>Cache Folder</strong>, at the top of the window, opens the folder this project's FileCache nodes use.</p>
+<h3>Shared projects</h3>
+<p>FileCache nodes made with an older version may have their caches in a <strong>Collaboration</strong> folder, one per computer. The Console lists those too, marked <strong>per-computer location</strong>. A line under the top row tells you how many there are. Click <strong>Dismiss</strong> to hide it.</p>
 <h3>What it stores</h3>
 <p>Your window settings, the history and the render folders you added are stored on this computer, for your user. Nothing is added to the project.</p>
 </article>
