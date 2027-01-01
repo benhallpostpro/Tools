@@ -105,7 +105,6 @@ a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid
 <article id="get-started/install" data-find="Install Where the files go on Windows and Mac.">
 <h2>Install</h2>
 <p>You need DaVinci Resolve Studio. The download has a <strong>Loader</strong> folder and a <strong>MediaIn</strong> folder, and each holds a <strong>Macro</strong> folder and a <strong>Render Manager</strong> folder.</p>
-<p class="box note"><strong>Note:</strong> The Mac steps haven't been tested yet.</p>
 <h3>1. Python (first time only)</h3>
 <p>The render manager needs Python 3.11 and PySide6. The node works without them. Install Python 3.11 from python.org, then run one line:</p>
 <ul><li>Windows, in PowerShell: <code>py -3.11 -m pip install PySide6</code></li><li>Mac, in Terminal: <code>python3.11 -m pip install PySide6</code></li></ul>
@@ -132,7 +131,7 @@ a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid
 <h2>The render manager window</h2>
 <p>Open it from <strong>Workspace &gt; Workflow Integrations</strong>. It reads the timeline you're on and lists its FileCache nodes. Only one opens at a time: opening it again brings the first one forward.</p>
 <h3>From top to bottom</h3>
-<div class="wide"><table><thead><tr><th>Part</th><th>What it's for</th></tr></thead><tbody><tr><td>Timeline picker</td><td>Which timeline to show. <strong>All timelines</strong> shows every timeline read so far</td></tr><tr><td><strong>Rescan Selected</strong>, <strong>Rescan Current Timeline</strong>, <strong>Scan All Timelines</strong></td><td>Read the comps again after a change</td></tr><tr><td><strong>? Help</strong> and the version number</td><td>These pages, and a check for updates</td></tr><tr><td>Status buttons</td><td>One for each status, with a count. Click one to pick those clips</td></tr><tr><td>Timeline view</td><td>The clips on their tracks, coloured by status</td></tr><tr><td>List</td><td>One row for each cache, with a tick box</td></tr><tr><td>Render Queue</td><td>Every ticked cache, on every timeline</td></tr><tr><td>Log</td><td>What was done and what went wrong</td></tr><tr><td>Bottom rows</td><td>Ticking, updating nodes, rendering and stopping</td></tr></tbody></table></div>
+<div class="wide"><table><thead><tr><th>Part</th><th>What it's for</th></tr></thead><tbody><tr><td>Timeline picker</td><td>Which timeline to show. <strong>All timelines</strong> shows every timeline read so far</td></tr><tr><td><strong>Rescan Selected</strong>, <strong>Rescan Current Timeline</strong>, <strong>Scan All Timelines</strong></td><td>Read the comps again after a change</td></tr><tr><td><strong>? Help</strong> and the version number</td><td>These pages, and a check for updates</td></tr><tr><td><strong>Stay on top</strong></td><td>Keeps the window, and anything it opens, in front of other windows. It's on each time the window opens</td></tr><tr><td>Status buttons</td><td>One for each status, with a count. Click one to pick those clips</td></tr><tr><td>Timeline view</td><td>The clips on their tracks, coloured by status</td></tr><tr><td>List</td><td>One row for each cache, with a tick box</td></tr><tr><td>Render Queue</td><td>Every ticked cache, on every timeline</td></tr><tr><td>Log</td><td>What was done and what went wrong</td></tr><tr><td>Bottom rows</td><td>Ticking, updating nodes, rendering and stopping</td></tr></tbody></table></div>
 <p>Drag the lines between the panels to resize them.</p>
 <p class="box note"><strong>Note:</strong> The window doesn't watch your comps. After changing something in Resolve, rescan to bring the list up to date.</p>
 <p>More on <a href="#manager/list-timeline">the list and timeline view</a>.</p>
@@ -274,6 +273,8 @@ a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid
 <p>Project, timeline and clip folders end in a short ID, so two clips with the same name never share a cache. Renaming a timeline or clip doesn't lose its cache.</p>
 <p>In each version folder:</p>
 <ul><li><strong>The frames.</strong> The number in the name is the comp's frame plus 100000, so frame 0 is <code>100000</code> and frame -15 is <code>099985</code>. This keeps frames before 0 in order.</li><li><strong>cache_info.txt</strong>, the record used to tell whether the cache is stale. Leave it there.</li></ul>
+<h3>In a shared project</h3>
+<p>Everyone's caches go in the same <strong>Fusion Caches</strong> folder, at the top of the project's cache location. Caches made by an older version may be in a <strong>Collaboration</strong> folder instead, one per computer. They still work, so you can leave them.</p>
 <h3>Free up space</h3>
 <p>Use <strong>Delete This Version</strong> on the node, or <strong>Open Cache Directory</strong> to see what's there.</p>
 <p>Deleting a clip or timeline in Resolve leaves its frames on disk.</p>
@@ -303,6 +304,13 @@ a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid
 <p>The comp couldn't make that frame, so the full render never started. Go to the frame the message names and look for a node with an error. If the frame can't exist, shorten the render range or lower <strong>Handles</strong>.</p>
 <h3>"RENDER INCOMPLETE"</h3>
 <p>Some frames weren't written. Fix the comp if a node has an error, then set <strong>Frames</strong> to <strong>Missing Only</strong> and render again.</p>
+<h3>"Resolve would not add a bin"</h3>
+<p>This is about the MediaIn version in a shared project. Resolve won't add a bin inside one that someone else has open.</p>
+<ol><li>Ask everyone to click into a different bin than the one the message names.</li><li>Click <strong>Try Again</strong>.</li></ol>
+<p>If the project has no <strong>Fusion Caches</strong> bin yet, you can also click <strong>Override Location</strong> and choose another bin for it. Everyone in the project then uses it from there.</p>
+<p>If a cache rendered but didn't load, its frames are safe. Click <strong>Load Rendered Cache</strong> once the bin is free.</p>
+<h3>"The cache folder can't be written to"</h3>
+<p>Check that the drive in the message is connected and that you can save files there. FileCache never saves somewhere else instead.</p>
 <h3>The picture is wrong or missing</h3>
 <ol><li>Check that <strong>Read From Disk</strong> is ticked.</li><li>Click <strong>Load Rendered Cache</strong>.</li><li>In the MediaIn version, click <strong>Find in Media Pool</strong> to check that the clip is still there.</li></ol>
 <h3>My updated nodes went back to the old version</h3>

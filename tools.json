@@ -627,8 +627,8 @@
    "choose": "resolve-filecache-help.html",
    "open": "The node: on Resolve's Fusion page, in the Macros part of the effects or tool list.\nThe render manager: Workspace > Workflow Integrations.",
    "zip": "FileCache.zip",
-   "size": 201875,
-   "sha256": "9436aab749aa06db558e39027b2fb0a63c17318d9be62e56100fe67f3a3e0c2a",
+   "size": 209853,
+   "sha256": "586302bbd9fb44e32a49ac76d395ddb4eb8dfca66139375d2abf4a67f6821763",
    "needs": {
     "python": "3.11",
     "packages": [
@@ -644,8 +644,8 @@
      "id": "loader-macro",
      "name": "FileCache macro",
      "choice": "Loader version",
-     "version": "1.0.0",
-     "notes": "First numbered release.",
+     "version": "1.1.0",
+     "notes": "In shared projects, every computer now saves to one Fusion Caches folder instead of one each. A render stops before it starts if that folder can't be written to. Nodes already in your comps get this with Update Macro Version in the render manager.",
      "restart": "first",
      "find": {
       "zip": "Loader/Macro/File_Cache.setting",
@@ -656,7 +656,7 @@
        "zip": "Loader/Macro/File_Cache.setting",
        "place": "resolve-macros",
        "to": "File_Cache.setting",
-       "sha256": "8286bb5bf35f73efc7bee8f26928c8eccadd6c8d5dd73e32c6f77ae463866176",
+       "sha256": "11a07b47ec5cc9be3dd1d53ffacf41d1f4320886ade5db4133cf17711eb273ec",
        "keep": {
         "defaults": "File_Cache.defaults",
         "anchor": "OutputFormat = Input { Value = FuID { \"OpenEXRFormat\" }, },",
@@ -669,7 +669,7 @@
          "TestLast"
         ]
        },
-       "plain": "7e962873c8cd612b6655c7cc533a4da9404fcdfc7a87102514c9d01c65cfc2e9"
+       "plain": "3e7d44adc43abba2f4c7df55aecf57bb48701683ce616b3aa6a23972cd6708f3"
       }
      ]
     },
@@ -677,8 +677,8 @@
      "id": "loader-manager",
      "name": "FileCache Render Manager",
      "choice": "Loader version",
-     "version": "1.0.0",
-     "notes": "First numbered release. Tells you when an update is out.",
+     "version": "1.1.0",
+     "notes": "New: a Stay on top checkbox. On a Mac, a long render no longer stops with \"Resolve has closed or crashed\" while Resolve is still open. A render that's refused now says why.",
      "restart": "first",
      "find": {
       "zip": "Loader/Render Manager/FileCache_Render_Manager/fcrm_update.py",
@@ -695,7 +695,7 @@
        "zip": "Loader/Render Manager/FileCache_Render_Manager/fcrm_core.py",
        "place": "resolve-plugins",
        "to": "FileCache_Render_Manager/fcrm_core.py",
-       "sha256": "b430257c7a4226c38563c9e54035e8cc7fa284cc9b46dad7833d253ac02ec4a7"
+       "sha256": "ce87da0bcdcafd84d41d4451491f358de937e609018e3576ddafd0b4fc964e66"
       },
       {
        "zip": "Loader/Render Manager/FileCache_Render_Manager/fcrm_help.py",
@@ -707,13 +707,13 @@
        "zip": "Loader/Render Manager/FileCache_Render_Manager/fcrm_update.py",
        "place": "resolve-plugins",
        "to": "FileCache_Render_Manager/fcrm_update.py",
-       "sha256": "2d6b34146a12f755472920e8bcff3a2419754e1411bcd3f09dfd830a1209e52a"
+       "sha256": "1a0a94799d4f0ce59335c71ee37072e6b5c3c01001cdc1a22fb56ce325eafb9f"
       },
       {
        "zip": "Loader/Render Manager/FileCache_Render_Manager/fcrm_window.py",
        "place": "resolve-plugins",
        "to": "FileCache_Render_Manager/fcrm_window.py",
-       "sha256": "9a65dbb6a3ad06be56b56702f4f836e0f3991a94c51c959ac313fb3df76a5329"
+       "sha256": "0c8bb5ba0f55aed811832c1ceb39cc98e169d538cece282c250e49b71f72ad2b"
       },
       {
        "zip": "Loader/Render Manager/FileCache_Render_Manager/help/01-get-started/first-cache.md",
@@ -731,13 +731,13 @@
        "zip": "Loader/Render Manager/FileCache_Render_Manager/help/01-get-started/install.md",
        "place": "resolve-plugins",
        "to": "FileCache_Render_Manager/help/01-get-started/install.md",
-       "sha256": "288a16932193970b28a60d9b799075f714a330e8fc465605d44509a90257eab7"
+       "sha256": "609088b742fad1478bc8c13701b7452510f5db2804d7b20387b6a9bfab0d6e5d"
       },
       {
        "zip": "Loader/Render Manager/FileCache_Render_Manager/help/01-get-started/the-window.md",
        "place": "resolve-plugins",
        "to": "FileCache_Render_Manager/help/01-get-started/the-window.md",
-       "sha256": "cb747d1dba22bcc318528dda9453dbd09ce5e9d27dd5bd612aa3149e82a6c008"
+       "sha256": "b0d6f50d368609a71c47ed91dd6cfc4f39595432e33b5b15babbde2b47f645b8"
       },
       {
        "zip": "Loader/Render Manager/FileCache_Render_Manager/help/02-node/finding.md",
@@ -815,7 +815,7 @@
        "zip": "Loader/Render Manager/FileCache_Render_Manager/help/04-reference/files.md",
        "place": "resolve-plugins",
        "to": "FileCache_Render_Manager/help/04-reference/files.md",
-       "sha256": "46b6d64d9b44e0001c5bcd907f60950091e382b0a3bf51da53ae808c8bc4c44e"
+       "sha256": "5e93949d80e4be285bc6c29a224fb8abd7d676971e20650585281feaf295b68c"
       },
       {
        "zip": "Loader/Render Manager/FileCache_Render_Manager/help/04-reference/index.md",
@@ -839,7 +839,7 @@
        "zip": "Loader/Render Manager/FileCache_Render_Manager/help/05-help/troubleshooting.md",
        "place": "resolve-plugins",
        "to": "FileCache_Render_Manager/help/05-help/troubleshooting.md",
-       "sha256": "9283286a2daab73e125bdc916a15b0d0cc72e7cc6f9facef2da1867a59df2a32"
+       "sha256": "98645ad7508fc8527ace0d1c5b9932229fbf3a78dbc4b6820bd185ae21294d04"
       },
       {
        "zip": "Loader/Render Manager/FileCache_Render_Manager/help/index.md",
@@ -853,8 +853,8 @@
      "id": "mediain-macro",
      "name": "FileCache MI macro",
      "choice": "MediaIn version",
-     "version": "1.0.0",
-     "notes": "First numbered release.",
+     "version": "1.1.0",
+     "notes": "In shared projects, every computer now saves to one Fusion Caches folder instead of one each. If the Fusion Caches bin can't be made because someone has the bin above it open, a window lets you try again or choose another bin. The bin you had open stays open. Nodes already in your comps get this with Update Macro Version in the render manager.",
      "restart": "first",
      "find": {
       "zip": "MediaIn/Macro/File_Cache_MI.setting",
@@ -865,7 +865,7 @@
        "zip": "MediaIn/Macro/File_Cache_MI.setting",
        "place": "resolve-macros",
        "to": "File_Cache_MI.setting",
-       "sha256": "546d2225a700c7a982a2826c9802e58bcb9db30b440a3e17882bf54ef47ab36d",
+       "sha256": "6003e60e4f10d6a941c9136e2c60396e1391564364ee497898573c05e2f139ea",
        "keep": {
         "defaults": "File_Cache_MI.defaults",
         "anchor": "OutputFormat = Input { Value = FuID { \"OpenEXRFormat\" }, },",
@@ -878,7 +878,7 @@
          "TestLast"
         ]
        },
-       "plain": "0d0aa8879f05474f5378217e509ece5bd905651f144ee9b7de48fd5b924fc0b5"
+       "plain": "7208e5990574f759b18bcf4aa6cd450f12fb8f00f877d8165b27c951ebe957e7"
       }
      ]
     },
@@ -886,8 +886,8 @@
      "id": "mediain-manager",
      "name": "FileCache MI Render Manager",
      "choice": "MediaIn version",
-     "version": "1.0.0",
-     "notes": "First numbered release. Tells you when an update is out.",
+     "version": "1.1.0",
+     "notes": "New: a Stay on top checkbox. On a Mac, a long render no longer stops with \"Resolve has closed or crashed\" while Resolve is still open. It asks about a blocked Fusion Caches bin before a queue starts, and lists any caches that rendered but didn't load.",
      "restart": "first",
      "find": {
       "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/fcrm_update.py",
@@ -904,7 +904,7 @@
        "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/fcrm_core.py",
        "place": "resolve-plugins",
        "to": "FileCache_MI_Render_Manager/fcrm_core.py",
-       "sha256": "2f8f00f607fc97e2d3533ed1de8dd351a1b61a4c55e16639343f9ee962e73489"
+       "sha256": "23ceb334929b779f0a654d21f9e1c94fc2c876c15ddac36b96af14579ac47b64"
       },
       {
        "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/fcrm_help.py",
@@ -916,13 +916,13 @@
        "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/fcrm_update.py",
        "place": "resolve-plugins",
        "to": "FileCache_MI_Render_Manager/fcrm_update.py",
-       "sha256": "3d77a4a3aac4cdc1f2497f997050221201d1514aa79d97ab5c67bc18f8ec904f"
+       "sha256": "27a7c24b238652efec613c0951fa6971bf90ecc12771989af4a45e2e03bfc118"
       },
       {
        "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/fcrm_window.py",
        "place": "resolve-plugins",
        "to": "FileCache_MI_Render_Manager/fcrm_window.py",
-       "sha256": "564fff43007fe648d2eb391bc097a9191b57b3f40744b8738d4d99036624c61d"
+       "sha256": "2e0c8f8a19c1e2dcd19b2654d8733d398dcbed0daa42247c7aa0c5dfdf4b9e72"
       },
       {
        "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/01-get-started/first-cache.md",
@@ -940,13 +940,13 @@
        "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/01-get-started/install.md",
        "place": "resolve-plugins",
        "to": "FileCache_MI_Render_Manager/help/01-get-started/install.md",
-       "sha256": "288a16932193970b28a60d9b799075f714a330e8fc465605d44509a90257eab7"
+       "sha256": "609088b742fad1478bc8c13701b7452510f5db2804d7b20387b6a9bfab0d6e5d"
       },
       {
        "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/01-get-started/the-window.md",
        "place": "resolve-plugins",
        "to": "FileCache_MI_Render_Manager/help/01-get-started/the-window.md",
-       "sha256": "cb747d1dba22bcc318528dda9453dbd09ce5e9d27dd5bd612aa3149e82a6c008"
+       "sha256": "b0d6f50d368609a71c47ed91dd6cfc4f39595432e33b5b15babbde2b47f645b8"
       },
       {
        "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/02-node/finding.md",
@@ -1024,7 +1024,7 @@
        "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/04-reference/files.md",
        "place": "resolve-plugins",
        "to": "FileCache_MI_Render_Manager/help/04-reference/files.md",
-       "sha256": "46b6d64d9b44e0001c5bcd907f60950091e382b0a3bf51da53ae808c8bc4c44e"
+       "sha256": "5e93949d80e4be285bc6c29a224fb8abd7d676971e20650585281feaf295b68c"
       },
       {
        "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/04-reference/index.md",
@@ -1048,7 +1048,7 @@
        "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/05-help/troubleshooting.md",
        "place": "resolve-plugins",
        "to": "FileCache_MI_Render_Manager/help/05-help/troubleshooting.md",
-       "sha256": "9283286a2daab73e125bdc916a15b0d0cc72e7cc6f9facef2da1867a59df2a32"
+       "sha256": "98645ad7508fc8527ace0d1c5b9932229fbf3a78dbc4b6820bd185ae21294d04"
       },
       {
        "zip": "MediaIn/Render Manager/FileCache_MI_Render_Manager/help/index.md",
