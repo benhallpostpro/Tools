@@ -243,9 +243,10 @@ a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid
 <ol><li>Copy the new files over the old ones, in the <a href="#get-started/install">same folders</a>.</li><li>Close the render manager and open it again. Resolve doesn't need a restart.</li></ol>
 <h3>Nodes already in your comps</h3>
 <p>Each node carries the code of the macro it was made with. When some are older than the installed macro, the list shows a <strong>Macro Version</strong> column.</p>
-<ol><li>Tick the older nodes.</li><li>Click <strong>Update Macro Version</strong>.</li><li>Save the project.</li></ol>
-<p>Their settings and caches aren't touched.</p>
-<p class="box warning"><strong>Warning:</strong> <strong>Update Macro Version</strong> updates how a node's buttons work. It can't add a button or setting the node doesn't have. For those, replace the node.</p>
+<ol><li>With nothing ticked or selected, click <strong>Update All Older</strong> at the bottom right, then <strong>Update</strong>.</li><li>Save the project.</li></ol>
+<p>To update only some, select their rows first, or tick them. The button then reads <strong>Update Macro Version</strong> and shows how many. If some are ticked and others selected, it takes the ticked ones.</p>
+<p>Their settings and caches aren't touched, and nothing is added to the <strong>Render Queue</strong>.</p>
+<p class="box warning"><strong>Warning:</strong> This updates how a node's buttons work. It can't add a button or setting the node doesn't have. For those, replace the node.</p>
 <h3>Replace a node to get new buttons</h3>
 <ol><li>Note the node's name, <strong>Version</strong> and other settings.</li><li>Delete it and add the macro again.</li><li>Give the new node exactly the same name, connect it the same way, and copy the settings across.</li><li>Set <strong>Version</strong> and click <strong>Load Rendered Cache</strong>.</li></ol>
 <p>With the same name in the same clip, it finds the frames already on disk, so there's nothing to render.</p>
@@ -314,7 +315,7 @@ a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid
 <h3>The picture is wrong or missing</h3>
 <ol><li>Check that <strong>Read From Disk</strong> is ticked.</li><li>Click <strong>Load Rendered Cache</strong>.</li><li>In the MediaIn version, click <strong>Find in Media Pool</strong> to check that the clip is still there.</li></ol>
 <h3>My updated nodes went back to the old version</h3>
-<p>The project wasn't saved after <strong>Update Macro Version</strong>. Update them again, then save.</p>
+<p>The project wasn't saved after the update. Update them again, then save.</p>
 <h3>A button in these pages isn't on my node</h3>
 <p>The node was made with an older macro. <a href="#manager/updating">Replace it</a>.</p>
 </article>
