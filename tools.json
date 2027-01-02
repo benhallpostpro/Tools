@@ -46,8 +46,8 @@
    "help": "resolve-keyframe-editor-help.html",
    "open": "In Resolve: Workspace > Scripts > Keyframe Editor Redux.",
    "zip": "KeyframeEditorRedux.zip",
-   "size": 1362050,
-   "sha256": "ccd3429c3d9c3d80f5ccf3b18eb4fe7eba3ef6aa83ae822d5f9d19f1ade1298d",
+   "size": 1362126,
+   "sha256": "404c0a1e38ed276a2c015f9136343642f724f97c39517908d9516e7a95ee89af",
    "needs": {
     "python": "3.11",
     "packages": [
@@ -68,8 +68,8 @@
      "id": "keyframe-editor",
      "name": "Keyframe Editor Redux",
      "choice": null,
-     "version": "1.0.0",
-     "notes": "First numbered release. Tells you when an update is out.",
+     "version": "1.0.1",
+     "notes": "Fixes the editor freezing when you press Space in it to play the Edit page with a comp loaded and the sound on.",
      "restart": "never",
      "find": {
       "zip": "Utility/.backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_update.py",
@@ -80,7 +80,7 @@
        "zip": "Utility/.backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux.py",
        "place": "resolve-scripts",
        "to": ".backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux.py",
-       "sha256": "4e2db57ec5c28b8f76d3f782953d6d3d31d3aca81ce12a7bc560fe0b0941c12b"
+       "sha256": "ef73e22561b1000ac7d0ef6c5926de4c3b799f4e9e80dfe2a45c253078e4d8c4"
       },
       {
        "zip": "Utility/.backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_api.py",
@@ -110,7 +110,7 @@
        "zip": "Utility/.backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_update.py",
        "place": "resolve-scripts",
        "to": ".backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_update.py",
-       "sha256": "69efa5a3e1b8c188f4de63b19826274cd554d6fa970eb000e78340bfb6aa1c12"
+       "sha256": "65ab7edf094cac64c6d90365bdd9c7b724ef3ffff4165d72fa92d7663bf525d9"
       },
       {
        "zip": "Utility/.backend/Keyframe_Editor_Redux/Open Sans license.txt",
