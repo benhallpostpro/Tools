@@ -46,8 +46,8 @@
    "help": "resolve-keyframe-editor-help.html",
    "open": "In Resolve: Workspace > Scripts > Keyframe Editor Redux.",
    "zip": "KeyframeEditorRedux.zip",
-   "size": 1362126,
-   "sha256": "404c0a1e38ed276a2c015f9136343642f724f97c39517908d9516e7a95ee89af",
+   "size": 1362076,
+   "sha256": "35f02b113b1a9ffca075e61defc561074a1747ab89de3950147693326b6e7836",
    "needs": {
     "python": "3.11",
     "packages": [
@@ -68,8 +68,8 @@
      "id": "keyframe-editor",
      "name": "Keyframe Editor Redux",
      "choice": null,
-     "version": "1.0.1",
-     "notes": "Fixes the editor freezing when you press Space in it to play the Edit page with a comp loaded and the sound on.",
+     "version": "1.0.2",
+     "notes": "Cleaner tool and group bars: the dashed line through the middle is gone.",
      "restart": "never",
      "find": {
       "zip": "Utility/.backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_update.py",
@@ -80,7 +80,7 @@
        "zip": "Utility/.backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux.py",
        "place": "resolve-scripts",
        "to": ".backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux.py",
-       "sha256": "ef73e22561b1000ac7d0ef6c5926de4c3b799f4e9e80dfe2a45c253078e4d8c4"
+       "sha256": "a63d33fb4ed97a3f2cdf82b351ca03a42a61c28c849e8c3ed93723e2d8c4e66b"
       },
       {
        "zip": "Utility/.backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_api.py",
@@ -110,7 +110,7 @@
        "zip": "Utility/.backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_update.py",
        "place": "resolve-scripts",
        "to": ".backend/Keyframe_Editor_Redux/Keyframe_Editor_Redux_update.py",
-       "sha256": "65ab7edf094cac64c6d90365bdd9c7b724ef3ffff4165d72fa92d7663bf525d9"
+       "sha256": "9129337afdf2564f2c3c6664167d9ef1aa9f5ee10d90117452d1b31663b4de98"
       },
       {
        "zip": "Utility/.backend/Keyframe_Editor_Redux/Open Sans license.txt",
